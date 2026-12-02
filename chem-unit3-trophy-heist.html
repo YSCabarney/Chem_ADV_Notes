@@ -223,6 +223,7 @@ svg text{font-family:"Work Sans",sans-serif}
 .phone-only{display:none}
 @media(max-width:700px){.cscroll canvas{min-width:680px}.phone-only{display:block}.big-formula{font-size:1.05rem!important;line-height:1.5}}
 @media(max-width:700px){.fab{padding:9px 13px;font-size:.9rem;right:10px;bottom:10px}}
+.docchip{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--gold-100);border:1px dashed var(--gold);font-weight:600}
 </style></head><body><div class="progress"></div>
 
 <header class="mast" style="background:linear-gradient(135deg,#120f1f 0%,#2d2145 55%,#5c3463 100%)"><div class="inner">
@@ -313,11 +314,10 @@ svg text{font-family:"Work Sans",sans-serif}
 <li><b>Pass the Evidence Check.</b> These are auto-checked questions. Get them all right and the <b>clue unlocks</b>. You can retry as many times as you need.</li>
 <li><b>Apply the clue</b> by crossing off cards in your 📓 Notebook.</li>
 <li><b>Open the 🗞️ Real Case File.</b> See how real forensic scientists used the same chemistry on a real case.</li>
-<li><b>Answer the Case Notes</b> (the written questions, graded by your teacher), then copy your answers into the Canvas assignment.</li>
+<li><b>Answer the Case Notes</b> (the written questions, graded by your teacher) in your <b>Case File</b> doc, and write down the clue code.</li>
 </ol>
-<label class="lbl" for="student-name">Detective name (it goes on everything you copy)</label>
-<input type="text" id="student-name" data-save="name" data-q="Name">
-<p class="small">Your notebook and answers are saved in <b>this browser</b>. Use the same device and browser for the whole case, or copy your answers into Canvas after each mission.</p>
+<div class="callout" style="margin-top:14px"><b>📄 Step 1: Get your Case File.</b> All your written answers go in a Google Doc that saves to your account, so you can switch between your phone and laptop anytime.<br><a class="btn" style="margin-top:8px" href="https://docs.google.com/document/d/1Vkm9Y9_3ty2rSoASGzg6T9fm06BaVH1LTKO5F_I4Cis/copy" target="_blank" rel="noopener">📄 Make my copy of the Case File</a> <span class="small">(or open it from the Canvas assignment if your teacher shared it there)</span></div>
+<div class="restore card" style="margin:14px 0 0;padding:16px"><b>🔁 Switching devices?</b> This page remembers your unlocked clues only on the device you used. Type the clue codes from your Case File to bring them back.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input type="text" class="restoreIn" placeholder="e.g. VOLT-17 LABEL-42" style="flex:1;min-width:200px" autocapitalize="characters"><button class="restoreBtn">Restore</button></div><div class="fb restoreMsg"></div></div>
 <button class="gold" onclick="go('m1')">Start Mission 1 →</button>
 </div>
 </section>
@@ -360,7 +360,7 @@ svg text{font-family:"Work Sans",sans-serif}
 <div class="open"><h4>🔦 CLUE #1 · FIELD KIT REPORT</h4>
 <p style="margin:0">Evidence X (the floor powder) and Evidence L (the lock residue) <b>both lit the conductivity bulb</b>, so both contain ions.</p>
 <p><b>Cross off</b> any <b>suspect</b> whose supplies are <i>all</i> covalent compounds, and any <b>method</b> that is a covalent compound. Check the suspect list in the Case Briefing.</p>
-<p class="small" style="margin:0">Dee's supplies, for reference: sugar (C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>) and whipped-cream chargers (N<sub>2</sub>O). Everyone else works with at least one metal-containing compound.</p></div></div>
+<p class="small" style="margin:0">Dee's supplies, for reference: sugar (C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>) and whipped-cream chargers (N<sub>2</sub>O). Everyone else works with at least one metal-containing compound.</p><p class="code" style="margin:12px 0 0;padding:8px 12px;border-radius:8px;background:#3a2a10;color:#f4d98a">🔑 <b>Clue code: <span class="mono">VOLT-17</span></b>. Write it in the Clue Code Log in your Case File.</p></div></div>
 <article class="realcase"><header><span class="yr">1840 · FRANCE</span><h3>🗞️ Real Case File: The Lafarge Trial: when a white powder went to court</h3><button class="listen" style="color:#f4d98a;border-color:#f4d98a" data-target="rc-m1" data-title="Real case file">🎧 Listen</button></header><div class="rb" id="rc-m1">
 <p>Charles Lafarge died after a sudden illness, and his wife Marie was charged with poisoning him with arsenic. Witnesses said they'd seen her buy arsenic ("for the rats") and stir a <b>white powder</b> into his food. The problem: arsenic poison, called "white arsenic," looks just like flour or sugar.</p>
 <p>Local doctors ran the newest test available, the <b>Marsh test</b> (invented in 1836). It turns any arsenic into a gas that leaves a shiny black "arsenic mirror" on cold porcelain. They botched it and found nothing in the body. The court called in <b>Mathieu Orfila</b>, the world's leading toxicologist (now called the father of toxicology). He redid the test correctly, found arsenic, and Marie Lafarge was convicted. It was one of the first trials won by chemistry in a courtroom. Historians still debate whether she was guilty.</p>
@@ -368,13 +368,13 @@ svg text{font-family:"Work Sans",sans-serif}
 <p class="more">Read more: <a href="https://www.nlm.nih.gov/exhibition/visibleproofs/galleries/cases/orfila.html" target="_blank">U.S. National Library of Medicine: Toxicology on Trial</a></p></div></article>
 
 <div class="card">
-<h3 style="margin-top:0">📝 Case Notes (teacher-graded)</h3><p class="small" style="margin-top:-4px">Each mission is worth 5 points: 1 for unlocking the clue, plus 1 for each of the four Case Notes.</p>
-<div class="q"><div class="q-h">1.1 · Show your work <span class="q-chip">1 pt</span></div><div class="q-b">Show the electronegativity subtraction for Ca–Cl and for C–O, and classify each.<textarea data-save="m1q1" data-q="1.1 EN math"></textarea></div></div>
-<div class="q"><div class="q-h">1.2 · The bulb <span class="q-chip">1 pt</span></div><div class="q-b">Sugar dissolves completely in water, but the bulb stays dark. Road salt dissolves and the bulb lights. Explain why, using <b>ions</b>, <b>molecules</b>, <b>ionic</b>, and <b>covalent</b>.<textarea data-save="m1q2" data-q="1.2 Why the bulb lights"></textarea></div></div>
-<div class="q"><div class="q-h">1.3 · Detective reasoning <span class="q-chip">1 pt</span></div><div class="q-b">Which cards did you cross off after Clue #1, and why?<textarea data-save="m1q3" data-q="1.3 Cards crossed off"></textarea></div></div>
-<div class="q"><div class="q-h">1.4 · Real case: Lafarge <span class="q-chip">1 pt</span></div><div class="q-b">Arsenic trioxide (As<sub>2</sub>O<sub>3</sub>) is a white powder like the heist evidence. Show the electronegativity math to classify the As–O bond. Then explain why Orfila's <b>correct technique</b> mattered as much as the test itself, and connect that to how carefully you have to run tests in this case.<textarea data-save="m1q4" data-q="1.4 · Real case: Lafarge"></textarea></div></div>
+<h3 style="margin-top:0">📝 Case Notes: answer in your Case File doc</h3><p class="small" style="margin-top:-4px">Each mission is worth 5 points: 1 for unlocking the clue, plus 1 for each of the four Case Notes.</p>
+<div class="q"><div class="q-h">1.1 · Show your work <span class="q-chip">1 pt</span></div><div class="q-b">Show the electronegativity subtraction for Ca–Cl and for C–O, and classify each.<div class="docchip">✍️ Answer in your Case File · <b>Question 1.1</b></div></div></div>
+<div class="q"><div class="q-h">1.2 · The bulb <span class="q-chip">1 pt</span></div><div class="q-b">Sugar dissolves completely in water, but the bulb stays dark. Road salt dissolves and the bulb lights. Explain why, using <b>ions</b>, <b>molecules</b>, <b>ionic</b>, and <b>covalent</b>.<div class="docchip">✍️ Answer in your Case File · <b>Question 1.2</b></div></div></div>
+<div class="q"><div class="q-h">1.3 · Detective reasoning <span class="q-chip">1 pt</span></div><div class="q-b">Which cards did you cross off after Clue #1, and why?<div class="docchip">✍️ Answer in your Case File · <b>Question 1.3</b></div></div></div>
+<div class="q"><div class="q-h">1.4 · Real case: Lafarge <span class="q-chip">1 pt</span></div><div class="q-b">Arsenic trioxide (As<sub>2</sub>O<sub>3</sub>) is a white powder like the heist evidence. Show the electronegativity math to classify the As–O bond. Then explain why Orfila's <b>correct technique</b> mattered as much as the test itself, and connect that to how carefully you have to run tests in this case.<div class="docchip">✍️ Answer in your Case File · <b>Question 1.4</b></div></div></div>
 </div>
-<div class="submitbar"><button class="gold" data-copy="p-m1">📋 Copy Mission 1 answers</button><button class="ghost" data-download="p-m1" data-file="mission1">⬇ Download</button><button onclick="go('m2')">Next: Mission 2 →</button></div>
+<div class="submitbar"><button onclick="go('m2')">Next: Mission 2 →</button></div>
 </section>
 
 <!-- ================= MISSION 2 ================= -->
@@ -427,20 +427,20 @@ svg text{font-family:"Work Sans",sans-serif}
 <div class="open"><h4>📹 CLUE #2 · HALLWAY CAMERA, 12:52 A.M.</h4>
 <p style="margin:0">A hooded figure carries a supply bag down the hall. The label is half torn off. All you can read is:</p>
 <p class="mono" style="font-size:1.4rem;margin:10px 0"><b>SODIUM BI▒▒▒▒▒▒</b></p>
-<p style="margin:0"><b>Cross off</b> every suspect who did <b>not</b> sign out a compound whose name begins with "sodium bi…". (Your names from the Evidence Check are the key.)</p></div></div>
+<p style="margin:0"><b>Cross off</b> every suspect who did <b>not</b> sign out a compound whose name begins with "sodium bi…". (Your names from the Evidence Check are the key.)</p><p class="code" style="margin:12px 0 0;padding:8px 12px;border-radius:8px;background:#3a2a10;color:#f4d98a">🔑 <b>Clue code: <span class="mono">LABEL-42</span></b>. Write it in the Clue Code Log in your Case File.</p></div></div>
 <article class="realcase"><header><span class="yr">1971 · ENGLAND</span><h3>🗞️ Real Case File: The "Teacup Poisoner" and the metal with two charges</h3><button class="listen" style="color:#f4d98a;border-color:#f4d98a" data-target="rc-m2" data-title="Real case file">🎧 Listen</button></header><div class="rb" id="rc-m2">
 <p>In 1971, workers at a photography-equipment factory in Bovingdon, England started getting sick with stomach cramps, numbness, and hair loss. People blamed a virus they called the <b>"Bovingdon Bug."</b> Two men died. Then a new stockroom worker, <b>Graham Young</b>, began asking the company doctor oddly detailed questions about <b>thallium</b> poisoning. Investigators learned he was a convicted poisoner. They found thallium in his room and his diary of doses, and forensic scientists even detected thallium in the <b>ashes</b> of a victim who had already been cremated. He was sentenced to life in prison in 1972.</p>
 <div class="conn"><b>🔗 The chemistry connection:</b> Like the transition metals, thallium can form <b>two ions: Tl<sup>+</sup> and Tl<sup>3+</sup></b>. So its compounds need <b>Roman numerals</b>. The rat poison of that era was <b>thallium(I) sulfate, Tl<sub>2</sub>SO<sub>4</sub></b>: two Tl<sup>+</sup> ions balance one SO<sub>4</sub><sup>2−</sup>. Young had earlier used <b>thallium(I) acetate</b>. Without the numeral, "thallium sulfate" could mean two different compounds with two different formulas, and in a courtroom, precision matters.</div>
 <p class="more">Read more: <a href="https://mentalfloss.com/article/70421/agatha-christie-novel-linked-real-murders" target="_blank">Mental Floss: the case and the forensic test of the ashes</a> · <a href="https://www.nature.com/nchem/journal/v7/n7/full/nchem.2286.html" target="_blank">Nature Chemistry: thallium's chemistry</a></p></div></article>
 
 <div class="card">
-<h3 style="margin-top:0">📝 Case Notes (teacher-graded)</h3><p class="small" style="margin-top:-4px">Each mission is worth 5 points: 1 for unlocking the clue, plus 1 for each of the four Case Notes.</p>
-<div class="q"><div class="q-h">2.1 · Roman numeral proof <span class="q-chip">1 pt</span></div><div class="q-b">Show how you figured out copper's charge in CuSO<sub>4</sub>. Then explain why MgSO<sub>4</sub> doesn't need a Roman numeral.<textarea data-save="m2q1" data-q="2.1 Roman numerals"></textarea></div></div>
-<div class="q"><div class="q-h">2.2 · Prefix police <span class="q-chip">1 pt</span></div><div class="q-b">A rookie wrote "calcium dichloride" for CaCl<sub>2</sub> and "nitrogen oxide" for N<sub>2</sub>O. Correct both and explain each rookie mistake.<textarea data-save="m2q2" data-q="2.2 Prefix mistakes"></textarea></div></div>
-<div class="q"><div class="q-h">2.3 · Who's still standing? <span class="q-chip">1 pt</span></div><div class="q-b">After Clue #2, which suspects remain? Which "sodium bi…" compound does each one have?<textarea data-save="m2q3" data-q="2.3 Remaining suspects"></textarea></div></div>
-<div class="q"><div class="q-h">2.4 · Real case: the Teacup Poisoner <span class="q-chip">1 pt</span></div><div class="q-b">Thallium forms Tl<sup>+</sup> and Tl<sup>3+</sup>. Write the formulas for <b>thallium(I) sulfate</b> and <b>thallium(III) sulfate</b>, and show how you balanced the charges. Why would it matter in court if a lab report just said "thallium sulfate"?<textarea data-save="m2q4" data-q="2.4 · Real case: the Teacup Poisoner"></textarea></div></div>
+<h3 style="margin-top:0">📝 Case Notes: answer in your Case File doc</h3><p class="small" style="margin-top:-4px">Each mission is worth 5 points: 1 for unlocking the clue, plus 1 for each of the four Case Notes.</p>
+<div class="q"><div class="q-h">2.1 · Roman numeral proof <span class="q-chip">1 pt</span></div><div class="q-b">Show how you figured out copper's charge in CuSO<sub>4</sub>. Then explain why MgSO<sub>4</sub> doesn't need a Roman numeral.<div class="docchip">✍️ Answer in your Case File · <b>Question 2.1</b></div></div></div>
+<div class="q"><div class="q-h">2.2 · Prefix police <span class="q-chip">1 pt</span></div><div class="q-b">A rookie wrote "calcium dichloride" for CaCl<sub>2</sub> and "nitrogen oxide" for N<sub>2</sub>O. Correct both and explain each rookie mistake.<div class="docchip">✍️ Answer in your Case File · <b>Question 2.2</b></div></div></div>
+<div class="q"><div class="q-h">2.3 · Who's still standing? <span class="q-chip">1 pt</span></div><div class="q-b">After Clue #2, which suspects remain? Which "sodium bi…" compound does each one have?<div class="docchip">✍️ Answer in your Case File · <b>Question 2.3</b></div></div></div>
+<div class="q"><div class="q-h">2.4 · Real case: the Teacup Poisoner <span class="q-chip">1 pt</span></div><div class="q-b">Thallium forms Tl<sup>+</sup> and Tl<sup>3+</sup>. Write the formulas for <b>thallium(I) sulfate</b> and <b>thallium(III) sulfate</b>, and show how you balanced the charges. Why would it matter in court if a lab report just said "thallium sulfate"?<div class="docchip">✍️ Answer in your Case File · <b>Question 2.4</b></div></div></div>
 </div>
-<div class="submitbar"><button class="gold" data-copy="p-m2">📋 Copy Mission 2 answers</button><button class="ghost" data-download="p-m2" data-file="mission2">⬇ Download</button><button onclick="go('m3')">Next: Mission 3 →</button></div>
+<div class="submitbar"><button onclick="go('m3')">Next: Mission 3 →</button></div>
 </section>
 
 <!-- ================= MISSION 3 ================= -->
@@ -487,7 +487,7 @@ svg text{font-family:"Work Sans",sans-serif}
 <div class="open"><h4>🧪 CLUE #3 · LAB REPORT</h4>
 <p style="margin:0"><b>WHO:</b> The spilled powder (Evidence X) came from the thief's bag. <b>Cross off</b> any remaining suspect whose "sodium bi…" compound does <b>not</b> match Evidence X.</p>
 <p><b>HOW:</b> The lock residue contains <b>chloride</b> and <b>no rust</b>. <b>Cross off</b> any method whose ingredients contain no chloride (instant cold packs are ammonium nitrate, NH<sub>4</sub>NO<sub>3</sub>), and any method that would leave iron oxide behind (air-activated hand warmers are iron powder that rusts).</p>
-<p class="small" style="margin:0">⚠️ The flame test on Evidence L was inconclusive because of sidewalk grit, so the lab can't yet tell <i>which</i> chloride it is. Mission 5 will settle that. (Did you notice anything odd when Evidence L dissolved?)</p></div></div>
+<p class="small" style="margin:0">⚠️ The flame test on Evidence L was inconclusive because of sidewalk grit, so the lab can't yet tell <i>which</i> chloride it is. Mission 5 will settle that. (Did you notice anything odd when Evidence L dissolved?)</p><p class="code" style="margin:12px 0 0;padding:8px 12px;border-radius:8px;background:#3a2a10;color:#f4d98a">🔑 <b>Clue code: <span class="mono">FLAME-08</span></b>. Write it in the Clue Code Log in your Case File.</p></div></div>
 <article class="realcase"><header><span class="yr">1982 · CHICAGO</span><h3>🗞️ Real Case File: The Tylenol Murders: identifying the ion that changed every medicine bottle</h3><button class="listen" style="color:#f4d98a;border-color:#f4d98a" data-target="rc-m3" data-title="Real case file">🎧 Listen</button></header><div class="rb" id="rc-m3">
 <p>In September 1982, seven people in the Chicago area died suddenly after taking Extra-Strength Tylenol capsules. Within about a day, lab technicians had found the cause in blood samples and then in the recovered capsules: <b>cyanide</b>. Someone had taken bottles off store shelves, filled some capsules with <b>potassium cyanide</b>, and put the bottles back. Labs then screened huge numbers of recalled capsules, partly with a chemically treated paper that <b>turns blue</b> when cyanide is present.</p>
 <p>The case has never been solved. It changed your medicine cabinet forever: <b>tamper-evident seals</b>, and federal laws against product tampering starting in 1983.</p>
@@ -495,13 +495,13 @@ svg text{font-family:"Work Sans",sans-serif}
 <p class="more">Read more: <a href="https://www.pbs.org/newshour/updates/tylenol-murders-1982" target="_blank">PBS NewsHour: How the Tylenol murders changed the way we consume medication</a></p></div></article>
 
 <div class="card">
-<h3 style="margin-top:0">📝 Case Notes (teacher-graded)</h3><p class="small" style="margin-top:-4px">Each mission is worth 5 points: 1 for unlocking the clue, plus 1 for each of the four Case Notes.</p>
-<div class="q"><div class="q-h">3.1 · Name the references <span class="q-chip">1 pt</span></div><div class="q-b">Give the name of each reference sample: R1 NaCl, R2 NaHCO<sub>3</sub>, R3 NaHSO<sub>4</sub>, R4 CaCO<sub>3</sub>. Which one is the only one that is <i>not</i> a sodium compound, and which test proved it?<textarea data-save="m3q1" data-q="3.1 Reference names"></textarea></div></div>
-<div class="q"><div class="q-h">3.2 · Build the case <span class="q-chip">1 pt</span></div><div class="q-b">List <b>three</b> test results that prove Evidence X is sodium bicarbonate and <b>not</b> sodium bisulfate.<textarea data-save="m3q2" data-q="3.2 Evidence X proof"></textarea></div></div>
-<div class="q"><div class="q-h">3.3 · The lock residue <span class="q-chip">1 pt</span></div><div class="q-b">Which methods are left after Clue #3? Write the formula and the name for each remaining possibility. What clue from the lab hints at which one it is?<textarea data-save="m3q3" data-q="3.3 Remaining methods"></textarea></div></div>
-<div class="q"><div class="q-h">3.4 · Real case: the Tylenol murders <span class="q-chip">1 pt</span></div><div class="q-b">Name the ions in KCN and identify the polyatomic one. Is KCN ionic or covalent, and what evidence (like your lab tests) would show it? How is the blue cyanide test paper similar to the silver nitrate test you ran? Name one change you can see in your own medicine cabinet because of this case.<textarea data-save="m3q4" data-q="3.4 · Real case: the Tylenol murders"></textarea></div></div>
+<h3 style="margin-top:0">📝 Case Notes: answer in your Case File doc</h3><p class="small" style="margin-top:-4px">Each mission is worth 5 points: 1 for unlocking the clue, plus 1 for each of the four Case Notes.</p>
+<div class="q"><div class="q-h">3.1 · Name the references <span class="q-chip">1 pt</span></div><div class="q-b">Give the name of each reference sample: R1 NaCl, R2 NaHCO<sub>3</sub>, R3 NaHSO<sub>4</sub>, R4 CaCO<sub>3</sub>. Which one is the only one that is <i>not</i> a sodium compound, and which test proved it?<div class="docchip">✍️ Answer in your Case File · <b>Question 3.1</b></div></div></div>
+<div class="q"><div class="q-h">3.2 · Build the case <span class="q-chip">1 pt</span></div><div class="q-b">List <b>three</b> test results that prove Evidence X is sodium bicarbonate and <b>not</b> sodium bisulfate.<div class="docchip">✍️ Answer in your Case File · <b>Question 3.2</b></div></div></div>
+<div class="q"><div class="q-h">3.3 · The lock residue <span class="q-chip">1 pt</span></div><div class="q-b">Which methods are left after Clue #3? Write the formula and the name for each remaining possibility. What clue from the lab hints at which one it is?<div class="docchip">✍️ Answer in your Case File · <b>Question 3.3</b></div></div></div>
+<div class="q"><div class="q-h">3.4 · Real case: the Tylenol murders <span class="q-chip">1 pt</span></div><div class="q-b">Name the ions in KCN and identify the polyatomic one. Is KCN ionic or covalent, and what evidence (like your lab tests) would show it? How is the blue cyanide test paper similar to the silver nitrate test you ran? Name one change you can see in your own medicine cabinet because of this case.<div class="docchip">✍️ Answer in your Case File · <b>Question 3.4</b></div></div></div>
 </div>
-<div class="submitbar"><button class="gold" data-copy="p-m3">📋 Copy Mission 3 answers + lab data</button><button class="ghost" data-download="p-m3" data-file="mission3">⬇ Download</button><button onclick="go('m4')">Next: Mission 4 →</button></div>
+<div class="submitbar"><button onclick="go('m4')">Next: Mission 4 →</button></div>
 </section>
 
 <!-- ================= MISSION 4 ================= -->
@@ -538,7 +538,7 @@ svg text{font-family:"Work Sans",sans-serif}
 <div class="clue" data-clue="m4"><div class="lockface"><div class="big">🔒</div>Clue locked. Pass Parts A and B to open it.</div>
 <div class="open"><h4>🧤 CLUE #4 · GLOVE REPORT</h4>
 <p style="margin:0">The smear is a <b>nonpolar oil</b>. The thief picked it up at the hiding spot.</p>
-<p style="margin-bottom:0"><b>Cross off</b> every <b>room</b> that doesn't store an oily, nonpolar substance. (Check the Rooms table in the Case Briefing.)</p></div></div>
+<p style="margin-bottom:0"><b>Cross off</b> every <b>room</b> that doesn't store an oily, nonpolar substance. (Check the Rooms table in the Case Briefing.)</p><p class="code" style="margin:12px 0 0;padding:8px 12px;border-radius:8px;background:#3a2a10;color:#f4d98a">🔑 <b>Clue code: <span class="mono">GLOVE-63</span></b>. Write it in the Clue Code Log in your Case File.</p></div></div>
 <article class="realcase"><header><span class="yr">TODAY · UNDERWATER CSI</span><h3>🗞️ Real Case File: Fingerprints from the bottom of a river</h3><button class="listen" style="color:#f4d98a;border-color:#f4d98a" data-target="rc-m4" data-title="Real case file">🎧 Listen</button></header><div class="rb" id="rc-m4">
 <p>Criminals often throw guns and knives into rivers and lakes, assuming water destroys fingerprints. In the UK, about 80 weapons were recovered from a single river in Somerset. Forensic scientists have shown that prints can still be developed after items sit underwater for <b>days</b>. The trick is polarity.</p>
 <p>A fingerprint is made of two kinds of residue. <b>Eccrine sweat</b> is water, salts, and amino acids, which are polar or ionic. <b>Sebaceous oils</b> are fatty acids and waxes, which are nonpolar. When a weapon lands in water, the polar parts dissolve away, but the <b>nonpolar oils stay put</b>. So CSIs use reagents that target oil, like <b>small particle reagent</b>, or <b>Oil Red O</b>, a "fat-loving" (lipophilic) dye that stains the oily ridges pink.</p>
@@ -547,13 +547,13 @@ svg text{font-family:"Work Sans",sans-serif}
 
 <div class="fieldwork"><b>🧪 Field Work (+1 bonus, 10 min):</b> Smear a little cooking oil on a plate. Rinse it with plain water and photograph what happens. Then add a drop of dish soap, rub, rinse, and photograph again. Include both photos with a two-sentence explanation using "polar," "nonpolar," and "like dissolves like."</div>
 <div class="card">
-<h3 style="margin-top:0">📝 Case Notes (teacher-graded)</h3><p class="small" style="margin-top:-4px">Each mission is worth 5 points: 1 for unlocking the clue, plus 1 for each of the four Case Notes.</p>
-<div class="q"><div class="q-h">4.1 · Draw it <span class="q-chip">1 pt</span></div><div class="q-b">By hand, draw a water molecule (use the bent shape from the study guide). Label δ+ and δ− and draw an arrow showing which way the electrons are pulled. Upload a photo to Canvas, then describe your drawing here.<textarea data-save="m4q1" data-q="4.1 Water sketch description"></textarea></div></div>
-<div class="q"><div class="q-h">4.2 · The CO₂ puzzle <span class="q-chip">1 pt</span></div><div class="q-b">CO<sub>2</sub> has two polar C=O bonds, so why is the molecule nonpolar? Use the tug-of-war idea.<textarea data-save="m4q2" data-q="4.2 CO2 nonpolar"></textarea></div></div>
-<div class="q"><div class="q-h">4.3 · Why soap won <span class="q-chip">1 pt</span></div><div class="q-b">Explain the wash test results using "like dissolves like." Why did water fail, and why did soap and alcohol work? Which rooms are still possible hiding spots?<textarea data-save="m4q3" data-q="4.3 Wash test + remaining rooms"></textarea></div></div>
-<div class="q"><div class="q-h">4.4 · Real case: prints from the river <span class="q-chip">1 pt</span></div><div class="q-b">Use "like dissolves like" to explain why river water washes away some parts of a fingerprint but not others. Why would a water-based dye fail on a weapon pulled from a river, while Oil Red O works?<textarea data-save="m4q4" data-q="4.4 · Real case: prints from the river"></textarea></div></div>
+<h3 style="margin-top:0">📝 Case Notes: answer in your Case File doc</h3><p class="small" style="margin-top:-4px">Each mission is worth 5 points: 1 for unlocking the clue, plus 1 for each of the four Case Notes.</p>
+<div class="q"><div class="q-h">4.1 · Draw it <span class="q-chip">1 pt</span></div><div class="q-b">By hand, draw a water molecule (use the bent shape from the study guide). Label δ+ and δ− and draw an arrow showing which way the electrons are pulled. Snap a photo and add it to your Case File (in Google Docs: Insert, then Image, then Camera or Upload).<div class="docchip">✍️ Answer in your Case File · <b>Question 4.1</b></div></div></div>
+<div class="q"><div class="q-h">4.2 · The CO₂ puzzle <span class="q-chip">1 pt</span></div><div class="q-b">CO<sub>2</sub> has two polar C=O bonds, so why is the molecule nonpolar? Use the tug-of-war idea.<div class="docchip">✍️ Answer in your Case File · <b>Question 4.2</b></div></div></div>
+<div class="q"><div class="q-h">4.3 · Why soap won <span class="q-chip">1 pt</span></div><div class="q-b">Explain the wash test results using "like dissolves like." Why did water fail, and why did soap and alcohol work? Which rooms are still possible hiding spots?<div class="docchip">✍️ Answer in your Case File · <b>Question 4.3</b></div></div></div>
+<div class="q"><div class="q-h">4.4 · Real case: prints from the river <span class="q-chip">1 pt</span></div><div class="q-b">Use "like dissolves like" to explain why river water washes away some parts of a fingerprint but not others. Why would a water-based dye fail on a weapon pulled from a river, while Oil Red O works?<div class="docchip">✍️ Answer in your Case File · <b>Question 4.4</b></div></div></div>
 </div>
-<div class="submitbar"><button class="gold" data-copy="p-m4">📋 Copy Mission 4 answers</button><button class="ghost" data-download="p-m4" data-file="mission4">⬇ Download</button><button onclick="go('m5')">Next: Mission 5 →</button></div>
+<div class="submitbar"><button onclick="go('m5')">Next: Mission 5 →</button></div>
 </section>
 
 <!-- ================= MISSION 5 ================= -->
@@ -598,7 +598,7 @@ svg text{font-family:"Work Sans",sans-serif}
 <p style="margin-top:0">At 12:40 a.m. it was −26 °C. <b>Cross off</b> every remaining <b>method</b> that can't melt ice at that temperature.</p>
 <h4>📱 CLUE #5B · THE THIEF'S PHONE</h4>
 <div class="photo">IMG_0105.jpg · 1:05 a.m.<br>📷 The trophy sits on a dusty shelf. Next to it: a <b>water bottle frozen solid</b> and a <b>sports drink that is slushy but NOT frozen solid</b>.</div>
-<p style="margin-bottom:0"><b>Cross off</b> every remaining <b>room</b> where the water bottle couldn't have frozen. (Check the "Heated overnight?" column in the Case Briefing.)</p></div></div>
+<p style="margin-bottom:0"><b>Cross off</b> every remaining <b>room</b> where the water bottle couldn't have frozen. (Check the "Heated overnight?" column in the Case Briefing.)</p><p class="code" style="margin:12px 0 0;padding:8px 12px;border-radius:8px;background:#3a2a10;color:#f4d98a">🔑 <b>Clue code: <span class="mono">FROST-26</span></b>. Write it in the Clue Code Log in your Case File.</p></div></div>
 <article class="realcase"><header><span class="yr">1983 · NEW YORK / NEW JERSEY</span><h3>🗞️ Real Case File: The "Iceman": how ice crystals exposed a hidden time of death</h3><button class="listen" style="color:#f4d98a;border-color:#f4d98a" data-target="rc-m5" data-title="Real case file">🎧 Listen</button></header><div class="rb" id="rc-m5">
 <p>Investigators estimate <b>time of death</b> partly from how a body cools and changes after death. A contract killer named Richard Kuklinski tried to beat that science: he kept a victim in an industrial freezer for about two years, then left the body to be found, hoping investigators would think the man had just died. It almost worked, because the body looked "fresh." But the Rockland County medical examiner noticed signs that it had been frozen and thawed. Under the microscope, the <b>heart muscle showed ice-crystal damage</b>. The killer got the nickname "The Iceman" and was convicted of murder in 1988.</p>
 <div class="conn"><b>🔗 The chemistry connection:</b> When water freezes, <b>hydrogen bonds</b> lock the molecules into an open honeycomb that takes up more space than liquid water. Ice crystals growing inside cells <b>expand and puncture</b> them, leaving damage that a microscope can spot. You've seen the same thing: a frozen strawberry turns mushy when it thaws. It's the same hydrogen bonding that froze the water bottle in the heist photo.</div>
@@ -606,13 +606,13 @@ svg text{font-family:"Work Sans",sans-serif}
 
 <div class="fieldwork"><b>🧪 Field Work (+1 bonus, 25 min): Ice Melt Race.</b> Put 3 equal ice cubes on 3 plates: plain, 1 tsp table salt, and 1 tsp sugar. Photograph them every 5 minutes for 20 minutes. Which melted fastest? Explain with ion–dipole forces and particle counts. (Salt splits into ions. Sugar stays as whole molecules, and a teaspoon of sugar holds far fewer particles.)</div>
 <div class="card">
-<h3 style="margin-top:0">📝 Case Notes (teacher-graded)</h3><p class="small" style="margin-top:-4px">Each mission is worth 5 points: 1 for unlocking the clue, plus 1 for each of the four Case Notes.</p>
-<div class="q"><div class="q-h">5.1 · The slushy sports drink <span class="q-chip">1 pt</span></div><div class="q-b">Both bottles sat in the same freezing room. Explain why the water froze solid but the sports drink didn't. Use <b>hydrogen bonds</b> and <b>ion–dipole forces</b>.<textarea data-save="m5q1" data-q="5.1 Sports drink vs water"></textarea></div></div>
-<div class="q"><div class="q-h">5.2 · Why CaCl₂ wins <span class="q-chip">1 pt</span></div><div class="q-b">Give two reasons calcium chloride works at temperatures where road salt fails. Write the ions each one releases.<textarea data-save="m5q2" data-q="5.2 CaCl2 vs NaCl"></textarea></div></div>
-<div class="q"><div class="q-h">5.3 · Rank them <span class="q-chip">1 pt</span></div><div class="q-b">Rank the four IMFs from weakest to strongest and give one real example of each from this case (or from your body or sport).<textarea data-save="m5q3" data-q="5.3 IMF ranking with examples"></textarea></div></div>
-<div class="q"><div class="q-h">5.4 · Real case: the Iceman <span class="q-chip">1 pt</span></div><div class="q-b">Use hydrogen bonding to explain why ice crystals damage cells, and how that revealed the body had been frozen. Then connect it to the frozen water bottle in the heist <i>and</i> to something from your own kitchen.<textarea data-save="m5q4" data-q="5.4 · Real case: the Iceman"></textarea></div></div>
+<h3 style="margin-top:0">📝 Case Notes: answer in your Case File doc</h3><p class="small" style="margin-top:-4px">Each mission is worth 5 points: 1 for unlocking the clue, plus 1 for each of the four Case Notes.</p>
+<div class="q"><div class="q-h">5.1 · The slushy sports drink <span class="q-chip">1 pt</span></div><div class="q-b">Both bottles sat in the same freezing room. Explain why the water froze solid but the sports drink didn't. Use <b>hydrogen bonds</b> and <b>ion–dipole forces</b>.<div class="docchip">✍️ Answer in your Case File · <b>Question 5.1</b></div></div></div>
+<div class="q"><div class="q-h">5.2 · Why CaCl₂ wins <span class="q-chip">1 pt</span></div><div class="q-b">Give two reasons calcium chloride works at temperatures where road salt fails. Write the ions each one releases.<div class="docchip">✍️ Answer in your Case File · <b>Question 5.2</b></div></div></div>
+<div class="q"><div class="q-h">5.3 · Rank them <span class="q-chip">1 pt</span></div><div class="q-b">Rank the four IMFs from weakest to strongest and give one real example of each from this case (or from your body or sport).<div class="docchip">✍️ Answer in your Case File · <b>Question 5.3</b></div></div></div>
+<div class="q"><div class="q-h">5.4 · Real case: the Iceman <span class="q-chip">1 pt</span></div><div class="q-b">Use hydrogen bonding to explain why ice crystals damage cells, and how that revealed the body had been frozen. Then connect it to the frozen water bottle in the heist <i>and</i> to something from your own kitchen.<div class="docchip">✍️ Answer in your Case File · <b>Question 5.4</b></div></div></div>
 </div>
-<div class="submitbar"><button class="gold" data-copy="p-m5">📋 Copy Mission 5 answers</button><button class="ghost" data-download="p-m5" data-file="mission5">⬇ Download</button><button onclick="go('m6')">Next: Mission 6 →</button></div>
+<div class="submitbar"><button onclick="go('m6')">Next: Mission 6 →</button></div>
 </section>
 
 <!-- ================= MISSION 6 ================= -->
@@ -639,18 +639,7 @@ svg text{font-family:"Work Sans",sans-serif}
 <div class="ctrl"><span style="font-weight:600">Solvent:</span><button class="pill sel" id="solW" data-s="w">💧 Water</button><button class="pill" id="solA" data-s="a">🧴 Rubbing alcohol</button><button class="gold" id="runBtn">▶ Run</button><button class="ghost" id="resetBtn">↻ Reset</button></div>
 <p class="small phone-only">📱 On a phone: swipe the tank sideways to see all seven strips, or turn your phone sideways.</p><div class="cscroll"><canvas id="chromCv" width="760" height="540"></canvas></div>
 <div class="measure" id="measure">Measurements appear here.</div>
-<h4>📊 Data Table</h4>
-<p class="small">Record each spot as <b>color = R<sub>f</sub></b>, e.g. "blue = 0.82, yellow = 0.20". Write "no movement" if nothing moved.</p>
-<div class="tablewrap"><table>
-<tr><th>Sample</th><th>💧 Water</th><th>🧴 Alcohol</th></tr>
-<tr><td><b>Ransom note</b></td><td><input type="text" data-save="rw0" data-q="Ransom – water"></td><td><input type="text" data-save="ra0" data-q="Ransom – alcohol"></td></tr>
-<tr><td>Gus</td><td><input type="text" data-save="rw1" data-q="Gus – water"></td><td><input type="text" data-save="ra1" data-q="Gus – alcohol"></td></tr>
-<tr><td>Coach Rivera</td><td><input type="text" data-save="rw2" data-q="Rivera – water"></td><td><input type="text" data-save="ra2" data-q="Rivera – alcohol"></td></tr>
-<tr><td>Dee</td><td><input type="text" data-save="rw3" data-q="Dee – water"></td><td><input type="text" data-save="ra3" data-q="Dee – alcohol"></td></tr>
-<tr><td>Sam</td><td><input type="text" data-save="rw4" data-q="Sam – water"></td><td><input type="text" data-save="ra4" data-q="Sam – alcohol"></td></tr>
-<tr><td>Chef Marco</td><td><input type="text" data-save="rw5" data-q="Marco – water"></td><td><input type="text" data-save="ra5" data-q="Marco – alcohol"></td></tr>
-<tr><td>Priya</td><td><input type="text" data-save="rw6" data-q="Priya – water"></td><td><input type="text" data-save="ra6" data-q="Priya – alcohol"></td></tr>
-</table></div>
+<div class="docchip" style="margin-top:12px">📊 Record every spot's R<sub>f</sub> in the <b>R<sub>f</sub> data table</b> in your Case File (Mission 6). Write each spot as color = R<sub>f</sub>, for example "blue = 0.82".</div>
 </div>
 <div class="card">
 <h3 style="margin-top:0">🔍 Evidence Check</h3>
@@ -665,7 +654,7 @@ svg text{font-family:"Work Sans",sans-serif}
 <div class="clue" data-clue="m6"><div class="lockface"><div class="big">🔒</div>Clue locked. Pass the Evidence Check to open it.</div>
 <div class="open"><h4>🖊️ CLUE #6 · DOCUMENT EXAMINER</h4>
 <p style="margin:0">A pen matches only if <b>every</b> spot's R<sub>f</sub> matches the ransom note in <b>both</b> solvents. <b>Cross off</b> every remaining suspect whose pen fails either test.</p>
-<p style="margin-bottom:0">If your notebook now has exactly one card left in each column, head to <b>⚖️ Accusation</b>.</p></div></div>
+<p style="margin-bottom:0">If your notebook now has exactly one card left in each column, head to <b>⚖️ Accusation</b>.</p><p class="code" style="margin:12px 0 0;padding:8px 12px;border-radius:8px;background:#3a2a10;color:#f4d98a">🔑 <b>Clue code: <span class="mono">INK-91</span></b>. Write it in the Clue Code Log in your Case File.</p></div></div>
 <article class="realcase"><header><span class="yr">1983 · WEST GERMANY</span><h3>🗞️ Real Case File: The Hitler Diaries: the forgery that ink and paper exposed</h3><button class="listen" style="color:#f4d98a;border-color:#f4d98a" data-target="rc-m6" data-title="Real case file">🎧 Listen</button></header><div class="rb" id="rc-m6">
 <p>In 1983, the German magazine <i>Stern</i> paid millions for <b>60 volumes</b> of diaries supposedly written by Adolf Hitler, and announced the "discovery" of the century. Handwriting experts had been fooled. Within two weeks, forensic chemists at West Germany's Federal Archives and federal police lab proved they were fakes. The <b>paper glowed under UV light</b> because it contained optical brighteners that didn't exist until the 1950s. <b>Ink analysis</b> (including chromatography) showed the ink was far too new: written within the last couple of years, not during World War II. The forger, Konrad Kujau, went to prison.</p>
 <div class="conn"><b>🔗 The chemistry connection:</b> Ink is a <b>mixture of dyes</b> with different polarities. Chromatography separates them, and examiners compare the pattern against <b>reference libraries of thousands of known inks</b>, the same way you compared the ransom note to the six staff pens. One solvent isn't always enough. A match in several conditions is what holds up in court.</div>
@@ -673,13 +662,13 @@ svg text{font-family:"Work Sans",sans-serif}
 
 <div class="fieldwork"><b>🧪 Field Work (+1 bonus, 30 min): Kitchen Chromatography.</b> Cut coffee filters into strips. Have someone secretly write a "ransom dot" with one of 3–4 dark markers (mix washable and permanent). Put a dot from each marker on its own strip, 2 cm from the bottom, and stand the strips in 1 cm of water. Identify the mystery marker and photograph your strips next to a ruler with R<sub>f</sub> values. If you have rubbing alcohol, test the permanent marker in it. ⚠️ Alcohol is flammable, so keep it away from flames.</div>
 <div class="card">
-<h3 style="margin-top:0">📝 Case Notes (teacher-graded)</h3><p class="small" style="margin-top:-4px">Each mission is worth 5 points: 1 for unlocking the clue, plus 1 for each of the four Case Notes.</p>
-<div class="q"><div class="q-h">6.1 · The look-alike <span class="q-chip">1 pt</span></div><div class="q-b">Which pen matched in water but <b>not</b> in alcohol? Use R<sub>f</sub> values from your table to prove it.<textarea data-save="m6q1" data-q="6.1 Look-alike pen"></textarea></div></div>
-<div class="q"><div class="q-h">6.2 · Polarity explains it <span class="q-chip">1 pt</span></div><div class="q-b">How can two pink dyes travel the same distance in water but different distances in alcohol? Use "polar," "like dissolves like," and IMFs.<textarea data-save="m6q2" data-q="6.2 Why the solvents differ"></textarea></div></div>
-<div class="q"><div class="q-h">6.3 · Permanent marker <span class="q-chip">1 pt</span></div><div class="q-b">Why are "permanent" markers permanent in the rain but not against rubbing alcohol?<textarea data-save="m6q3" data-q="6.3 Permanent marker"></textarea></div></div>
-<div class="q"><div class="q-h">6.4 · Real case: the Hitler Diaries <span class="q-chip">1 pt</span></div><div class="q-b">Explain how ink chromatography plus a <b>reference library</b> of known inks works, and compare it to your ransom-note lineup. Besides the ink, what other evidence exposed the forgery, and why do investigators want <b>several independent tests</b> that agree?<textarea data-save="m6q4" data-q="6.4 · Real case: the Hitler Diaries"></textarea></div></div>
+<h3 style="margin-top:0">📝 Case Notes: answer in your Case File doc</h3><p class="small" style="margin-top:-4px">Each mission is worth 5 points: 1 for unlocking the clue, plus 1 for each of the four Case Notes.</p>
+<div class="q"><div class="q-h">6.1 · The look-alike <span class="q-chip">1 pt</span></div><div class="q-b">Which pen matched in water but <b>not</b> in alcohol? Use R<sub>f</sub> values from your table to prove it.<div class="docchip">✍️ Answer in your Case File · <b>Question 6.1</b></div></div></div>
+<div class="q"><div class="q-h">6.2 · Polarity explains it <span class="q-chip">1 pt</span></div><div class="q-b">How can two pink dyes travel the same distance in water but different distances in alcohol? Use "polar," "like dissolves like," and IMFs.<div class="docchip">✍️ Answer in your Case File · <b>Question 6.2</b></div></div></div>
+<div class="q"><div class="q-h">6.3 · Permanent marker <span class="q-chip">1 pt</span></div><div class="q-b">Why are "permanent" markers permanent in the rain but not against rubbing alcohol?<div class="docchip">✍️ Answer in your Case File · <b>Question 6.3</b></div></div></div>
+<div class="q"><div class="q-h">6.4 · Real case: the Hitler Diaries <span class="q-chip">1 pt</span></div><div class="q-b">Explain how ink chromatography plus a <b>reference library</b> of known inks works, and compare it to your ransom-note lineup. Besides the ink, what other evidence exposed the forgery, and why do investigators want <b>several independent tests</b> that agree?<div class="docchip">✍️ Answer in your Case File · <b>Question 6.4</b></div></div></div>
 </div>
-<div class="submitbar"><button class="gold" data-copy="p-m6">📋 Copy Mission 6 answers</button><button class="ghost" data-download="p-m6" data-file="mission6">⬇ Download</button><button onclick="go('final')">Next: Make your accusation →</button></div>
+<div class="submitbar"><button onclick="go('final')">Next: Make your accusation →</button></div>
 </section>
 
 <!-- ================= FINAL ================= -->
@@ -744,7 +733,7 @@ svg text{font-family:"Work Sans",sans-serif}
 <li>"The Iceman": <a href="https://www.britannica.com/biography/Richard-Kuklinksi" target="_blank">Britannica</a> · <a href="https://www.ojp.gov/ncjrs/virtual-library/abstracts/iceman-murder-one-series-contract-murders" target="_blank">Office of Justice Programs</a></li>
 <li>Hitler Diaries: <a href="https://www.britannica.com/topic/Hitle-Diaries" target="_blank">Britannica</a> · <a href="https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/hitler-diaries" target="_blank">Encyclopedia.com</a></li>
 </ul></div>
-<div class="submitbar"><button class="gold" data-copy="p-final">📋 Copy accusation + notebook + evidence log</button><button class="ghost" data-download="p-final" data-file="case-closed">⬇ Download</button></div>
+<div class="submitbar"><span>✍️ Write your accusation and plan your report in the <b>Final</b> section of your Case File.</span></div>
 </section>
 
 <p class="footer">YSC Academy · Advanced Chemistry · Unit 3 · The Midnight Trophy Heist</p>
@@ -753,7 +742,7 @@ svg text{font-family:"Work Sans",sans-serif}
 <button class="fab" id="fab">📓 Notebook</button>
 <div class="modal" id="nbModal"><div class="sheet">
 <div class="sec-head"><h2 style="margin:0;flex:1">📓 Detective Notebook</h2><button class="ghost" id="nbClose">Close ✕</button></div>
-<p class="small">Tap a card to cross it off (tap again to undo). Only cross something off when a clue gives you a reason to.</p>
+<p class="small">Tap a card to cross it off (tap again to undo). Only cross something off when a clue gives you a reason to. Keep the same cross-offs in the Detective Notebook table in your Case File.</p><div class="restore" style="margin:8px 0 12px;padding:10px 12px;border-radius:12px;background:var(--bg)"><b>🔁 Restore clues on this device:</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><input type="text" class="restoreIn" placeholder="Type your clue codes" style="flex:1;min-width:180px" autocapitalize="characters"><button class="restoreBtn">Restore</button></div><div class="fb restoreMsg"></div></div>
 <div id="nbModalBody"></div>
 </div></div>
 <script>
@@ -842,6 +831,17 @@ function renderTable(){var h='<tr><th>Sample</th>'+TESTS.map(function(t){return 
  ORDER.forEach(function(k){h+='<tr><td>'+S[k].short+'</td>'+TESTS.map(function(t){var v=log[k+'|'+t[0]];return v?'<td>'+v+'</td>':'<td class="empty">–</td>'}).join('')+'</tr>';});
  document.getElementById('dataTab').innerHTML=h;}
 renderTable();
+
+// ================= RESTORE FROM CLUE CODES =================
+var CODES={'VOLT-17':'m1','LABEL-42':'m2','FLAME-08':'m3','GLOVE-63':'m4','FROST-26':'m5','INK-91':'m6'};
+document.querySelectorAll('.restore').forEach(function(box){
+ var inp=box.querySelector('.restoreIn'),btn=box.querySelector('.restoreBtn'),msg=box.querySelector('.restoreMsg');
+ function go2(){var raw=(inp.value||'').toUpperCase().replace(/[–—_]/g,'-');var found=[],bad=[];
+  raw.split(/[\s,;]+/).filter(Boolean).forEach(function(tok){var t=tok.replace(/^([A-Z]+)-?(\d+)$/,'$1-$2');if(CODES[t]){if(found.indexOf(CODES[t])<0)found.push(CODES[t]);}else bad.push(tok);});
+  found.forEach(function(m){unlock(m,true);});
+  if(found.length){msg.className='fb ok restoreMsg';msg.textContent='✓ Restored '+found.map(function(m){return 'Clue #'+m.slice(1);}).join(', ')+'.'+(bad.length?' Not recognized: '+bad.join(', '):'')+' Cross off your cards again to match your Case File.';inp.value='';}
+  else{msg.className='fb no restoreMsg';msg.textContent=raw?'Those codes weren\'t recognized. Check the spelling in your Case File (example: VOLT-17).':'Type at least one clue code.';}}
+ btn.onclick=go2;inp.addEventListener('keydown',function(e){if(e.key==='Enter')go2();});});
 
 // ================= LIFELIKE LAB RENDERER =================
 var cv=document.getElementById('benchCv'),cx=cv.getContext('2d'),W=720,H=360,raf=null;
