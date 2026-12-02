@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Midnight Trophy Heist · Unit 3 Chemistry Mystery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{
+  --bg:#f5f3ec; --card:#ffffff; --ink:#1d2a24; --muted:#5b6b63; --line:#dfe5df;
+  --green-900:#0f3b2c; --green-700:#1c5a43; --green-500:#2f7d5f; --green-100:#e3f1ea;
+  --gold:#d9a521; --gold-100:#fbf1d4;
+  --ionic:#e0662b; --ionic-100:#fde6d9;      /* ionic = orange */
+  --cov:#14928f;   --cov-100:#d8f1ef;        /* covalent = teal */
+  --imf:#c08a12;   --imf-100:#fbefd0;        /* forces = gold */
+  --water:#2f6fd0; --water-100:#dde9fb;      /* water / polarity = blue */
+  --neg:#2f6fd0; --pos:#d6453d;
+  --shadow:0 2px 10px rgba(15,59,44,.08);
+  --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101714; --card:#18221d; --ink:#e8efe9; --muted:#a3b3aa; --line:#2b3a32;
+    --green-100:#1b3328; --gold-100:#3a3016; --ionic-100:#3d2418; --cov-100:#143634;
+    --imf-100:#3a2f12; --water-100:#172a47; --shadow:0 2px 12px rgba(0,0,0,.4);
+    --neg:#6ea2f2; --pos:#f07a72;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Work Sans",system-ui,sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;line-height:1.2;margin:.2em 0 .5em}
+h2{font-size:1.8rem}h3{font-size:1.3rem}
+.mono,code{font-family:"IBM Plex Mono",monospace}
+sub,sup{font-size:.72em}
+a{color:var(--green-500)}
+.progress{position:fixed;top:0;left:0;height:5px;background:linear-gradient(90deg,var(--gold),var(--ionic));width:0;z-index:50;transition:width .1s}
+.mast{background:linear-gradient(135deg,#0b2e22 0%,#1c5a43 60%,#2f7d5f 100%);color:#fff;padding:34px 22px 30px;position:relative;overflow:hidden}
+.mast .inner{max-width:980px;margin:0 auto;position:relative;z-index:2}
+.mast .kicker{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#f4d98a}
+.mast h1{font-size:clamp(2rem,5vw,3.1rem);margin:.25em 0 .3em}
+.mast p{max-width:700px;opacity:.93;margin:0}
+.mast svg.bg{position:absolute;right:-30px;top:-20px;opacity:.16;width:360px;z-index:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:.85rem;font-weight:600;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 70px}
+.nav{position:sticky;top:5px;z-index:40;background:var(--bg);padding:8px 0;margin-bottom:6px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.nav a{white-space:nowrap;text-decoration:none;font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.nav a:hover{border-color:var(--green-500)}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin:18px 0;border:1px solid var(--line)}
+.sec{scroll-margin-top:60px;margin-top:34px}
+.sec-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sec-num{font-family:"IBM Plex Mono",monospace;background:var(--green-900);color:#f4d98a;border-radius:10px;padding:4px 10px;font-size:.9rem}
+.sec-head h2{margin:0;flex:1}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.mini{border-radius:14px;padding:16px;border:1px solid var(--line);background:var(--card)}
+.mini h4{margin:0 0 6px;font-size:1.08rem}
+.t-ionic{border-left:6px solid var(--ionic);background:var(--ionic-100)}
+.t-cov{border-left:6px solid var(--cov);background:var(--cov-100)}
+.t-imf{border-left:6px solid var(--imf);background:var(--imf-100)}
+.t-water{border-left:6px solid var(--water);background:var(--water-100)}
+.t-gold{border-left:6px solid var(--gold);background:var(--gold-100)}
+.t-green{border-left:6px solid var(--green-500);background:var(--green-100)}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:6px;font-weight:600}
+.tag.winter{background:#d9ecff;color:#174b85}.tag.forensic{background:#efe0ff;color:#5b2a8c}.tag.body{background:#ffe1dc;color:#9b2c1f}.tag.core{background:var(--green-100);color:var(--green-700)}
+@media (prefers-color-scheme: dark){.tag.winter{background:#173252;color:#a9d0ff}.tag.forensic{background:#33204a;color:#d8b8ff}.tag.body{background:#46201b;color:#ffb3a8}}
+.real{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:14px 16px;margin:12px 0;background:var(--gold-100);border:1px dashed var(--gold)}
+.real .ico{font-size:1.6rem;line-height:1}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.steps li{counter-increment:s;position:relative;padding:8px 0 8px 46px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:32px;height:32px;border-radius:50%;background:var(--green-700);color:#fff;font-weight:700;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--green-900);color:#fff;font-weight:600}
+tr:nth-child(even) td{background:rgba(127,160,140,.07)}
+.tablewrap{overflow-x:auto}
+button,.btn{font-family:inherit;font-size:.95rem;font-weight:600;border:none;border-radius:10px;padding:9px 16px;cursor:pointer;background:var(--green-700);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:hover,.btn:hover{background:var(--green-500)}
+button.ghost{background:transparent;color:var(--green-700);border:2px solid var(--green-500)}
+@media (prefers-color-scheme: dark){button.ghost{color:#8fd3b4}}
+button.gold{background:var(--gold);color:#2a1f00}
+button:disabled{opacity:.45;cursor:not-allowed}
+.listen{background:transparent;color:var(--water);border:2px solid var(--water);padding:5px 12px;font-size:.85rem;border-radius:999px}
+.listen.playing{background:var(--water);color:#fff}
+.hint{margin:10px 0}
+.hint>summary{cursor:pointer;list-style:none;display:inline-block;padding:6px 14px;border:2px solid var(--cov);border-radius:999px;color:var(--cov);font-weight:600;font-size:.9rem}
+.hint>summary::-webkit-details-marker{display:none}
+.hint[open]>summary{background:var(--cov);color:#fff}
+.hint>div{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--cov-100);border-left:5px solid var(--cov)}
+.q{border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:16px 0;background:var(--card)}
+.q-h{background:var(--green-900);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600}
+.q-chip{background:var(--gold);color:#2a1f00;font-family:"IBM Plex Mono",monospace;font-size:.75rem;padding:3px 10px;border-radius:999px}
+.q-b{padding:14px 16px}
+textarea,input[type=text],input[type=number],select{font-family:inherit;font-size:1rem;width:100%;padding:10px 12px;border-radius:10px;border:2px solid #b9dcc8;background:#f0faf4;color:var(--ink)}
+@media (prefers-color-scheme: dark){textarea,input[type=text],input[type=number],select{background:#14281f;border-color:#2e5a45}}
+textarea{min-height:90px;resize:vertical}
+label.lbl{font-weight:600;display:block;margin:10px 0 4px}
+.fb{margin-top:8px;font-weight:600;min-height:1.4em}
+.fb.ok{color:#1f8a4c}.fb.no{color:var(--pos)}
+.big-formula{font-family:"IBM Plex Mono",monospace;font-size:1.6rem;font-weight:600}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pill{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:600;cursor:pointer}
+.pill.sel{border-color:var(--green-500);background:var(--green-100)}
+.pill.right{border-color:#1f8a4c;background:#d9f5e3;color:#0d4f28}
+.pill.wrong{border-color:var(--pos);background:#fde0de;color:#7a1d17}
+.callout{border-radius:14px;padding:14px 16px;margin:12px 0;background:var(--green-100);border-left:6px solid var(--green-500)}
+.warn{background:var(--ionic-100);border-left-color:var(--ionic)}
+.footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:40px}
+.option{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);margin:20px 0}
+.option>header{padding:16px 20px;color:#fff;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.option>header .ico{font-size:2rem}
+.option>header h3{margin:0;font-size:1.35rem}
+.option>header p{margin:2px 0 0;opacity:.92;font-size:.95rem}
+.option .body{padding:18px 20px}
+.o-kitchen>header{background:linear-gradient(120deg,#b8501c,#e0662b)}
+.o-virtual>header{background:linear-gradient(120deg,#0e6c69,#14928f)}
+.o-art>header{background:linear-gradient(120deg,#6a2f96,#9a55c9)}
+.o-research>header{background:linear-gradient(120deg,#1d4f9a,#2f6fd0)}
+.option details.more>summary{cursor:pointer;font-weight:700;color:var(--green-700);padding:8px 0}
+@media (prefers-color-scheme: dark){.option details.more>summary{color:#8fd3b4}}
+.checklist{list-style:none;padding:0}
+.checklist li{padding:6px 0 6px 32px;position:relative}
+.checklist li::before{content:"☐";position:absolute;left:4px;top:4px;font-size:1.15rem;color:var(--green-500)}
+.rubric td:last-child,.rubric th:last-child{text-align:center;width:70px}
+.points{font-family:"IBM Plex Mono",monospace;font-weight:700}
+.audio-bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--green-900);color:#fff;border-radius:999px;padding:8px 10px 8px 18px;display:none;align-items:center;gap:10px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.3);font-size:.9rem;max-width:94vw}
+.audio-bar.on{display:flex}
+.audio-bar button{padding:6px 12px;border-radius:999px;font-size:.85rem}
+.audio-bar select{width:auto;padding:4px 6px;font-size:.85rem;background:#1c5a43;color:#fff;border-color:#2f7d5f}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.timeline .mini h4 .mono{font-size:.8rem;color:var(--muted);display:block}
+svg text{font-family:"Work Sans",sans-serif}
+.center{text-align:center}
+.small{font-size:.88rem;color:var(--muted)}
+@media print{.nav,.progress,.audio-bar,.listen,button{display:none!important}.card,.option{box-shadow:none;break-inside:avoid}}
+.tabs{position:sticky;top:5px;z-index:40;background:var(--bg);padding:8px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:6px}
+.tabs button{white-space:nowrap;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.85rem}
+.tabs button.on{background:var(--green-900);color:#f4d98a;border-color:var(--green-900)}
+.tabs button .ok{color:#2fbf71}
+.panel{display:none}.panel.on{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.mhead{border-radius:18px;padding:20px 22px;color:#fff;background:linear-gradient(130deg,#1a1a2e,#3b2a5a 55%,#6a3b6f);position:relative;overflow:hidden;margin-top:8px}
+.mhead .mono{color:#f4d98a;font-size:.8rem;letter-spacing:.12em}
+.mhead h2{margin:.2em 0 .3em;font-size:clamp(1.6rem,4vw,2.2rem)}
+.mhead .chips{margin-top:8px}
+.case-file{background:repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(0,0,0,.05) 28px),#f7ecd0;color:#3a2a10;border-radius:6px;padding:20px 22px;box-shadow:var(--shadow);border:1px solid #e3cf9a;position:relative;margin:16px 0}
+.case-file .stamp{position:absolute;right:16px;top:12px;transform:rotate(8deg);border:3px solid #b3261e;color:#b3261e;font-family:"IBM Plex Mono";font-weight:700;padding:2px 10px;border-radius:6px;font-size:.8rem;background:rgba(247,236,208,.8)}
+.case-file h3{color:#3a2a10;margin-top:4px}
+.case-file .listen{color:#1d4f9a;border-color:#1d4f9a}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.person{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.person .av{font-size:2rem;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--gold-100)}
+.person b{display:block}
+.person .small{line-height:1.4}
+.clue{border-radius:16px;margin:16px 0;overflow:hidden;border:2px dashed #8a7a5a}
+.clue .lockface{padding:18px;text-align:center;background:repeating-linear-gradient(45deg,#2a2438,#2a2438 12px,#332b45 12px,#332b45 24px);color:#d8cfee}
+.clue .lockface .big{font-size:2.2rem}
+.clue .open{display:none;padding:18px 20px;background:#fff8e1;color:#3a2a10;border-left:8px solid #b3261e}
+.clue.unlocked{border:2px solid #b3261e;box-shadow:0 0 0 4px rgba(179,38,30,.12)}
+.clue.unlocked .lockface{display:none}.clue.unlocked .open{display:block;animation:fade .5s}
+.clue .open h4{margin:0 0 6px;font-family:"IBM Plex Mono";letter-spacing:.06em;color:#b3261e}
+.chk{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,220px);gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.chk:last-of-type{border-bottom:none}
+.chk.right select,.chk.right input{border-color:#1f8a4c;background:#d9f5e3;color:#0d4f28}
+.chk.wrong select,.chk.wrong input{border-color:var(--pos);background:#fde0de;color:#7a1d17}
+@media(max-width:560px){.chk{grid-template-columns:1fr}}
+.fab{position:fixed;right:16px;bottom:16px;z-index:70;border-radius:999px;padding:12px 18px;background:#3b2a5a;box-shadow:0 6px 18px rgba(0,0,0,.3);font-size:1rem}
+.fab:hover{background:#5a3f86}
+.modal{position:fixed;inset:0;background:rgba(10,10,20,.6);z-index:80;display:none;align-items:flex-start;justify-content:center;padding:20px 10px;overflow:auto}
+.modal.on{display:flex}
+.modal .sheet{background:var(--card);border-radius:18px;max-width:900px;width:100%;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.nb{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.nb h4{margin:0 0 6px;font-family:"IBM Plex Mono";font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
+.nb .col{background:var(--bg);border-radius:14px;padding:10px}
+.card-x{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:8px 10px;margin:5px 0;font-weight:600;font-size:.92rem}
+.card-x .e{font-size:1.3rem}
+.card-x.x{opacity:.5;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#b3261e;background:repeating-linear-gradient(-45deg,transparent,transparent 6px,rgba(179,38,30,.08) 6px,rgba(179,38,30,.08) 12px)}
+.card-x.x::after{content:"✕";margin-left:auto;color:#b3261e;font-size:1.2rem}
+.card-x:hover{border-color:#6a3b6f}
+.log{margin-top:14px}
+.log .item{border-left:5px solid #b3261e;background:#fff8e1;color:#3a2a10;border-radius:8px;padding:10px 12px;margin:8px 0;font-size:.92rem}
+.log .item>b{font-family:"IBM Plex Mono";font-size:.78rem;color:#b3261e;display:block}
+.bench{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:820px){.bench{grid-template-columns:250px minmax(0,1fr)}}
+.samples{display:flex;flex-direction:column;gap:8px}
+.samp{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:8px 10px;font-weight:600}
+.samp:hover{background:var(--green-100)}
+.samp.sel{border-color:var(--gold);background:var(--gold-100)}
+.samp .dot{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:"IBM Plex Mono";color:#fff;font-size:.78rem;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.samp small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
+.testbtns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.testbtns button{font-size:.85rem;padding:7px 11px;background:var(--cov)}
+#benchCv,#chromCv,#washCv{width:100%;height:auto;border-radius:14px;display:block}
+#benchCv{background:#0f1d18}
+#chromCv{background:#efe9dc;cursor:crosshair;touch-action:manipulation}
+.result{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--gold-100);border-left:5px solid var(--gold);min-height:52px;font-weight:500}
+.dtab td,.dtab th{font-size:.78rem;padding:5px 6px;min-width:92px}
+.dtab td:first-child{font-weight:700;min-width:110px}
+.dtab td.empty{color:var(--muted)}
+.measure{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--water-100);border-left:5px solid var(--water);font-family:"IBM Plex Mono",monospace;font-size:.95rem;min-height:44px}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.mol{text-align:center;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.mol svg{width:100%;max-width:190px;height:110px;display:block;margin:0 auto}
+.mol select{margin-top:6px}
+.mol.right select{border-color:#1f8a4c;background:#d9f5e3;color:#0d4f28}.mol.wrong select{border-color:var(--pos);background:#fde0de;color:#7a1d17}
+.ransom{font-family:"Fraunces",serif;font-size:1.25rem;background:#fff;color:#1a1a1a;display:inline-block;padding:8px 14px;transform:rotate(-1.5deg);box-shadow:0 2px 6px rgba(0,0,0,.2);margin:8px 0}
+.ransom span:nth-child(odd){font-family:"IBM Plex Mono";background:#ffe}
+.photo{background:#111;color:#eee;border-radius:12px;padding:14px;font-family:"IBM Plex Mono";font-size:.85rem}
+.submitbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;padding:14px;border-radius:14px;background:var(--green-100)}
+.solved{display:none;text-align:center;padding:22px;border-radius:18px;background:linear-gradient(130deg,#0b2e22,#1c5a43);color:#fff;margin:16px 0}
+.solved.on{display:block;animation:fade .6s}
+.sched td:first-child{font-family:"IBM Plex Mono";white-space:nowrap}
+.fieldwork{border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--ionic-100);border-left:6px solid var(--ionic)}
+.realcase{border-radius:18px;overflow:hidden;margin:18px 0;border:1px solid #2b2b2b;box-shadow:var(--shadow);background:var(--card)}
+.realcase header{background:linear-gradient(120deg,#111,#2b2b2b);color:#fff;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.realcase header .yr{font-family:"IBM Plex Mono";background:#f4d98a;color:#2a1f00;border-radius:8px;padding:3px 10px;font-weight:700;font-size:.85rem}
+.realcase header h3{margin:0;color:#fff;flex:1;font-size:1.2rem}
+.realcase .rb{padding:16px 18px}
+.realcase .conn{border-radius:12px;padding:12px 14px;background:var(--cov-100);border-left:5px solid var(--cov);margin:10px 0}
+.realcase .more{font-size:.85rem;color:var(--muted)}
+.cscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px}
+.phone-only{display:none}
+@media(max-width:700px){.cscroll canvas{min-width:680px}.phone-only{display:block}.big-formula{font-size:1.05rem!important;line-height:1.5}}
+@media(max-width:700px){.fab{padding:9px 13px;font-size:.9rem;right:10px;bottom:10px}}
+.docchip{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--gold-100);border:1px dashed var(--gold);font-weight:600}
+</style></head><body><div class="progress"></div>
+
+<header class="mast" style="background:linear-gradient(135deg,#120f1f 0%,#2d2145 55%,#5c3463 100%)"><div class="inner">
+<div class="kicker">Advanced Chemistry · Unit 3 · A Chemistry Whodunit</div>
+<h1>The Midnight Trophy Heist</h1>
+<p>The night before the championship, the trophy disappeared. Six staff members had keys, the side door was frozen shut, and someone melted their way in. Use naming, bonding, polarity and intermolecular forces to work out <b>who</b> took it, <b>where</b> it's hidden, and <b>how</b> they got in.</p>
+<div class="chips"><span class="chip">🕵️ 6 missions + final case report</span><span class="chip">🏆 60 points total</span><span class="chip">📅 2½ weeks</span><span class="chip">🎧 Listen on the go</span><span class="chip">📓 Detective notebook</span></div>
+</div></header>
+<div class="wrap">
+<nav class="tabs" id="tabs">
+<button data-p="brief">🗂 Case Briefing</button>
+<button data-p="m1">1 · Tug-of-War</button>
+<button data-p="m2">2 · Sign-Out Sheet</button>
+<button data-p="m3">3 · Crime Lab</button>
+<button data-p="m4">4 · The Glove</button>
+<button data-p="m5">5 · Melt Down</button>
+<button data-p="m6">6 · Ransom Note</button>
+<button data-p="final">⚖️ Accusation</button>
+</nav>
+
+<!-- ================= BRIEFING ================= -->
+<section class="panel" id="p-brief">
+<div class="case-file"><span class="stamp">CASE #U3 · OPEN</span>
+<button class="listen" data-target="briefTxt" data-title="Case briefing">🎧 Listen to the briefing</button>
+<div id="briefTxt">
+<h3>Briefing: read this first, detective</h3>
+<p>It's the night before the championship final. At <b>6:00 a.m.</b> the custodian finds the trophy case at the training center wide open and empty. Here's what we know:</p>
+<ul>
+<li>The outdoor side door was <b>frozen shut</b> overnight. Someone melted the ice on its lock at about <b>12:40 a.m.</b> and got in. A white residue was left on the lock, which we're calling <b>Evidence L</b>.</li>
+<li>A trail of fine <b>white powder</b> leads away from the trophy case. We're calling it <b>Evidence X</b>.</li>
+<li>A <b>ransom note</b> turned up in the coaches' office.</li>
+<li>Six staff members had keys. Every one of them had a reason to be in the building with chemicals.</li>
+</ul>
+<p>Every mission follows the same pattern: <b>learn</b> a new piece of chemistry, <b>apply</b> it to the heist, then see how <b>real forensic scientists</b> used the same chemistry in a famous case.</p>
+<p style="margin-bottom:0">Like the board game <i>Clue</i>, you need to name the <b>WHO</b>, the <b>WHERE</b> (where the trophy is hidden), and the <b>HOW</b> (what melted the lock). Each mission teaches you one piece of chemistry and unlocks one clue. Use the clues to cross off cards in your <b>📓 Detective Notebook</b> (the button in the bottom corner). When only one card in each column is left, you're ready to make your accusation.</p>
+</div></div>
+
+<h3>👥 The Suspects</h3>
+<div class="people">
+<div class="person"><div class="av">🧑‍🌾</div><div><b>Gus · Groundskeeper</b><span class="small">Spreads road salt and ice melt on every sidewalk. Left three open bags by the side door. Grumbles that the team "never thanks the grounds crew."</span></div></div>
+<div class="person"><div class="av">📋</div><div><b>Coach Rivera · Assistant Coach</b><span class="small">Lines the fields with chalk and red marking paint. Was passed over for head coach and is still bitter about it.</span></div></div>
+<div class="person"><div class="av">🍭</div><div><b>Dee · Concessions</b><span class="small">Runs the cotton candy machine (sugar) and the whipped-cream station. Was overheard telling a rival school's fan that "the trophy won't be there Saturday."</span></div></div>
+<div class="person"><div class="av">🩺</div><div><b>Sam · Athletic Trainer</b><span class="small">Epsom-salt recovery soaks, sodium bicarbonate capsules for athletes, and instant cold packs. Worked late taping ankles.</span></div></div>
+<div class="person"><div class="av">👨‍🍳</div><div><b>Chef Marco · Team Chef</b><span class="small">Bakes the team's recovery muffins with baking soda. Has been "working on a secret project" for the championship party.</span></div></div>
+<div class="person"><div class="av">🏊</div><div><b>Priya · Pool Technician</b><span class="small">Treats the pool with algaecide and "pH-down" powder. Wanted the trophy displayed at the pool and was overruled.</span></div></div>
+</div>
+
+<h3 style="margin-top:22px">🏢 The Rooms (possible hiding spots)</h3>
+<div class="tablewrap"><table>
+<tr><th>Room</th><th>What's stored there</th><th>Heated overnight?</th></tr>
+<tr><td>🚿 Locker Room</td><td>Showers, water bottles, sports drinks</td><td>Yes (20 °C)</td></tr>
+<tr><td>🍳 Kitchen</td><td>Cooking oil, vinegar, baking supplies</td><td>Yes (20 °C)</td></tr>
+<tr><td>🧊 Training Room</td><td>Ice-bath tubs (water), Epsom-salt soaks</td><td>Yes (18 °C)</td></tr>
+<tr><td>🏊 Pool Deck</td><td>Pool water, pool chemicals</td><td>Yes (27 °C)</td></tr>
+<tr><td>🛠 Equipment Shed</td><td>Snowblower, motor oil, gas can, ice-melt bags</td><td><b>No</b> (same as outside)</td></tr>
+<tr><td>☕ Coaches' Office</td><td>Coffee maker, water cooler, whiteboard</td><td>Yes (20 °C)</td></tr>
+</table></div>
+
+<h3 style="margin-top:22px">🔑 The Methods (what melted the frozen lock?)</h3>
+<div class="grid g3">
+<div class="mini t-water">🧂 <b>Road salt</b><br><span class="small">from Gus's bags</span></div>
+<div class="mini t-water">❄️ <b>Calcium chloride ice melt</b><br><span class="small">from Gus's bags</span></div>
+<div class="mini t-water">🍬 <b>Sugar</b><br><span class="small">from concessions</span></div>
+<div class="mini t-water">🧴 <b>Rubbing-alcohol de-icer spray</b><br><span class="small">from the lost-and-found</span></div>
+<div class="mini t-water">🔥 <b>Air-activated hand warmer</b><br><span class="small">from the equipment box</span></div>
+<div class="mini t-water">🧊 <b>Instant cold pack</b><br><span class="small">from the training room</span></div>
+</div>
+
+<div class="card" style="margin-top:22px">
+<h3 style="margin-top:0">📅 Mission schedule & points</h3>
+<div class="tablewrap"><table class="sched">
+<tr><th>When</th><th>Mission</th><th>Chemistry you'll learn</th><th>🗞️ Real case</th><th>Pts</th></tr>
+<tr><td>Week 1</td><td>1 · The Tug-of-War</td><td>Electronegativity; ionic vs covalent (the 1.7 rule)</td><td>Lafarge arsenic trial, 1840</td><td class="points">5</td></tr>
+<tr><td>Week 1</td><td>2 · The Sign-Out Sheet</td><td>Naming ionic, polyatomic, Roman-numeral, and covalent compounds</td><td>The "Teacup Poisoner," 1971</td><td class="points">5</td></tr>
+<tr><td>Week 2</td><td>3 · The Crime Lab</td><td>Identifying ions with lab tests; naming from evidence (virtual lab)</td><td>Chicago Tylenol murders, 1982</td><td class="points">5</td></tr>
+<tr><td>Week 2</td><td>4 · The Glove</td><td>Polarity, δ+ and δ−, polar vs nonpolar molecules, "like dissolves like"</td><td>Fingerprints from river weapons, today</td><td class="points">5</td></tr>
+<tr><td>Week 3</td><td>5 · Melt Down</td><td>The 4 intermolecular forces; ion–dipole, H-bonds and ice</td><td>"The Iceman," 1983</td><td class="points">5</td></tr>
+<tr><td>Week 3</td><td>6 · The Ransom Note</td><td>Chromatography; R<sub>f</sub> values; polarity in forensics</td><td>Hitler Diaries forgery, 1983</td><td class="points">5</td></tr>
+<tr><td>Before break</td><td>⚖️ Accusation + Case Report</td><td>Everything, using all your evidence (you pick the format)</td><td>Connect 2+ real cases to your evidence</td><td class="points">30</td></tr>
+</table></div>
+<p class="small" style="margin-bottom:0">Exact due dates are in Canvas. Each mission takes about 30–45 minutes. Optional 🧪 <b>Field Work</b> kitchen experiments in Missions 4, 5 and 6 earn +1 bonus each.</p>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">How every mission works</h3>
+<ol class="steps">
+<li><b>Read or listen to the briefing</b> 🎧, then the short <b>"Learn it"</b> lesson. The <a href="chem-unit3-study-guide.html" target="_blank">Unit 3 Study Guide</a> has more detail and practice.</li>
+<li><b>Pass the Evidence Check.</b> These are auto-checked questions. Get them all right and the <b>clue unlocks</b>. You can retry as many times as you need.</li>
+<li><b>Apply the clue</b> by crossing off cards in your 📓 Notebook.</li>
+<li><b>Open the 🗞️ Real Case File.</b> See how real forensic scientists used the same chemistry on a real case.</li>
+<li><b>Answer the Case Notes</b> (the written questions, graded by your teacher) in your <b>Case File</b> doc, and write down the clue code.</li>
+</ol>
+<div class="callout" style="margin-top:14px"><b>📄 Step 1: Get your Case File.</b> All your written answers go in a Google Doc that saves to your account, so you can switch between your phone and laptop anytime.<br><a class="btn" style="margin-top:8px" href="https://docs.google.com/document/d/1Vkm9Y9_3ty2rSoASGzg6T9fm06BaVH1LTKO5F_I4Cis/copy" target="_blank" rel="noopener">📄 Make my copy of the Case File</a> <span class="small">(or open it from the Canvas assignment if your teacher shared it there)</span></div>
+<div class="restore card" style="margin:14px 0 0;padding:16px"><b>🔁 Switching devices?</b> This page remembers your unlocked clues only on the device you used. Type the clue codes from your Case File to bring them back.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input type="text" class="restoreIn" placeholder="e.g. VOLT-17 LABEL-42" style="flex:1;min-width:200px" autocapitalize="characters"><button class="restoreBtn">Restore</button></div><div class="fb restoreMsg"></div></div>
+<button class="gold" onclick="go('m1')">Start Mission 1 →</button>
+</div>
+</section>
+
+<!-- ================= MISSION 1 ================= -->
+<section class="panel" id="p-m1">
+<div class="mhead"><div class="mono">MISSION 1 OF 6 · WEEK 1 · 5 PTS</div><h2>The Tug-of-War</h2><p style="margin:0">The field kit says both pieces of evidence contain ions. Which compounds can you cross off?</p>
+<div class="chips"><span class="chip">⚡ Electronegativity</span><span class="chip">🔗 Ionic vs covalent</span><span class="chip">📘 Study Guide §1</span></div></div>
+<div class="case-file"><span class="stamp">FIELD KIT</span>
+<button class="listen" data-target="m1brief,m1learn" data-title="Mission 1">🎧 Listen</button>
+<div id="m1brief"><p style="margin-top:8px">The first officer on scene ran a quick <b>conductivity test</b> on both pieces of evidence. She dissolved a pinch of each in water and dipped in two wires connected to a bulb. <b>Both lit up.</b> To use that result, you need to know which compounds are made of ions and which are made of molecules.</p></div></div>
+<div class="card" id="m1learn">
+<h3 style="margin-top:0">📖 Learn it: every bond is a tug-of-war</h3>
+<p><b>Electronegativity</b> measures how hard an atom pulls on shared electrons. Subtract the two values (big minus small):</p>
+<div class="grid g3">
+<div class="mini t-cov"><h4>Below 0.4</h4><b>Nonpolar covalent:</b> a fair share.</div>
+<div class="mini t-water"><h4>0.4 to 1.7</h4><b>Polar covalent:</b> a lopsided share.</div>
+<div class="mini t-ionic"><h4>Above 1.7</h4><b>Ionic:</b> the electron is taken, making + and − ions.</div>
+</div>
+<p><b>Why it matters for the case:</b> when an ionic compound dissolves, it splits into ions that can carry electric current, so the bulb lights. A covalent compound dissolves as whole neutral molecules, so the bulb stays dark. A shortcut you can trust: <b>a compound made only of nonmetals is covalent</b>, with one exception you'll meet in Mission 2: anything containing the <b>ammonium ion (NH<sub>4</sub><sup>+</sup>)</b> is ionic.</p>
+<div class="tablewrap"><table class="mono" style="font-size:.85rem"><tr><th>H</th><th>C</th><th>N</th><th>O</th><th>Na</th><th>Mg</th><th>K</th><th>Ca</th><th>Be</th><th>Cl</th></tr><tr><td>2.20</td><td>2.55</td><td>3.04</td><td>3.44</td><td>0.93</td><td>1.31</td><td>0.82</td><td>1.00</td><td>1.57</td><td>3.16</td></tr></table></div>
+<p class="small">Electronegativity values for this mission.</p>
+<details class="hint"><summary>💡 Hint: the Be–Cl trap</summary><div>Metal + nonmetal is <i>usually</i> ionic, but check the math. Be–Cl: 3.16 − 1.57 = 1.59, which is below 1.7, so it's covalent.</div></details>
+</div>
+<div class="card">
+<h3 style="margin-top:0">🔍 Evidence Check <span class="small">(get all 8 right to unlock the clue)</span></h3>
+<div class="checks" data-m="m1">
+<div class="chk"><span>Na–Cl in road salt</span><select data-ans="ionic"><option value="">choose…</option><option value="nonpolar">nonpolar covalent</option><option value="polar">polar covalent</option><option value="ionic">ionic</option></select></div>
+<div class="chk"><span>Ca–Cl in calcium chloride ice melt</span><select data-ans="ionic"><option value="">choose…</option><option value="nonpolar">nonpolar covalent</option><option value="polar">polar covalent</option><option value="ionic">ionic</option></select></div>
+<div class="chk"><span>K–Cl in a sports drink</span><select data-ans="ionic"><option value="">choose…</option><option value="nonpolar">nonpolar covalent</option><option value="polar">polar covalent</option><option value="ionic">ionic</option></select></div>
+<div class="chk"><span>Be–Cl (the trap)</span><select data-ans="polar"><option value="">choose…</option><option value="nonpolar">nonpolar covalent</option><option value="polar">polar covalent</option><option value="ionic">ionic</option></select></div>
+<div class="chk"><span>C–O in sugar (sucrose)</span><select data-ans="polar"><option value="">choose…</option><option value="nonpolar">nonpolar covalent</option><option value="polar">polar covalent</option><option value="ionic">ionic</option></select></div>
+<div class="chk"><span>C–H in sugar and rubbing alcohol</span><select data-ans="nonpolar"><option value="">choose…</option><option value="nonpolar">nonpolar covalent</option><option value="polar">polar covalent</option><option value="ionic">ionic</option></select></div>
+<div class="chk"><span>Is <b>sugar</b> (C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>) an ionic or covalent <i>compound</i>?</span><select data-ans="covalent"><option value="">choose…</option><option value="ionic">ionic compound</option><option value="covalent">covalent compound</option></select></div>
+<div class="chk"><span>Is <b>rubbing alcohol</b> (C<sub>3</sub>H<sub>8</sub>O) an ionic or covalent <i>compound</i>?</span><select data-ans="covalent"><option value="">choose…</option><option value="ionic">ionic compound</option><option value="covalent">covalent compound</option></select></div>
+</div>
+<button class="gold" data-check="m1">Check evidence</button> <span class="fb" data-fb="m1"></span>
+</div>
+<div class="clue" data-clue="m1"><div class="lockface"><div class="big">🔒</div>Clue locked. Pass the Evidence Check to open it.</div>
+<div class="open"><h4>🔦 CLUE #1 · FIELD KIT REPORT</h4>
+<p style="margin:0">Evidence X (the floor powder) and Evidence L (the lock residue) <b>both lit the conductivity bulb</b>, so both contain ions.</p>
+<p><b>Cross off</b> any <b>suspect</b> whose supplies are <i>all</i> covalent compounds, and any <b>method</b> that is a covalent compound. Check the suspect list in the Case Briefing.</p>
+<p class="small" style="margin:0">Dee's supplies, for reference: sugar (C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>) and whipped-cream chargers (N<sub>2</sub>O). Everyone else works with at least one metal-containing compound.</p><p class="code" style="margin:12px 0 0;padding:8px 12px;border-radius:8px;background:#3a2a10;color:#f4d98a">🔑 <b>Clue code: <span class="mono">VOLT-17</span></b>. Write it in the Clue Code Log in your Case File.</p></div></div>
+<article class="realcase"><header><span class="yr">1840 · FRANCE</span><h3>🗞️ Real Case File: The Lafarge Trial: when a white powder went to court</h3><button class="listen" style="color:#f4d98a;border-color:#f4d98a" data-target="rc-m1" data-title="Real case file">🎧 Listen</button></header><div class="rb" id="rc-m1">
+<p>Charles Lafarge died after a sudden illness, and his wife Marie was charged with poisoning him with arsenic. Witnesses said they'd seen her buy arsenic ("for the rats") and stir a <b>white powder</b> into his food. The problem: arsenic poison, called "white arsenic," looks just like flour or sugar.</p>
+<p>Local doctors ran the newest test available, the <b>Marsh test</b> (invented in 1836). It turns any arsenic into a gas that leaves a shiny black "arsenic mirror" on cold porcelain. They botched it and found nothing in the body. The court called in <b>Mathieu Orfila</b>, the world's leading toxicologist (now called the father of toxicology). He redid the test correctly, found arsenic, and Marie Lafarge was convicted. It was one of the first trials won by chemistry in a courtroom. Historians still debate whether she was guilty.</p>
+<div class="conn"><b>🔗 The chemistry connection:</b> "White arsenic" is <b>arsenic trioxide, As<sub>2</sub>O<sub>3</sub></b>. Arsenic's electronegativity is 2.18 and oxygen's is 3.44, so the difference is 1.26, which makes the bond <b>polar covalent</b>. That's true even though it's a white powder that looks like salt. The Marsh test converts it to <b>arsine gas, AsH<sub>3</sub></b> (As 2.18 vs H 2.20, nearly nonpolar). Just like the heist, looking at a white powder tells you nothing. Chemical tests do.</div>
+<p class="more">Read more: <a href="https://www.nlm.nih.gov/exhibition/visibleproofs/galleries/cases/orfila.html" target="_blank">U.S. National Library of Medicine: Toxicology on Trial</a></p></div></article>
+
+<div class="card">
+<h3 style="margin-top:0">📝 Case Notes: answer in your Case File doc</h3><p class="small" style="margin-top:-4px">Each mission is worth 5 points: 1 for unlocking the clue, plus 1 for each of the four Case Notes.</p>
+<div class="q"><div class="q-h">1.1 · Show your work <span class="q-chip">1 pt</span></div><div class="q-b">Show the electronegativity subtraction for Ca–Cl and for C–O, and classify each.<div class="docchip">✍️ Answer in your Case File · <b>Question 1.1</b></div></div></div>
+<div class="q"><div class="q-h">1.2 · The bulb <span class="q-chip">1 pt</span></div><div class="q-b">Sugar dissolves completely in water, but the bulb stays dark. Road salt dissolves and the bulb lights. Explain why, using <b>ions</b>, <b>molecules</b>, <b>ionic</b>, and <b>covalent</b>.<div class="docchip">✍️ Answer in your Case File · <b>Question 1.2</b></div></div></div>
+<div class="q"><div class="q-h">1.3 · Detective reasoning <span class="q-chip">1 pt</span></div><div class="q-b">Which cards did you cross off after Clue #1, and why?<div class="docchip">✍️ Answer in your Case File · <b>Question 1.3</b></div></div></div>
+<div class="q"><div class="q-h">1.4 · Real case: Lafarge <span class="q-chip">1 pt</span></div><div class="q-b">Arsenic trioxide (As<sub>2</sub>O<sub>3</sub>) is a white powder like the heist evidence. Show the electronegativity math to classify the As–O bond. Then explain why Orfila's <b>correct technique</b> mattered as much as the test itself, and connect that to how carefully you have to run tests in this case.<div class="docchip">✍️ Answer in your Case File · <b>Question 1.4</b></div></div></div>
+</div>
+<div class="submitbar"><button onclick="go('m2')">Next: Mission 2 →</button></div>
+</section>
+
+<!-- ================= MISSION 2 ================= -->
+<section class="panel" id="p-m2">
+<div class="mhead"><div class="mono">MISSION 2 OF 6 · WEEK 1 · 5 PTS</div><h2>The Sign-Out Sheet</h2><p style="margin:0">The custodian logs everything by chemical formula. Can you read it?</p>
+<div class="chips"><span class="chip">🏷 Naming ionic compounds</span><span class="chip">🧩 Polyatomic ions</span><span class="chip">Ⅱ Roman numerals</span><span class="chip">🔢 Covalent prefixes</span><span class="chip">📘 Study Guide §2–3</span></div></div>
+<div class="case-file"><span class="stamp">SUPPLY CAGE LOG</span>
+<button class="listen" data-target="m2brief,m2learn" data-title="Mission 2">🎧 Listen</button>
+<div id="m2brief"><p style="margin-top:8px">The night custodian, a retired chemistry teacher, makes everyone sign out supplies from the locked cage. He writes <b>formulas only</b>, never names. Here's the log for the night of the heist:</p>
+<div class="tablewrap"><table style="background:#fffdf3"><tr><th>Time</th><th>Staff</th><th>Signed out</th></tr>
+<tr><td>8:05 p.m.</td><td>Gus</td><td class="mono">NaCl, CaCl<sub>2</sub></td></tr>
+<tr><td>8:20 p.m.</td><td>Coach Rivera</td><td class="mono">CaCO<sub>3</sub>, Fe<sub>2</sub>O<sub>3</sub>, CO<sub>2</sub> cartridges</td></tr>
+<tr><td>8:45 p.m.</td><td>Dee</td><td class="mono">C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>, N<sub>2</sub>O chargers</td></tr>
+<tr><td>9:10 p.m.</td><td>Sam</td><td class="mono">MgSO<sub>4</sub>, NaHCO<sub>3</sub>, NH<sub>4</sub>NO<sub>3</sub></td></tr>
+<tr><td>9:30 p.m.</td><td>Chef Marco</td><td class="mono">NaHCO<sub>3</sub>, NaCl</td></tr>
+<tr><td>9:55 p.m.</td><td>Priya</td><td class="mono">CuSO<sub>4</sub>, NaHSO<sub>4</sub></td></tr>
+</table></div></div></div>
+<div class="card" id="m2learn">
+<h3 style="margin-top:0">📖 Learn it: the naming decision tree</h3>
+<ol class="steps">
+<li><b>Is there a metal (or NH<sub>4</sub><sup>+</sup>)?</b> If yes, it's <b>ionic</b>. Name the metal first, then the anion. <b>No prefixes, ever.</b></li>
+<li><b>Binary anion?</b> Use the root + <b>-ide</b>: chloride, oxide, sulfide.</li>
+<li><b>Polyatomic anion?</b> Keep its name exactly: sulfate, carbonate, nitrate, <b>bicarbonate (HCO<sub>3</sub><sup>−</sup>)</b>, <b>bisulfate (HSO<sub>4</sub><sup>−</sup>)</b>.</li>
+<li><b>Transition metal (Fe, Cu, Sn, Pb…)?</b> Work out its charge from the anion and add a <b>Roman numeral</b>. Fe<sub>2</sub>O<sub>3</sub>: 3 O<sup>2−</sup> = 6−, split between 2 Fe, so each is 3+ → <b>iron(III) oxide</b>.</li>
+<li><b>Only nonmetals?</b> It's <b>covalent</b>, so use prefixes (mono-, di-, tri-, tetra-…). Never put mono- on the first element. CO<sub>2</sub> = carbon dioxide.</li>
+</ol>
+<p class="small">Your polyatomic ion list is in the <a href="chem-unit3-study-guide.html#s2" target="_blank">study guide</a>. The <a href="chem-unit3-study-guide.html#practice" target="_blank">Naming Practice Zone</a> is a great warm-up.</p>
+</div>
+<div class="card">
+<h3 style="margin-top:0">🔍 Evidence Check <span class="small">(type the name of each compound; all 12 must be right)</span></h3>
+<p class="small">Lowercase is fine. For Roman numerals, type them like this: iron(III) oxide.</p>
+<div class="checks" data-m="m2">
+<div class="chk"><span class="mono">NaCl</span><input type="text" data-name="sodium chloride" data-save="m2n1" data-q="NaCl"></div>
+<div class="chk"><span class="mono">CaCl<sub>2</sub></span><input type="text" data-name="calcium chloride" data-save="m2n2" data-q="CaCl2"></div>
+<div class="chk"><span class="mono">CaCO<sub>3</sub></span><input type="text" data-name="calcium carbonate" data-save="m2n3" data-q="CaCO3"></div>
+<div class="chk"><span class="mono">Fe<sub>2</sub>O<sub>3</sub></span><input type="text" data-name="iron(iii) oxide" data-save="m2n4" data-q="Fe2O3"></div>
+<div class="chk"><span class="mono">CO<sub>2</sub></span><input type="text" data-name="carbon dioxide" data-save="m2n5" data-q="CO2"></div>
+<div class="chk"><span class="mono">N<sub>2</sub>O</span><input type="text" data-name="dinitrogen monoxide" data-save="m2n6" data-q="N2O"></div>
+<div class="chk"><span class="mono">MgSO<sub>4</sub></span><input type="text" data-name="magnesium sulfate" data-save="m2n7" data-q="MgSO4"></div>
+<div class="chk"><span class="mono">NaHCO<sub>3</sub></span><input type="text" data-name="sodium bicarbonate|sodium hydrogen carbonate" data-save="m2n8" data-q="NaHCO3"></div>
+<div class="chk"><span class="mono">NH<sub>4</sub>NO<sub>3</sub></span><input type="text" data-name="ammonium nitrate" data-save="m2n9" data-q="NH4NO3"></div>
+<div class="chk"><span class="mono">CuSO<sub>4</sub></span><input type="text" data-name="copper(ii) sulfate" data-save="m2n10" data-q="CuSO4"></div>
+<div class="chk"><span class="mono">NaHSO<sub>4</sub></span><input type="text" data-name="sodium bisulfate|sodium hydrogen sulfate" data-save="m2n11" data-q="NaHSO4"></div>
+<div class="chk"><span>Sugar, C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>, has a common name. Which is it?</span><select data-ans="sucrose"><option value="">choose…</option><option value="sucrose">sucrose</option><option value="dodecacarbon">dodecacarbon docosahydrogen undecoxide</option><option value="carbon">carbon hydride oxide</option></select></div>
+</div>
+<button class="gold" data-check="m2">Check evidence</button> <span class="fb" data-fb="m2"></span>
+<details class="hint"><summary>💡 Hint: the three that trip people up</summary><div>Fe<sub>2</sub>O<sub>3</sub> needs a Roman numeral. CuSO<sub>4</sub>: sulfate is 2− and there's one copper, so copper is 2+. N<sub>2</sub>O is covalent: two nitrogens (di-) and one oxygen (mono-, and the "o" is dropped before "oxide").</div></details>
+</div>
+<div class="clue" data-clue="m2"><div class="lockface"><div class="big">🔒</div>Clue locked. Name all 12 to open it.</div>
+<div class="open"><h4>📹 CLUE #2 · HALLWAY CAMERA, 12:52 A.M.</h4>
+<p style="margin:0">A hooded figure carries a supply bag down the hall. The label is half torn off. All you can read is:</p>
+<p class="mono" style="font-size:1.4rem;margin:10px 0"><b>SODIUM BI▒▒▒▒▒▒</b></p>
+<p style="margin:0"><b>Cross off</b> every suspect who did <b>not</b> sign out a compound whose name begins with "sodium bi…". (Your names from the Evidence Check are the key.)</p><p class="code" style="margin:12px 0 0;padding:8px 12px;border-radius:8px;background:#3a2a10;color:#f4d98a">🔑 <b>Clue code: <span class="mono">LABEL-42</span></b>. Write it in the Clue Code Log in your Case File.</p></div></div>
+<article class="realcase"><header><span class="yr">1971 · ENGLAND</span><h3>🗞️ Real Case File: The "Teacup Poisoner" and the metal with two charges</h3><button class="listen" style="color:#f4d98a;border-color:#f4d98a" data-target="rc-m2" data-title="Real case file">🎧 Listen</button></header><div class="rb" id="rc-m2">
+<p>In 1971, workers at a photography-equipment factory in Bovingdon, England started getting sick with stomach cramps, numbness, and hair loss. People blamed a virus they called the <b>"Bovingdon Bug."</b> Two men died. Then a new stockroom worker, <b>Graham Young</b>, began asking the company doctor oddly detailed questions about <b>thallium</b> poisoning. Investigators learned he was a convicted poisoner. They found thallium in his room and his diary of doses, and forensic scientists even detected thallium in the <b>ashes</b> of a victim who had already been cremated. He was sentenced to life in prison in 1972.</p>
+<div class="conn"><b>🔗 The chemistry connection:</b> Like the transition metals, thallium can form <b>two ions: Tl<sup>+</sup> and Tl<sup>3+</sup></b>. So its compounds need <b>Roman numerals</b>. The rat poison of that era was <b>thallium(I) sulfate, Tl<sub>2</sub>SO<sub>4</sub></b>: two Tl<sup>+</sup> ions balance one SO<sub>4</sub><sup>2−</sup>. Young had earlier used <b>thallium(I) acetate</b>. Without the numeral, "thallium sulfate" could mean two different compounds with two different formulas, and in a courtroom, precision matters.</div>
+<p class="more">Read more: <a href="https://mentalfloss.com/article/70421/agatha-christie-novel-linked-real-murders" target="_blank">Mental Floss: the case and the forensic test of the ashes</a> · <a href="https://www.nature.com/nchem/journal/v7/n7/full/nchem.2286.html" target="_blank">Nature Chemistry: thallium's chemistry</a></p></div></article>
+
+<div class="card">
+<h3 style="margin-top:0">📝 Case Notes: answer in your Case File doc</h3><p class="small" style="margin-top:-4px">Each mission is worth 5 points: 1 for unlocking the clue, plus 1 for each of the four Case Notes.</p>
+<div class="q"><div class="q-h">2.1 · Roman numeral proof <span class="q-chip">1 pt</span></div><div class="q-b">Show how you figured out copper's charge in CuSO<sub>4</sub>. Then explain why MgSO<sub>4</sub> doesn't need a Roman numeral.<div class="docchip">✍️ Answer in your Case File · <b>Question 2.1</b></div></div></div>
+<div class="q"><div class="q-h">2.2 · Prefix police <span class="q-chip">1 pt</span></div><div class="q-b">A rookie wrote "calcium dichloride" for CaCl<sub>2</sub> and "nitrogen oxide" for N<sub>2</sub>O. Correct both and explain each rookie mistake.<div class="docchip">✍️ Answer in your Case File · <b>Question 2.2</b></div></div></div>
+<div class="q"><div class="q-h">2.3 · Who's still standing? <span class="q-chip">1 pt</span></div><div class="q-b">After Clue #2, which suspects remain? Which "sodium bi…" compound does each one have?<div class="docchip">✍️ Answer in your Case File · <b>Question 2.3</b></div></div></div>
+<div class="q"><div class="q-h">2.4 · Real case: the Teacup Poisoner <span class="q-chip">1 pt</span></div><div class="q-b">Thallium forms Tl<sup>+</sup> and Tl<sup>3+</sup>. Write the formulas for <b>thallium(I) sulfate</b> and <b>thallium(III) sulfate</b>, and show how you balanced the charges. Why would it matter in court if a lab report just said "thallium sulfate"?<div class="docchip">✍️ Answer in your Case File · <b>Question 2.4</b></div></div></div>
+</div>
+<div class="submitbar"><button onclick="go('m3')">Next: Mission 3 →</button></div>
+</section>
+
+<!-- ================= MISSION 3 ================= -->
+<section class="panel" id="p-m3">
+<div class="mhead"><div class="mono">MISSION 3 OF 6 · WEEK 2 · 5 PTS</div><h2>The Crime Lab</h2><p style="margin:0">Run real forensic tests on the evidence and compare it against known reference samples from the supply cage.</p>
+<div class="chips"><span class="chip">🧪 Virtual lab</span><span class="chip">🔥 Flame tests</span><span class="chip">🧂 Identifying ions</span><span class="chip">📘 Study Guide §1–2</span></div></div>
+<div class="case-file"><span class="stamp">FORENSIC LAB</span>
+<button class="listen" data-target="m3brief" data-title="Mission 3">🎧 Listen</button>
+<div id="m3brief"><p style="margin-top:8px">"Sodium bi…" could be <b>sodium bicarbonate</b> (Sam and Marco) or <b>sodium bisulfate</b> (Priya). The lab also needs to know what's in the lock residue. Test <b>Evidence X</b> and <b>Evidence L</b>, and run the four <b>reference samples</b> so you know what each ion looks like.</p>
+<p style="margin-bottom:0">Forensic chemists identify an unknown one ion at a time. The <b>flame test</b> reveals the metal (the cation), and drop tests reveal the anion. Name the cation and anion, and you can name the compound.</p></div></div>
+
+<div class="card">
+<h3 style="margin-top:0">🔬 Lab Bench</h3>
+<p class="small">1) Pick a sample. 2) Pick a test. 3) Watch. Results save to your data table automatically.</p>
+<div class="bench"><div class="samples" id="sampleList"></div>
+<div><div class="testbtns" id="testBtns"></div><canvas id="benchCv" width="720" height="330"></canvas><div class="result" id="resultBox">Pick a sample and a test to begin.</div></div></div>
+<details class="hint" open><summary>🗝️ Ion ID Key</summary><div><div class="tablewrap"><table>
+<tr><th>Test</th><th>What you see</th><th>What it means</th></tr>
+<tr><td>Conductivity</td><td>Bulb glows</td><td>Ions are present, so it's ionic</td></tr>
+<tr><td>Flame test</td><td>Bright yellow-orange / orange-red</td><td>Sodium Na<sup>+</sup> / calcium Ca<sup>2+</sup></td></tr>
+<tr><td>Acidified silver nitrate</td><td>Thick white solid</td><td>Chloride, Cl<sup>−</sup> (the same reaction that develops fingerprints!)</td></tr>
+<tr><td>Acidified barium chloride</td><td>Thick white solid</td><td>Sulfate SO<sub>4</sub><sup>2−</sup> or bisulfate HSO<sub>4</sub><sup>−</sup></td></tr>
+<tr><td>Vinegar drop</td><td>Fizzing (CO<sub>2</sub> gas)</td><td>Carbonate CO<sub>3</sub><sup>2−</sup> or bicarbonate HCO<sub>3</sub><sup>−</sup></td></tr>
+<tr><td>Hot plate</td><td>Gas + water droplets</td><td>Bicarbonate HCO<sub>3</sub><sup>−</sup> (carbonates need far more heat)</td></tr>
+<tr><td>Look</td><td>Rust-brown specks</td><td>Iron oxide, which used hand-warmer contents would leave behind</td></tr>
+</table></div></div></details>
+<h4>📊 Data Table</h4>
+<div class="tablewrap"><table class="dtab" id="dataTab"></table></div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">🔍 Evidence Check</h3>
+<div class="checks" data-m="m3">
+<div class="chk"><span>Which test gave a <b>positive result</b> (a white solid) for R3, NaHSO<sub>4</sub>, but <b>not</b> for R2, NaHCO<sub>3</sub>?</span><select data-ans="bacl2"><option value="">choose…</option><option value="flame">flame test</option><option value="cond">conductivity</option><option value="bacl2">barium chloride</option><option value="look">look</option></select></div>
+<div class="chk"><span>Evidence X: cation?</span><select data-ans="na"><option value="">choose…</option><option value="na">sodium, Na⁺</option><option value="ca">calcium, Ca²⁺</option><option value="cu">copper(II), Cu²⁺</option><option value="mg">magnesium, Mg²⁺</option></select></div>
+<div class="chk"><span>Evidence X: anion?</span><select data-ans="hco3"><option value="">choose…</option><option value="cl">chloride</option><option value="so4">sulfate</option><option value="hso4">bisulfate</option><option value="co3">carbonate</option><option value="hco3">bicarbonate</option></select></div>
+<div class="chk"><span>Evidence X: formula? (type it, e.g. CaCO3)</span><input type="text" data-formula="NaHCO3" data-save="m3fx" data-q="Evidence X formula"></div>
+<div class="chk"><span>Evidence L: anion?</span><select data-ans="cl"><option value="">choose…</option><option value="cl">chloride</option><option value="so4">sulfate</option><option value="hco3">bicarbonate</option><option value="no3">nitrate</option></select></div>
+<div class="chk"><span>Evidence L: any iron or rust?</span><select data-ans="no"><option value="">choose…</option><option value="yes">yes, rust-brown specks</option><option value="no">no, white crystals only</option></select></div>
+</div>
+<button class="gold" data-check="m3">Check evidence</button> <span class="fb" data-fb="m3"></span>
+</div>
+<div class="clue" data-clue="m3"><div class="lockface"><div class="big">🔒</div>Clue locked. Pass the Evidence Check to open it.</div>
+<div class="open"><h4>🧪 CLUE #3 · LAB REPORT</h4>
+<p style="margin:0"><b>WHO:</b> The spilled powder (Evidence X) came from the thief's bag. <b>Cross off</b> any remaining suspect whose "sodium bi…" compound does <b>not</b> match Evidence X.</p>
+<p><b>HOW:</b> The lock residue contains <b>chloride</b> and <b>no rust</b>. <b>Cross off</b> any method whose ingredients contain no chloride (instant cold packs are ammonium nitrate, NH<sub>4</sub>NO<sub>3</sub>), and any method that would leave iron oxide behind (air-activated hand warmers are iron powder that rusts).</p>
+<p class="small" style="margin:0">⚠️ The flame test on Evidence L was inconclusive because of sidewalk grit, so the lab can't yet tell <i>which</i> chloride it is. Mission 5 will settle that. (Did you notice anything odd when Evidence L dissolved?)</p><p class="code" style="margin:12px 0 0;padding:8px 12px;border-radius:8px;background:#3a2a10;color:#f4d98a">🔑 <b>Clue code: <span class="mono">FLAME-08</span></b>. Write it in the Clue Code Log in your Case File.</p></div></div>
+<article class="realcase"><header><span class="yr">1982 · CHICAGO</span><h3>🗞️ Real Case File: The Tylenol Murders: identifying the ion that changed every medicine bottle</h3><button class="listen" style="color:#f4d98a;border-color:#f4d98a" data-target="rc-m3" data-title="Real case file">🎧 Listen</button></header><div class="rb" id="rc-m3">
+<p>In September 1982, seven people in the Chicago area died suddenly after taking Extra-Strength Tylenol capsules. Within about a day, lab technicians had found the cause in blood samples and then in the recovered capsules: <b>cyanide</b>. Someone had taken bottles off store shelves, filled some capsules with <b>potassium cyanide</b>, and put the bottles back. Labs then screened huge numbers of recalled capsules, partly with a chemically treated paper that <b>turns blue</b> when cyanide is present.</p>
+<p>The case has never been solved. It changed your medicine cabinet forever: <b>tamper-evident seals</b>, and federal laws against product tampering starting in 1983.</p>
+<div class="conn"><b>🔗 The chemistry connection:</b> <b>Potassium cyanide, KCN</b>, is an <b>ionic</b> compound made of K<sup>+</sup> and the polyatomic ion <b>cyanide, CN<sup>−</sup></b>, which is on your polyatomic ion list. The blue test paper works just like your silver nitrate and barium chloride tests: a reagent that reacts with <b>one specific ion</b> and gives a visible result. That's how forensic labs identify an unknown, one ion at a time.</div>
+<p class="more">Read more: <a href="https://www.pbs.org/newshour/updates/tylenol-murders-1982" target="_blank">PBS NewsHour: How the Tylenol murders changed the way we consume medication</a></p></div></article>
+
+<div class="card">
+<h3 style="margin-top:0">📝 Case Notes: answer in your Case File doc</h3><p class="small" style="margin-top:-4px">Each mission is worth 5 points: 1 for unlocking the clue, plus 1 for each of the four Case Notes.</p>
+<div class="q"><div class="q-h">3.1 · Name the references <span class="q-chip">1 pt</span></div><div class="q-b">Give the name of each reference sample: R1 NaCl, R2 NaHCO<sub>3</sub>, R3 NaHSO<sub>4</sub>, R4 CaCO<sub>3</sub>. Which one is the only one that is <i>not</i> a sodium compound, and which test proved it?<div class="docchip">✍️ Answer in your Case File · <b>Question 3.1</b></div></div></div>
+<div class="q"><div class="q-h">3.2 · Build the case <span class="q-chip">1 pt</span></div><div class="q-b">List <b>three</b> test results that prove Evidence X is sodium bicarbonate and <b>not</b> sodium bisulfate.<div class="docchip">✍️ Answer in your Case File · <b>Question 3.2</b></div></div></div>
+<div class="q"><div class="q-h">3.3 · The lock residue <span class="q-chip">1 pt</span></div><div class="q-b">Which methods are left after Clue #3? Write the formula and the name for each remaining possibility. What clue from the lab hints at which one it is?<div class="docchip">✍️ Answer in your Case File · <b>Question 3.3</b></div></div></div>
+<div class="q"><div class="q-h">3.4 · Real case: the Tylenol murders <span class="q-chip">1 pt</span></div><div class="q-b">Name the ions in KCN and identify the polyatomic one. Is KCN ionic or covalent, and what evidence (like your lab tests) would show it? How is the blue cyanide test paper similar to the silver nitrate test you ran? Name one change you can see in your own medicine cabinet because of this case.<div class="docchip">✍️ Answer in your Case File · <b>Question 3.4</b></div></div></div>
+</div>
+<div class="submitbar"><button onclick="go('m4')">Next: Mission 4 →</button></div>
+</section>
+
+<!-- ================= MISSION 4 ================= -->
+<section class="panel" id="p-m4">
+<div class="mhead"><div class="mono">MISSION 4 OF 6 · WEEK 2 · 5 PTS</div><h2>The Glove</h2><p style="margin:0">A dropped glove carries a smear from the hiding spot. What kind of molecule made it?</p>
+<div class="chips"><span class="chip">δ± Polarity</span><span class="chip">🧲 Dipoles</span><span class="chip">🫧 Like dissolves like</span><span class="chip">📘 Study Guide §4</span></div></div>
+<div class="case-file"><span class="stamp">EVIDENCE BAG #7</span>
+<button class="listen" data-target="m4brief,m4learn" data-title="Mission 4">🎧 Listen</button>
+<div id="m4brief"><p style="margin-top:8px">A <b>black winter glove</b> was found in the hallway along the route from the trophy case toward the <b>hiding spot</b>. The palm is coated in a slick, shiny smear. The thief must have touched something while stashing the trophy. Run a <b>wash test</b> to find out what kind of substance it is, then compare it to what each room stores.</p></div></div>
+<div class="card" id="m4learn">
+<h3 style="margin-top:0">📖 Learn it: plus ends, minus ends, and "like dissolves like"</h3>
+<p>In a <b>polar</b> bond, the stronger atom pulls the electrons closer and gets a <b>partial negative charge (δ−)</b>. The other end gets a <b>partial positive charge (δ+)</b>.</p>
+<p>A molecule is <b>polar</b> if those pulls <b>don't cancel</b>, which depends on its shape. <b>You never have to predict shapes in this class</b>, because we always give you the picture. Just ask: <i>is it lopsided, or perfectly balanced?</i></p>
+<div class="grid g2">
+<div class="mini t-water"><h4>Polar (lopsided)</h4>Water, ammonia, HCl. They have a + end and a − end.</div>
+<div class="mini t-cov"><h4>Nonpolar (balanced)</h4>CO<sub>2</sub>, methane, oils and grease (long chains of C–H). No overall + or − end.</div>
+</div>
+<p><b>Like dissolves like:</b> polar solvents (water) dissolve polar or ionic substances. Nonpolar substances (oil) only dissolve in less-polar or nonpolar solvents. Soap works because each soap molecule has a <b>polar head</b> that grabs water and a <b>nonpolar tail</b> that grabs grease.</p>
+</div>
+<div class="card">
+<h3 style="margin-top:0">🔍 Evidence Check, Part A: polar or nonpolar? <span class="small">(shapes given)</span></h3>
+<div class="grid g3" id="molGrid"></div>
+<h3>Part B: the wash test</h3>
+<p class="small">Try each wash on the smear. Watch what the smear does.</p>
+<div class="ctrl"><button id="w1">💧 Rinse with water</button><button id="w2">🧼 Dish soap + water</button><button id="w3">🧴 Rubbing alcohol</button><button class="ghost" id="w0">↻ New glove sample</button></div>
+<canvas id="washCv" width="720" height="260"></canvas>
+<div class="result" id="washOut">Choose a wash.</div>
+<div class="checks" data-m="m4" style="margin-top:12px">
+<div class="chk"><span>Water beads up and won't remove the smear. The smear is…</span><select data-ans="nonpolar"><option value="">choose…</option><option value="polar">polar</option><option value="nonpolar">nonpolar</option><option value="ionic">ionic</option></select></div>
+<div class="chk"><span>Which room substances have the <b>same polarity</b> as the smear?</span><select data-ans="oil"><option value="">choose…</option><option value="water">water, sports drinks, coffee</option><option value="oil">cooking oil and motor oil</option><option value="salt">Epsom salt and pool chemicals</option></select></div>
+</div>
+<button class="gold" data-check="m4">Check evidence</button> <span class="fb" data-fb="m4"></span>
+</div>
+<div class="clue" data-clue="m4"><div class="lockface"><div class="big">🔒</div>Clue locked. Pass Parts A and B to open it.</div>
+<div class="open"><h4>🧤 CLUE #4 · GLOVE REPORT</h4>
+<p style="margin:0">The smear is a <b>nonpolar oil</b>. The thief picked it up at the hiding spot.</p>
+<p style="margin-bottom:0"><b>Cross off</b> every <b>room</b> that doesn't store an oily, nonpolar substance. (Check the Rooms table in the Case Briefing.)</p><p class="code" style="margin:12px 0 0;padding:8px 12px;border-radius:8px;background:#3a2a10;color:#f4d98a">🔑 <b>Clue code: <span class="mono">GLOVE-63</span></b>. Write it in the Clue Code Log in your Case File.</p></div></div>
+<article class="realcase"><header><span class="yr">TODAY · UNDERWATER CSI</span><h3>🗞️ Real Case File: Fingerprints from the bottom of a river</h3><button class="listen" style="color:#f4d98a;border-color:#f4d98a" data-target="rc-m4" data-title="Real case file">🎧 Listen</button></header><div class="rb" id="rc-m4">
+<p>Criminals often throw guns and knives into rivers and lakes, assuming water destroys fingerprints. In the UK, about 80 weapons were recovered from a single river in Somerset. Forensic scientists have shown that prints can still be developed after items sit underwater for <b>days</b>. The trick is polarity.</p>
+<p>A fingerprint is made of two kinds of residue. <b>Eccrine sweat</b> is water, salts, and amino acids, which are polar or ionic. <b>Sebaceous oils</b> are fatty acids and waxes, which are nonpolar. When a weapon lands in water, the polar parts dissolve away, but the <b>nonpolar oils stay put</b>. So CSIs use reagents that target oil, like <b>small particle reagent</b>, or <b>Oil Red O</b>, a "fat-loving" (lipophilic) dye that stains the oily ridges pink.</p>
+<div class="conn"><b>🔗 The chemistry connection:</b> This is exactly your glove smear. Water can't remove a nonpolar residue (<b>like dissolves like</b>), which is why the oils survive the river and why an oil-loving dye can find them.</div>
+<p class="more">Read more: <a href="https://link.springer.com/10.1038/s41598-022-18929-8" target="_blank">Scientific Reports: visualizing fingerprints on wet surfaces</a></p></div></article>
+
+<div class="fieldwork"><b>🧪 Field Work (+1 bonus, 10 min):</b> Smear a little cooking oil on a plate. Rinse it with plain water and photograph what happens. Then add a drop of dish soap, rub, rinse, and photograph again. Include both photos with a two-sentence explanation using "polar," "nonpolar," and "like dissolves like."</div>
+<div class="card">
+<h3 style="margin-top:0">📝 Case Notes: answer in your Case File doc</h3><p class="small" style="margin-top:-4px">Each mission is worth 5 points: 1 for unlocking the clue, plus 1 for each of the four Case Notes.</p>
+<div class="q"><div class="q-h">4.1 · Draw it <span class="q-chip">1 pt</span></div><div class="q-b">By hand, draw a water molecule (use the bent shape from the study guide). Label δ+ and δ− and draw an arrow showing which way the electrons are pulled. Snap a photo and add it to your Case File (in Google Docs: Insert, then Image, then Camera or Upload).<div class="docchip">✍️ Answer in your Case File · <b>Question 4.1</b></div></div></div>
+<div class="q"><div class="q-h">4.2 · The CO₂ puzzle <span class="q-chip">1 pt</span></div><div class="q-b">CO<sub>2</sub> has two polar C=O bonds, so why is the molecule nonpolar? Use the tug-of-war idea.<div class="docchip">✍️ Answer in your Case File · <b>Question 4.2</b></div></div></div>
+<div class="q"><div class="q-h">4.3 · Why soap won <span class="q-chip">1 pt</span></div><div class="q-b">Explain the wash test results using "like dissolves like." Why did water fail, and why did soap and alcohol work? Which rooms are still possible hiding spots?<div class="docchip">✍️ Answer in your Case File · <b>Question 4.3</b></div></div></div>
+<div class="q"><div class="q-h">4.4 · Real case: prints from the river <span class="q-chip">1 pt</span></div><div class="q-b">Use "like dissolves like" to explain why river water washes away some parts of a fingerprint but not others. Why would a water-based dye fail on a weapon pulled from a river, while Oil Red O works?<div class="docchip">✍️ Answer in your Case File · <b>Question 4.4</b></div></div></div>
+</div>
+<div class="submitbar"><button onclick="go('m5')">Next: Mission 5 →</button></div>
+</section>
+
+<!-- ================= MISSION 5 ================= -->
+<section class="panel" id="p-m5">
+<div class="mhead"><div class="mono">MISSION 5 OF 6 · WEEK 3 · 5 PTS</div><h2>Melt Down</h2><p style="margin:0">Weather records and a photo from the thief's phone. Time to settle HOW and WHERE.</p>
+<div class="chips"><span class="chip">🧲 Intermolecular forces</span><span class="chip">❄️ Ice & road salt</span><span class="chip">💧 Hydrogen bonds</span><span class="chip">📘 Study Guide §5–6</span></div></div>
+<div class="case-file"><span class="stamp">WEATHER + PHONE</span>
+<button class="listen" data-target="m5brief,m5learn" data-title="Mission 5">🎧 Listen</button>
+<div id="m5brief"><p style="margin-top:8px">Two new pieces of evidence came in. First, the <b>weather station log</b>: at <b>12:40 a.m.</b>, when the lock was melted, it was <b>−26 °C (−15 °F)</b> outside. Second, investigators recovered a <b>photo</b> the thief took at 1:05 a.m. (more on that once the clue unlocks). To use either one, you need to understand the forces <i>between</i> molecules.</p></div></div>
+<div class="card" id="m5learn">
+<h3 style="margin-top:0">📖 Learn it: the four intermolecular forces (IMFs)</h3>
+<p>IMFs are attractions <b>between</b> molecules. They're much weaker than the bonds <b>inside</b> molecules. Melting and boiling break IMFs, not bonds. <b>Stronger IMFs mean higher melting and boiling points.</b> From weakest to strongest:</p>
+<div class="grid g4">
+<div class="mini t-imf"><h4>① London dispersion</h4>All molecules have it, and it's the <b>only</b> one nonpolar molecules have. Caused by temporary dipoles. Bigger molecules (more electrons) have stronger London forces.</div>
+<div class="mini t-imf"><h4>② Dipole–dipole</h4>The δ+ end of one polar molecule attracts the δ− end of the next.</div>
+<div class="mini t-imf"><h4>③ Hydrogen bonding</h4>An extra-strong dipole–dipole force. Only happens when <b>H is bonded to N, O or F</b>. It holds water together and locks ice into an open honeycomb.</div>
+<div class="mini t-imf"><h4>④ Ion–dipole</h4>A full-charge <b>ion</b> attracts polar water molecules. This is how salts dissolve.</div>
+</div>
+<h4>❄️ Why salt melts ice</h4>
+<p>Ice is water molecules locked in place by hydrogen bonds. When salt dissolves in the thin layer of water on the ice, its ions grab water molecules with <b>ion–dipole forces</b> and get in the way of them locking back into ice. The <b>freezing point drops</b>. The more dissolved particles, the bigger the drop. Each unit of NaCl releases <b>2 ions</b> (Na<sup>+</sup>, Cl<sup>−</sup>), while each unit of CaCl<sub>2</sub> releases <b>3 ions</b> (Ca<sup>2+</sup>, Cl<sup>−</sup>, Cl<sup>−</sup>) <i>and</i> gives off heat as it dissolves.</p>
+<div class="tablewrap"><table><tr><th>Method</th><th>About how cold can it still melt ice?</th><th>Heat when it dissolves or activates</th></tr>
+<tr><td>Road salt (sodium chloride)</td><td>down to about −9 °C (15 °F)</td><td>almost none</td></tr>
+<tr><td>Calcium chloride ice melt</td><td>down to about −29 °C (−20 °F)</td><td>gives off heat (gets warm)</td></tr>
+<tr><td>Instant cold pack (ammonium nitrate)</td><td>can't melt ice at all</td><td><b>absorbs</b> heat (gets cold)</td></tr>
+</table></div>
+<p class="small">Practical working temperatures for de-icers vary by source and conditions. These are typical values used by highway departments.</p>
+</div>
+<div class="card">
+<h3 style="margin-top:0">🔍 Evidence Check: strongest IMF</h3>
+<div class="checks" data-m="m5">
+<div class="chk"><span>Water molecules locked in ice</span><select data-ans="h"><option value="">choose…</option><option value="l">London dispersion</option><option value="d">dipole–dipole</option><option value="h">hydrogen bonding</option><option value="i">ion–dipole</option></select></div>
+<div class="chk"><span>Calcium chloride dissolving into slush</span><select data-ans="i"><option value="">choose…</option><option value="l">London dispersion</option><option value="d">dipole–dipole</option><option value="h">hydrogen bonding</option><option value="i">ion–dipole</option></select></div>
+<div class="chk"><span>Motor oil molecules (nonpolar) sticking together</span><select data-ans="l"><option value="">choose…</option><option value="l">London dispersion</option><option value="d">dipole–dipole</option><option value="h">hydrogen bonding</option><option value="i">ion–dipole</option></select></div>
+<div class="chk"><span>HCl gas: polar, with H bonded to Cl</span><select data-ans="d"><option value="">choose…</option><option value="l">London dispersion</option><option value="d">dipole–dipole</option><option value="h">hydrogen bonding</option><option value="i">ion–dipole</option></select></div>
+<div class="chk"><span>Electrolytes (Na⁺, K⁺) dissolved in a sports drink</span><select data-ans="i"><option value="">choose…</option><option value="l">London dispersion</option><option value="d">dipole–dipole</option><option value="h">hydrogen bonding</option><option value="i">ion–dipole</option></select></div>
+<div class="chk"><span>At −26 °C, which de-icer could still melt the lock?</span><select data-ans="cacl2"><option value="">choose…</option><option value="nacl">sodium chloride</option><option value="cacl2">calcium chloride</option><option value="both">both</option></select></div>
+</div>
+<button class="gold" data-check="m5">Check evidence</button> <span class="fb" data-fb="m5"></span>
+</div>
+<div class="clue" data-clue="m5"><div class="lockface"><div class="big">🔒</div>Clue locked. Pass the Evidence Check to open it.</div>
+<div class="open"><h4>🌡️ CLUE #5A · WEATHER LOG</h4>
+<p style="margin-top:0">At 12:40 a.m. it was −26 °C. <b>Cross off</b> every remaining <b>method</b> that can't melt ice at that temperature.</p>
+<h4>📱 CLUE #5B · THE THIEF'S PHONE</h4>
+<div class="photo">IMG_0105.jpg · 1:05 a.m.<br>📷 The trophy sits on a dusty shelf. Next to it: a <b>water bottle frozen solid</b> and a <b>sports drink that is slushy but NOT frozen solid</b>.</div>
+<p style="margin-bottom:0"><b>Cross off</b> every remaining <b>room</b> where the water bottle couldn't have frozen. (Check the "Heated overnight?" column in the Case Briefing.)</p><p class="code" style="margin:12px 0 0;padding:8px 12px;border-radius:8px;background:#3a2a10;color:#f4d98a">🔑 <b>Clue code: <span class="mono">FROST-26</span></b>. Write it in the Clue Code Log in your Case File.</p></div></div>
+<article class="realcase"><header><span class="yr">1983 · NEW YORK / NEW JERSEY</span><h3>🗞️ Real Case File: The "Iceman": how ice crystals exposed a hidden time of death</h3><button class="listen" style="color:#f4d98a;border-color:#f4d98a" data-target="rc-m5" data-title="Real case file">🎧 Listen</button></header><div class="rb" id="rc-m5">
+<p>Investigators estimate <b>time of death</b> partly from how a body cools and changes after death. A contract killer named Richard Kuklinski tried to beat that science: he kept a victim in an industrial freezer for about two years, then left the body to be found, hoping investigators would think the man had just died. It almost worked, because the body looked "fresh." But the Rockland County medical examiner noticed signs that it had been frozen and thawed. Under the microscope, the <b>heart muscle showed ice-crystal damage</b>. The killer got the nickname "The Iceman" and was convicted of murder in 1988.</p>
+<div class="conn"><b>🔗 The chemistry connection:</b> When water freezes, <b>hydrogen bonds</b> lock the molecules into an open honeycomb that takes up more space than liquid water. Ice crystals growing inside cells <b>expand and puncture</b> them, leaving damage that a microscope can spot. You've seen the same thing: a frozen strawberry turns mushy when it thaws. It's the same hydrogen bonding that froze the water bottle in the heist photo.</div>
+<p class="more">Read more: <a href="https://www.britannica.com/biography/Richard-Kuklinksi" target="_blank">Britannica: Richard Kuklinski</a> · <a href="https://www.ojp.gov/ncjrs/virtual-library/abstracts/iceman-murder-one-series-contract-murders" target="_blank">U.S. Office of Justice Programs: the medical examiner's case report</a></p></div></article>
+
+<div class="fieldwork"><b>🧪 Field Work (+1 bonus, 25 min): Ice Melt Race.</b> Put 3 equal ice cubes on 3 plates: plain, 1 tsp table salt, and 1 tsp sugar. Photograph them every 5 minutes for 20 minutes. Which melted fastest? Explain with ion–dipole forces and particle counts. (Salt splits into ions. Sugar stays as whole molecules, and a teaspoon of sugar holds far fewer particles.)</div>
+<div class="card">
+<h3 style="margin-top:0">📝 Case Notes: answer in your Case File doc</h3><p class="small" style="margin-top:-4px">Each mission is worth 5 points: 1 for unlocking the clue, plus 1 for each of the four Case Notes.</p>
+<div class="q"><div class="q-h">5.1 · The slushy sports drink <span class="q-chip">1 pt</span></div><div class="q-b">Both bottles sat in the same freezing room. Explain why the water froze solid but the sports drink didn't. Use <b>hydrogen bonds</b> and <b>ion–dipole forces</b>.<div class="docchip">✍️ Answer in your Case File · <b>Question 5.1</b></div></div></div>
+<div class="q"><div class="q-h">5.2 · Why CaCl₂ wins <span class="q-chip">1 pt</span></div><div class="q-b">Give two reasons calcium chloride works at temperatures where road salt fails. Write the ions each one releases.<div class="docchip">✍️ Answer in your Case File · <b>Question 5.2</b></div></div></div>
+<div class="q"><div class="q-h">5.3 · Rank them <span class="q-chip">1 pt</span></div><div class="q-b">Rank the four IMFs from weakest to strongest and give one real example of each from this case (or from your body or sport).<div class="docchip">✍️ Answer in your Case File · <b>Question 5.3</b></div></div></div>
+<div class="q"><div class="q-h">5.4 · Real case: the Iceman <span class="q-chip">1 pt</span></div><div class="q-b">Use hydrogen bonding to explain why ice crystals damage cells, and how that revealed the body had been frozen. Then connect it to the frozen water bottle in the heist <i>and</i> to something from your own kitchen.<div class="docchip">✍️ Answer in your Case File · <b>Question 5.4</b></div></div></div>
+</div>
+<div class="submitbar"><button onclick="go('m6')">Next: Mission 6 →</button></div>
+</section>
+
+<!-- ================= MISSION 6 ================= -->
+<section class="panel" id="p-m6">
+<div class="mhead"><div class="mono">MISSION 6 OF 6 · WEEK 3 · 5 PTS</div><h2>The Ransom Note</h2><p style="margin:0">Two suspects are left. Their pens look identical, but polarity tells them apart.</p>
+<div class="chips"><span class="chip">🖊 Chromatography</span><span class="chip">📏 R<sub>f</sub> values</span><span class="chip">🫧 Polarity in forensics</span><span class="chip">📘 Study Guide §6</span></div></div>
+<div class="case-file"><span class="stamp">DOCUMENT EXAM</span>
+<button class="listen" data-target="m6brief,m6learn" data-title="Mission 6">🎧 Listen</button>
+<div id="m6brief"><p style="margin-top:8px">This was taped to the coaches' office door:</p>
+<div class="ransom"><span>LEAVE</span> THE <span>CHAMPIONSHIP</span> RINGS <span>AT</span> MIDFIELD</div>
+<p style="margin-bottom:0">Investigators collected the pen each staff member carries. Ink is a <b>mixture of dyes</b>, and chromatography separates them. Each pen leaves its own pattern of spots, like a fingerprint. <b>Warning:</b> two of the pens look identical in one solvent.</p></div></div>
+<div class="card" id="m6learn">
+<h3 style="margin-top:0">📖 Learn it: how chromatography works</h3>
+<p>A solvent climbs up a paper strip and carries the dyes with it. How far each dye travels depends on <b>polarity</b> and <b>IMFs</b>:</p>
+<ul><li><b>Water</b> is very polar and hydrogen-bonds, so it carries <b>polar</b> dyes far. Nonpolar dyes cling to the paper.</li>
+<li><b>Rubbing alcohol</b> is less polar, so it carries <b>less-polar</b> dyes farther.</li></ul>
+<p>To compare results, calculate the <b>R<sub>f</sub> value</b> (retention factor):</p>
+<p class="center big-formula">R<sub>f</sub> = <span style="font-size:.8em">distance the spot moved ÷ distance the solvent moved</span></p>
+<p>R<sub>f</sub> is always between 0 and 1. Two dyes are only a true match if their R<sub>f</sub> values match in <b>more than one solvent</b>.</p>
+</div>
+<div class="card">
+<h3 style="margin-top:0">🧪 Chromatography Station</h3>
+<ol class="small" style="margin-top:0"><li>Pick a solvent and press <b>Run</b>.</li><li>When it finishes, <b>tap a spot</b> or the <b>dashed solvent front</b> to measure it in mm.</li><li>Calculate R<sub>f</sub> for each spot and record it in the table.</li><li>Switch solvents and run again.</li></ol>
+<div class="ctrl"><span style="font-weight:600">Solvent:</span><button class="pill sel" id="solW" data-s="w">💧 Water</button><button class="pill" id="solA" data-s="a">🧴 Rubbing alcohol</button><button class="gold" id="runBtn">▶ Run</button><button class="ghost" id="resetBtn">↻ Reset</button></div>
+<p class="small phone-only">📱 On a phone: swipe the tank sideways to see all seven strips, or turn your phone sideways.</p><div class="cscroll"><canvas id="chromCv" width="760" height="540"></canvas></div>
+<div class="measure" id="measure">Measurements appear here.</div>
+<div class="docchip" style="margin-top:12px">📊 Record every spot's R<sub>f</sub> in the <b>R<sub>f</sub> data table</b> in your Case File (Mission 6). Write each spot as color = R<sub>f</sub>, for example "blue = 0.82".</div>
+</div>
+<div class="card">
+<h3 style="margin-top:0">🔍 Evidence Check</h3>
+<div class="checks" data-m="m6">
+<div class="chk"><span>R<sub>f</sub> of the ransom note's <b>pink</b> spot in <b>water</b> (2 decimals)</span><input type="text" data-num="0.55" data-tol="0.03" data-save="m6c1" data-q="Ransom pink Rf water"></div>
+<div class="chk"><span>R<sub>f</sub> of the ransom note's <b>pink</b> spot in <b>alcohol</b></span><input type="text" data-num="0.62" data-tol="0.03" data-save="m6c2" data-q="Ransom pink Rf alcohol"></div>
+<div class="chk"><span>How many pens match the ransom note in <b>water</b>?</span><select data-ans="2"><option value="">choose…</option><option>1</option><option>2</option><option>3</option></select></div>
+<div class="chk"><span>Priya's ink didn't move in water at all. Her dyes are…</span><select data-ans="nonpolar"><option value="">choose…</option><option value="polar">very polar</option><option value="nonpolar">nonpolar / low polarity</option><option value="ionic">ionic</option></select></div>
+</div>
+<button class="gold" data-check="m6">Check evidence</button> <span class="fb" data-fb="m6"></span>
+</div>
+<div class="clue" data-clue="m6"><div class="lockface"><div class="big">🔒</div>Clue locked. Pass the Evidence Check to open it.</div>
+<div class="open"><h4>🖊️ CLUE #6 · DOCUMENT EXAMINER</h4>
+<p style="margin:0">A pen matches only if <b>every</b> spot's R<sub>f</sub> matches the ransom note in <b>both</b> solvents. <b>Cross off</b> every remaining suspect whose pen fails either test.</p>
+<p style="margin-bottom:0">If your notebook now has exactly one card left in each column, head to <b>⚖️ Accusation</b>.</p><p class="code" style="margin:12px 0 0;padding:8px 12px;border-radius:8px;background:#3a2a10;color:#f4d98a">🔑 <b>Clue code: <span class="mono">INK-91</span></b>. Write it in the Clue Code Log in your Case File.</p></div></div>
+<article class="realcase"><header><span class="yr">1983 · WEST GERMANY</span><h3>🗞️ Real Case File: The Hitler Diaries: the forgery that ink and paper exposed</h3><button class="listen" style="color:#f4d98a;border-color:#f4d98a" data-target="rc-m6" data-title="Real case file">🎧 Listen</button></header><div class="rb" id="rc-m6">
+<p>In 1983, the German magazine <i>Stern</i> paid millions for <b>60 volumes</b> of diaries supposedly written by Adolf Hitler, and announced the "discovery" of the century. Handwriting experts had been fooled. Within two weeks, forensic chemists at West Germany's Federal Archives and federal police lab proved they were fakes. The <b>paper glowed under UV light</b> because it contained optical brighteners that didn't exist until the 1950s. <b>Ink analysis</b> (including chromatography) showed the ink was far too new: written within the last couple of years, not during World War II. The forger, Konrad Kujau, went to prison.</p>
+<div class="conn"><b>🔗 The chemistry connection:</b> Ink is a <b>mixture of dyes</b> with different polarities. Chromatography separates them, and examiners compare the pattern against <b>reference libraries of thousands of known inks</b>, the same way you compared the ransom note to the six staff pens. One solvent isn't always enough. A match in several conditions is what holds up in court.</div>
+<p class="more">Read more: <a href="https://www.britannica.com/topic/Hitle-Diaries" target="_blank">Britannica: Hitler Diaries</a> · <a href="https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/hitler-diaries" target="_blank">Encyclopedia.com: forensic analysis of the Hitler Diaries</a></p></div></article>
+
+<div class="fieldwork"><b>🧪 Field Work (+1 bonus, 30 min): Kitchen Chromatography.</b> Cut coffee filters into strips. Have someone secretly write a "ransom dot" with one of 3–4 dark markers (mix washable and permanent). Put a dot from each marker on its own strip, 2 cm from the bottom, and stand the strips in 1 cm of water. Identify the mystery marker and photograph your strips next to a ruler with R<sub>f</sub> values. If you have rubbing alcohol, test the permanent marker in it. ⚠️ Alcohol is flammable, so keep it away from flames.</div>
+<div class="card">
+<h3 style="margin-top:0">📝 Case Notes: answer in your Case File doc</h3><p class="small" style="margin-top:-4px">Each mission is worth 5 points: 1 for unlocking the clue, plus 1 for each of the four Case Notes.</p>
+<div class="q"><div class="q-h">6.1 · The look-alike <span class="q-chip">1 pt</span></div><div class="q-b">Which pen matched in water but <b>not</b> in alcohol? Use R<sub>f</sub> values from your table to prove it.<div class="docchip">✍️ Answer in your Case File · <b>Question 6.1</b></div></div></div>
+<div class="q"><div class="q-h">6.2 · Polarity explains it <span class="q-chip">1 pt</span></div><div class="q-b">How can two pink dyes travel the same distance in water but different distances in alcohol? Use "polar," "like dissolves like," and IMFs.<div class="docchip">✍️ Answer in your Case File · <b>Question 6.2</b></div></div></div>
+<div class="q"><div class="q-h">6.3 · Permanent marker <span class="q-chip">1 pt</span></div><div class="q-b">Why are "permanent" markers permanent in the rain but not against rubbing alcohol?<div class="docchip">✍️ Answer in your Case File · <b>Question 6.3</b></div></div></div>
+<div class="q"><div class="q-h">6.4 · Real case: the Hitler Diaries <span class="q-chip">1 pt</span></div><div class="q-b">Explain how ink chromatography plus a <b>reference library</b> of known inks works, and compare it to your ransom-note lineup. Besides the ink, what other evidence exposed the forgery, and why do investigators want <b>several independent tests</b> that agree?<div class="docchip">✍️ Answer in your Case File · <b>Question 6.4</b></div></div></div>
+</div>
+<div class="submitbar"><button onclick="go('final')">Next: Make your accusation →</button></div>
+</section>
+
+<!-- ================= FINAL ================= -->
+<section class="panel" id="p-final">
+<div class="mhead" style="background:linear-gradient(130deg,#3a0f0f,#7a1d17 55%,#b3261e)"><div class="mono">FINAL · BEFORE BREAK · 30 PTS</div><h2>The Accusation & Case Report</h2><p style="margin:0">Name the thief, the hiding spot, and the method, then prove it with chemistry.</p></div>
+<div class="card">
+<h3 style="margin-top:0">📓 Your notebook right now</h3>
+<div id="nbFinal"></div>
+</div>
+<div class="card">
+<h3 style="margin-top:0">⚖️ Make your accusation</h3>
+<div class="grid g3">
+<div><label class="lbl">WHO took it?</label><select id="accWho" data-save="accWho" data-q="Accusation – WHO"></select></div>
+<div><label class="lbl">WHERE is it hidden?</label><select id="accWhere" data-save="accWhere" data-q="Accusation – WHERE"></select></div>
+<div><label class="lbl">HOW did they get in?</label><select id="accHow" data-save="accHow" data-q="Accusation – HOW"></select></div>
+</div>
+<p><button class="gold" id="accuse">⚖️ Submit accusation to the district attorney</button></p>
+<div class="fb" id="accFb"></div>
+<div class="solved" id="solved"><div style="font-size:3rem">🏆</div><h2 style="color:#f4d98a">CASE CLOSED</h2>
+<p style="max-width:620px;margin:0 auto">Chef Marco confesses. He "borrowed" the trophy to make a silicone mold for a life-size <b>trophy cake</b> for the championship party. He melted the frozen lock with Gus's calcium chloride, carried the trophy out in his sodium bicarbonate bag (and spilled some), stashed it in the unheated equipment shed so the mold would set, and wrote the ransom note "to make it fun." The team is not amused. The cake, reportedly, is excellent.</p>
+<p class="small" style="color:#cfe8dc">Now write your case report below. The DA needs your evidence, not just your answer.</p></div>
+</div>
+<div class="card">
+<h3 style="margin-top:0">📁 The Case Report: choose your format</h3>
+<button class="listen" data-target="finTxt" data-title="Case report">🎧 Listen</button>
+<div id="finTxt">
+<div class="grid g2" style="margin-top:10px">
+<div class="mini t-gold"><h4>📄 Forensic Report</h4>A written report (2–3 pages) for the district attorney, with evidence tables, your sketches, and photos.</div>
+<div class="mini t-gold"><h4>🎙️ True-Crime Podcast</h4>A 5–7 minute episode recorded on your phone, plus one page of show notes with your evidence table.</div>
+<div class="mini t-gold"><h4>🎨 Comic / Storyboard</h4>10–14 panels that tell the investigation, plus an evidence table page. Hand-drawn or digital.</div>
+<div class="mini t-gold"><h4>🖥️ Closing Argument Slides</h4>8–12 slides you present (live or recorded) as if convincing a jury.</div>
+</div>
+<h4>Every format must include</h4>
+<ul class="checklist">
+<li><b>The accusation</b> (who, where, how) and the motive from the confession</li>
+<li><b>Evidence from all six missions</b>, with at least one piece of data or one test result from each</li>
+<li><b>Naming:</b> at least 6 compounds from the case, with correct names and formulas, including at least one polyatomic, one Roman-numeral, and one covalent compound</li>
+<li><b>Bonding:</b> the electronegativity math for one ionic and one covalent bond, and why only ionic compounds lit the bulb</li>
+<li><b>Polarity:</b> a hand-drawn polar molecule with δ+ and δ−, and an explanation of the glove smear using "like dissolves like"</li>
+<li><b>IMFs:</b> all four ranked, plus how ion–dipole forces and hydrogen bonds explain the melted lock and the frozen water bottle</li>
+<li><b>Chromatography:</b> your R<sub>f</sub> values and why the second solvent was necessary</li>
+<li><b>Red herrings:</b> explain why Gus (his ice melt was used!) and Sam (he also had sodium bicarbonate) looked guilty but aren't</li>
+<li><b>Real cases:</b> connect at least <b>two</b> Real Case Files to your own investigation. Explain how the technique you used mirrors what real forensic scientists did, and what went right or wrong for them</li>
+<li><b>Your world:</b> one short paragraph on where this chemistry shows up in your life (winter roads, your body or sport, your kitchen)</li>
+</ul>
+</div>
+<div class="tablewrap"><table class="rubric">
+<tr><th>Category</th><th>Full credit looks like…</th><th>Pts</th></tr>
+<tr><td><b>Accusation & logic</b></td><td>The correct accusation. Each clue is tied clearly to what it eliminated. Red herrings explained.</td><td class="points">6</td></tr>
+<tr><td><b>Naming & bonding</b></td><td>6+ compounds named correctly with formulas; electronegativity math shown; ionic vs covalent explained with the conductivity evidence.</td><td class="points">7</td></tr>
+<tr><td><b>Polarity & IMFs</b></td><td>Correct δ+/δ− drawing; like dissolves like; all four IMFs ranked; ion–dipole and H-bonds used correctly for ice and the de-icer.</td><td class="points">7</td></tr>
+<tr><td><b>Data & evidence</b></td><td>Lab results and R<sub>f</sub> values are included, organized and accurate, with at least one data point per mission.</td><td class="points">5</td></tr>
+<tr><td><b>Real cases & your voice</b></td><td>Two or more real cases accurately connected to your techniques; a personal real-world link; clearly your own work and creativity.</td><td class="points">5</td></tr>
+<tr><td colspan="2" style="text-align:right"><b>Total</b></td><td class="points">30</td></tr>
+</table></div>
+</div>
+<div class="card"><h3 style="margin-top:0">📚 Real Case Sources (for your report)</h3><ul class="small" style="line-height:1.8">
+<li>Lafarge trial: <a href="https://www.nlm.nih.gov/exhibition/visibleproofs/galleries/cases/orfila.html" target="_blank">U.S. National Library of Medicine</a></li>
+<li>Graham Young / thallium: <a href="https://mentalfloss.com/article/70421/agatha-christie-novel-linked-real-murders" target="_blank">Mental Floss</a> · <a href="https://www.nature.com/nchem/journal/v7/n7/full/nchem.2286.html" target="_blank">Nature Chemistry</a></li>
+<li>Tylenol murders: <a href="https://www.pbs.org/newshour/updates/tylenol-murders-1982" target="_blank">PBS NewsHour</a></li>
+<li>Underwater fingerprints: <a href="https://link.springer.com/10.1038/s41598-022-18929-8" target="_blank">Scientific Reports (2022)</a></li>
+<li>"The Iceman": <a href="https://www.britannica.com/biography/Richard-Kuklinksi" target="_blank">Britannica</a> · <a href="https://www.ojp.gov/ncjrs/virtual-library/abstracts/iceman-murder-one-series-contract-murders" target="_blank">Office of Justice Programs</a></li>
+<li>Hitler Diaries: <a href="https://www.britannica.com/topic/Hitle-Diaries" target="_blank">Britannica</a> · <a href="https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/hitler-diaries" target="_blank">Encyclopedia.com</a></li>
+</ul></div>
+<div class="submitbar"><span>✍️ Write your accusation and plan your report in the <b>Final</b> section of your Case File.</span></div>
+</section>
+
+<p class="footer">YSC Academy · Advanced Chemistry · Unit 3 · The Midnight Trophy Heist</p>
+</div>
+
+<button class="fab" id="fab">📓 Notebook</button>
+<div class="modal" id="nbModal"><div class="sheet">
+<div class="sec-head"><h2 style="margin:0;flex:1">📓 Detective Notebook</h2><button class="ghost" id="nbClose">Close ✕</button></div>
+<p class="small">Tap a card to cross it off (tap again to undo). Only cross something off when a clue gives you a reason to. Keep the same cross-offs in the Detective Notebook table in your Case File.</p><div class="restore" style="margin:8px 0 12px;padding:10px 12px;border-radius:12px;background:var(--bg)"><b>🔁 Restore clues on this device:</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><input type="text" class="restoreIn" placeholder="Type your clue codes" style="flex:1;min-width:180px" autocapitalize="characters"><button class="restoreBtn">Restore</button></div><div class="fb restoreMsg"></div></div>
+<div id="nbModalBody"></div>
+</div></div>
+<script>
+// ================= STATE =================
+var SKEY='ysc-u3-heist-state';
+var ST={unlocked:{},x:{},acc:0,solved:false};
+try{var _s=JSON.parse(localStorage.getItem(SKEY)||'null');if(_s)ST=Object.assign(ST,_s);}catch(e){}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify(ST));}catch(e){}}
+
+// ================= ROUTING =================
+var PANELS=['brief','m1','m2','m3','m4','m5','m6','final'];
+function go(p,noScroll){if(PANELS.indexOf(p)<0)p='brief';
+ PANELS.forEach(function(q){document.getElementById('p-'+q).classList.toggle('on',q===p);});
+ document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.p===p);});
+ if(location.hash!=='#'+p)history.replaceState(null,'','#'+p);
+ if(window.speechSynthesis)speechSynthesis.cancel();
+ if(!noScroll)window.scrollTo({top:document.getElementById('tabs').offsetTop-10,behavior:'smooth'});
+ if(p==='m6'&&window.chromDraw)chromDraw(); if(p==='m4'&&window.washDraw)washDraw(); if(p==='final')renderNB();
+}
+window.go=go;
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){go(b.dataset.p);};});
+window.addEventListener('hashchange',function(){go(location.hash.slice(1),true);});
+function markTabs(){var nU=['m1','m2','m3','m4','m5','m6'].filter(function(m){return ST.unlocked[m]}).length;var fb=document.getElementById('fab');if(fb)fb.textContent=(window.innerWidth<700?'📓 '+nU+'/6':'📓 Notebook · '+nU+'/6 clues');document.querySelectorAll('#tabs button').forEach(function(b){var m=b.dataset.p;var t=b.textContent.replace(/ ✓$/,'');b.innerHTML=t+(ST.unlocked[m]?' <span class="ok">✓</span>':'');});}
+
+// ================= NOTEBOOK =================
+var CARDS={
+ who:[['gus','🧑‍🌾','Gus · groundskeeper'],['rivera','📋','Coach Rivera'],['dee','🍭','Dee · concessions'],['sam','🩺','Sam · athletic trainer'],['marco','👨‍🍳','Chef Marco'],['priya','🏊','Priya · pool tech']],
+ where:[['locker','🚿','Locker Room'],['kitchen','🍳','Kitchen'],['training','🧊','Training Room'],['pool','🏊','Pool Deck'],['shed','🛠','Equipment Shed'],['office','☕','Coaches\' Office']],
+ how:[['nacl','🧂','Road salt (NaCl)'],['cacl2','❄️','Calcium chloride ice melt'],['sugar','🍬','Sugar'],['alcohol','🧴','Rubbing-alcohol de-icer'],['warmer','🔥','Hand warmer'],['coldpack','🧊','Instant cold pack']]};
+var COLS=[['who','🕵️ WHO took it?'],['where','📍 WHERE is it hidden?'],['how','🔑 HOW did they get in?']];
+var CLUE_NAMES={m1:'Clue #1 · Field kit',m2:'Clue #2 · Hallway camera',m3:'Clue #3 · Lab report',m4:'Clue #4 · Glove report',m5:'Clue #5 · Weather + phone',m6:'Clue #6 · Document examiner'};
+function nbHTML(){var h='<div class="nb">';
+ COLS.forEach(function(c){h+='<div class="col"><h4>'+c[1]+'</h4>';CARDS[c[0]].forEach(function(k){h+='<button class="card-x'+(ST.x[k[0]]?' x':'')+'" data-card="'+k[0]+'"><span class="e">'+k[1]+'</span>'+k[2]+'</button>';});h+='</div>';});
+ h+='</div><div class="log"><h4 style="margin:14px 0 4px">🗂 Evidence log ('+Object.keys(ST.unlocked).filter(function(k){return ST.unlocked[k]}).length+' of 6 clues)</h4>';
+ var any=false;['m1','m2','m3','m4','m5','m6'].forEach(function(m){if(ST.unlocked[m]){any=true;var el=document.querySelector('[data-clue="'+m+'"] .open');var t='';if(el)el.querySelectorAll('p,.photo').forEach(function(p){t+=p.innerHTML+' ';});h+='<div class="item"><b>'+CLUE_NAMES[m]+'</b><div>'+t+'</div></div>';}});
+ if(!any)h+='<p class="small">No clues yet. Complete Mission 1 to unlock your first one.</p>';
+ return h+'</div>';}
+function renderNB(){['nbModalBody','nbFinal'].forEach(function(id){var el=document.getElementById(id);if(!el)return;el.innerHTML=nbHTML();
+ el.querySelectorAll('[data-card]').forEach(function(b){b.onclick=function(){var k=b.dataset.card;ST.x[k]=!ST.x[k];save();renderNB();};});});}
+document.getElementById('fab').onclick=function(){renderNB();document.getElementById('nbModal').classList.add('on');};
+document.getElementById('nbClose').onclick=function(){document.getElementById('nbModal').classList.remove('on');};
+document.getElementById('nbModal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on');});
+
+// ================= EVIDENCE CHECKS =================
+function normName(s){return s.toLowerCase().replace(/sulph/g,'sulf').replace(/\s+/g,' ').replace(/\s*\(\s*/g,'(').replace(/\s*\)\s*/g,') ').trim().replace(/\s+/g,' ');}
+function unlock(m,quiet){ST.unlocked[m]=true;save();var c=document.querySelector('[data-clue="'+m+'"]');if(c)c.classList.add('unlocked');markTabs();renderNB();
+ if(!quiet&&c){setTimeout(function(){c.scrollIntoView({behavior:'smooth',block:'center'});},250);}}
+document.querySelectorAll('[data-check]').forEach(function(btn){btn.onclick=function(){
+ var m=btn.dataset.check,panel=document.getElementById('p-'+m);var rows=panel.querySelectorAll('.chk, .mol');var ok=0,n=0;
+ rows.forEach(function(r){var c=r.querySelector('select,input');if(!c)return;n++;var v=c.value,good=false;
+  if(c.dataset.ans!==undefined)good=v===c.dataset.ans;
+  else if(c.dataset.name)good=c.dataset.name.split('|').some(function(a){return normName(v)===normName(a);});
+  else if(c.dataset.formula)good=v.replace(/\s/g,'')===c.dataset.formula;
+  else if(c.dataset.num)good=Math.abs(parseFloat(v)-parseFloat(c.dataset.num))<=parseFloat(c.dataset.tol||0.02);
+  r.classList.toggle('right',good);r.classList.toggle('wrong',!good);if(good)ok++;});
+ var fb=document.querySelector('[data-fb="'+m+'"]');
+ if(ok===n){fb.className='fb ok';fb.textContent='✓ '+ok+'/'+n+'. Evidence confirmed. Clue unlocked! 🔓';unlock(m);}
+ else{fb.className='fb no';fb.textContent=ok+' of '+n+' correct. Fix the red ones and check again.';}
+};});
+
+// ================= MISSION 3 LAB DATA =================
+var TESTS=[['look','👁 Look'],['water','💧 Dissolve'],['cond','💡 Conductivity'],['flame','🔥 Flame test'],['vinegar','🫧 Vinegar'],['heat','♨️ Hot plate'],['agno3','🧪 Silver nitrate'],['bacl2','🧪 Barium chloride'],['naoh','🧪 Sodium hydroxide']];
+var S={
+ X:{pow:'#f4f2ec',who:'EVIDENCE X · floor powder',short:'Evidence X',tag:'X',col:'#b3261e',sol:true,tint:null,glow:0.6,flame:'#ffb21a',fizz:2,heat:'gas',ppt:{},
+  r:{look:'Fine, smooth white powder, swept from the hallway floor.',water:'Dissolves completely. Clear, colorless solution.',cond:'The bulb glows (a bit dimmer than R1).',flame:'Bright YELLOW-ORANGE flame.',vinegar:'STRONG fizzing! Lots of gas bubbles.',heat:'It breaks down: gas bubbles off and WATER DROPLETS form on the cool glass above.',agno3:'Fizzes in the acid. No white precipitate.',bacl2:'Fizzes in the acid. No white precipitate.',naoh:'No precipitate.'}},
+ L:{pow:'#e6e2d8',who:'EVIDENCE L · lock residue',short:'Evidence L',tag:'L',col:'#6a3b6f',sol:true,tint:null,glow:1,flame:'#ff7a2a',fizz:0,heat:'steam',ppt:{agno3:'#f4f4f4',naoh:'#b8b2a6'},
+  r:{look:'White, CLUMPY crystals that feel damp (they pull moisture out of the air), mixed with a little gray sidewalk grit. NO rust-colored specks.',water:'Dissolves, and the beaker feels noticeably WARM. Grit settles to the bottom.',cond:'The bulb glows BRIGHTLY.',flame:'Sputtering orange glow with sparks from the sidewalk grit. INCONCLUSIVE: sodium and calcium can\'t be told apart through the grit.',vinegar:'No reaction.',heat:'No melting. The damp crystals give off a little water vapor.',agno3:'A thick WHITE precipitate forms right away.',bacl2:'No precipitate.',naoh:'Cloudy and gray from grit. INCONCLUSIVE.'}},
+ R1:{pow:'#f2f4f5',who:'R1 · NaCl',short:'R1 NaCl',tag:'R1',col:'#7aa6c2',sol:true,tint:null,glow:1,flame:'#ffb21a',fizz:0,heat:'none',ppt:{agno3:'#f4f4f4'},
+  r:{look:'White, cube-shaped crystals.',water:'Dissolves completely. Clear. No temperature change.',cond:'The bulb glows BRIGHTLY.',flame:'Bright YELLOW-ORANGE flame.',vinegar:'No reaction.',heat:'No change (melts at 801 °C, far too hot for a hot plate).',agno3:'A thick WHITE precipitate forms.',bacl2:'No precipitate.',naoh:'No precipitate.'}},
+ R2:{pow:'#f6f3ea',who:'R2 · NaHCO₃',short:'R2 NaHCO3',tag:'R2',col:'#e2d7b0',sol:true,tint:null,glow:0.6,flame:'#ffb21a',fizz:2,heat:'gas',ppt:{},
+  r:{look:'Fine, smooth white powder.',water:'Dissolves completely. Clear, colorless solution.',cond:'The bulb glows (a bit dimmer than R1).',flame:'Bright YELLOW-ORANGE flame.',vinegar:'STRONG fizzing! Lots of gas bubbles.',heat:'It breaks down: gas bubbles off and WATER DROPLETS form on the cool glass above.',agno3:'Fizzes in the acid. No white precipitate.',bacl2:'Fizzes in the acid. No white precipitate.',naoh:'No precipitate.'}},
+ R3:{pow:'#eef0ea',who:'R3 · NaHSO₄',short:'R3 NaHSO4',tag:'R3',col:'#a9c7a0',sol:true,tint:null,glow:1,flame:'#ffb21a',fizz:0,heat:'none',ppt:{bacl2:'#f4f4f4'},
+  r:{look:'White, granular crystals.',water:'Dissolves completely. Clear, colorless solution.',cond:'The bulb glows BRIGHTLY.',flame:'Bright YELLOW-ORANGE flame.',vinegar:'No fizzing.',heat:'No change on the hot plate.',agno3:'No precipitate.',bacl2:'A thick WHITE precipitate forms.',naoh:'No precipitate (the mixture gets slightly warm).'}},
+ R4:{pow:'#efe8d6',who:'R4 · CaCO₃',short:'R4 CaCO3',tag:'R4',col:'#d4c7a1',sol:false,tint:null,glow:0,flame:'#ff5a2a',fizz:2,heat:'none',ppt:{},
+  r:{look:'Very fine, soft, chalky white powder.',water:'Does NOT dissolve. The water turns cloudy and the powder settles.',cond:'The bulb stays DARK (nothing dissolved).',flame:'ORANGE-RED (brick red) flame.',vinegar:'STRONG fizzing!',heat:'No change on the hot plate.',agno3:'The solid fizzes in the acid. No white precipitate.',bacl2:'The solid fizzes in the acid. No white precipitate.',naoh:'No reaction.'}}
+};
+var ORDER=['X','L','R1','R2','R3','R4'];
+var log={};try{log=JSON.parse(localStorage.getItem('ysc-u3-heist-lab')||'{}');}catch(e){}
+var curS=null,curT=null;
+(function(){var sl=document.getElementById('sampleList');
+ ORDER.forEach(function(k){var s=S[k];var b=document.createElement('button');b.className='samp';b.innerHTML='<span class="dot" style="background:'+s.col+'">'+s.tag+'</span><span>'+s.who+'<small>'+(k.length===1?'crime scene evidence':'reference sample from the supply cage')+'</small></span>';
+  b.onclick=function(){curS=k;document.querySelectorAll('.samp').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');document.getElementById('resultBox').innerHTML='<b>'+s.who+'</b> selected. Now pick a test.';drawIdle();};sl.appendChild(b);});
+ var tb=document.getElementById('testBtns');
+ TESTS.forEach(function(t){var b=document.createElement('button');b.textContent=t[1];b.onclick=function(){if(!curS){document.getElementById('resultBox').textContent='👈 Pick a sample first.';return;}curT=t[0];run(curS,curT);};tb.appendChild(b);});})();
+function renderTable(){var h='<tr><th>Sample</th>'+TESTS.map(function(t){return '<th>'+t[1].replace(/^\S+\s/,'')+'</th>'}).join('')+'</tr>';
+ ORDER.forEach(function(k){h+='<tr><td>'+S[k].short+'</td>'+TESTS.map(function(t){var v=log[k+'|'+t[0]];return v?'<td>'+v+'</td>':'<td class="empty">–</td>'}).join('')+'</tr>';});
+ document.getElementById('dataTab').innerHTML=h;}
+renderTable();
+
+// ================= RESTORE FROM CLUE CODES =================
+var CODES={'VOLT-17':'m1','LABEL-42':'m2','FLAME-08':'m3','GLOVE-63':'m4','FROST-26':'m5','INK-91':'m6'};
+document.querySelectorAll('.restore').forEach(function(box){
+ var inp=box.querySelector('.restoreIn'),btn=box.querySelector('.restoreBtn'),msg=box.querySelector('.restoreMsg');
+ function go2(){var raw=(inp.value||'').toUpperCase().replace(/[–—_]/g,'-');var found=[],bad=[];
+  raw.split(/[\s,;]+/).filter(Boolean).forEach(function(tok){var t=tok.replace(/^([A-Z]+)-?(\d+)$/,'$1-$2');if(CODES[t]){if(found.indexOf(CODES[t])<0)found.push(CODES[t]);}else bad.push(tok);});
+  found.forEach(function(m){unlock(m,true);});
+  if(found.length){msg.className='fb ok restoreMsg';msg.textContent='✓ Restored '+found.map(function(m){return 'Clue #'+m.slice(1);}).join(', ')+'.'+(bad.length?' Not recognized: '+bad.join(', '):'')+' Cross off your cards again to match your Case File.';inp.value='';}
+  else{msg.className='fb no restoreMsg';msg.textContent=raw?'Those codes weren\'t recognized. Check the spelling in your Case File (example: VOLT-17).':'Type at least one clue code.';}}
+ btn.onclick=go2;inp.addEventListener('keydown',function(e){if(e.key==='Enter')go2();});});
+
+// ================= LIFELIKE LAB RENDERER =================
+var cv=document.getElementById('benchCv'),cx=cv.getContext('2d'),W=720,H=360,raf=null;
+var DPR=Math.min(window.devicePixelRatio||1,2);cv.width=W*DPR;cv.height=H*DPR;
+var BENCH=H-58;
+var CRYS={X:'fine',L:'clump',R1:'cube',R2:'fine',R3:'gran',R4:'chalk'};
+function hex(h){var n=parseInt(h.slice(1),16);return (n>>16&255)+','+(n>>8&255)+','+(n&255);}
+function mix(a,b,p){var A=hex(a).split(',').map(Number),B=hex(b).split(',').map(Number);return 'rgb('+A.map(function(v,i){return Math.round(v+(B[i]-v)*p)}).join(',')+')';}
+function rgba(h,a){return 'rgba('+hex(h)+','+a+')';}
+function RNG(seed){var s=seed%2147483647||7;return function(){s=(s*16807)%2147483647;return (s-1)/2147483646;};}
+function nz(x,t){return Math.sin(x*1.7+t*3.1)*.5+Math.sin(x*3.3-t*4.7)*.3+Math.sin(x*7.1+t*7.9)*.2;}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function ease(p){return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;}
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();}
+
+// ---- background (pre-rendered) ----
+var BG=document.createElement('canvas');
+(function(){BG.width=W*DPR;BG.height=H*DPR;var b=BG.getContext('2d');b.setTransform(DPR,0,0,DPR,0,0);
+ var g=b.createLinearGradient(0,0,0,BENCH);g.addColorStop(0,'#16242a');g.addColorStop(1,'#26363a');b.fillStyle=g;b.fillRect(0,0,W,BENCH);
+ b.lineWidth=1;for(var y=0;y<BENCH;y+=26){for(var x=(y/26%2)*24;x<W;x+=48){b.fillStyle='rgba(255,255,255,'+(0.012+((x*7+y*13)%5)*0.004)+')';b.fillRect(x+1,y+1,46,24);}}
+ b.strokeStyle='rgba(0,0,0,.25)';for(var y2=0;y2<BENCH;y2+=26){b.beginPath();b.moveTo(0,y2+.5);b.lineTo(W,y2+.5);b.stroke();}
+ var sp=b.createRadialGradient(W/2,-60,10,W/2,40,440);sp.addColorStop(0,'rgba(255,240,205,.25)');sp.addColorStop(1,'rgba(255,240,205,0)');b.fillStyle=sp;b.fillRect(0,0,W,BENCH);
+ var bg2=b.createLinearGradient(0,BENCH,0,H);bg2.addColorStop(0,'#33383c');bg2.addColorStop(.1,'#1d2124');bg2.addColorStop(1,'#0b0d0f');b.fillStyle=bg2;b.fillRect(0,BENCH,W,H-BENCH);
+ b.fillStyle='rgba(255,255,255,.22)';b.fillRect(0,BENCH,W,1.2);
+ var rf=b.createRadialGradient(W/2,BENCH+6,10,W/2,BENCH+6,320);rf.addColorStop(0,'rgba(255,238,205,.12)');rf.addColorStop(1,'rgba(255,238,205,0)');b.fillStyle=rf;b.fillRect(0,BENCH,W,H-BENCH);
+ var v=b.createRadialGradient(W/2,H*.45,H*.35,W/2,H*.45,W*.72);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.5)');b.fillStyle=v;b.fillRect(0,0,W,H);})();
+function bg(){cx.setTransform(DPR,0,0,DPR,0,0);cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.drawImage(BG,0,0,W,H);}
+function label(t){cx.save();cx.font='600 12px "IBM Plex Mono",monospace';var w=cx.measureText(t).width;cx.fillStyle='rgba(6,12,10,.75)';rr(10,9,w+16,22,6);cx.fill();cx.fillStyle='#f4d98a';cx.fillText(t,18,24);cx.restore();}
+function shadow(x,y,w,a){cx.save();cx.translate(x,y);cx.scale(1,.16);var g=cx.createRadialGradient(0,0,2,0,0,w);g.addColorStop(0,'rgba(0,0,0,'+(a||.6)+')');g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.beginPath();cx.arc(0,0,w,0,7);cx.fill();cx.restore();}
+
+// ---- glassware ----
+function beakerPath(x,y,w,h,r){cx.beginPath();cx.moveTo(x,y);cx.lineTo(x,y+h-r);cx.quadraticCurveTo(x,y+h,x+r,y+h);cx.lineTo(x+w-r,y+h);cx.quadraticCurveTo(x+w,y+h,x+w,y+h-r);cx.lineTo(x+w,y);}
+function glassHighlights(x,y,w,h){var hg=cx.createLinearGradient(x,0,x+w,0);hg.addColorStop(0,'rgba(255,255,255,0)');hg.addColorStop(.05,'rgba(255,255,255,.42)');hg.addColorStop(.12,'rgba(255,255,255,.06)');hg.addColorStop(.82,'rgba(255,255,255,0)');hg.addColorStop(.92,'rgba(255,255,255,.18)');hg.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=hg;cx.fillRect(x,y,w,h);}
+function liquidPath(x,ly,w,bottom){cx.beginPath();cx.moveTo(x,ly-4);cx.quadraticCurveTo(x+7,ly+1,x+16,ly+1.5);cx.lineTo(x+w-16,ly+1.5);cx.quadraticCurveTo(x+w-7,ly+1,x+w,ly-4);cx.lineTo(x+w,bottom);cx.lineTo(x,bottom);cx.closePath();}
+function drawBeaker(x,y,w,h,liq,level,inside,front){
+ shadow(x+w/2,y+h+2,w*.72);
+ cx.save();beakerPath(x,y,w,h,10);cx.closePath();cx.fillStyle='rgba(190,225,255,.07)';cx.fill();cx.restore();
+ var ly=y+h-(h-8)*level;
+ cx.save();beakerPath(x+2,y,w-4,h-2,9);cx.closePath();cx.clip();
+ if(level>0){liquidPath(x,ly,w,y+h);var lg=cx.createLinearGradient(0,ly,0,y+h);lg.addColorStop(0,rgba(liq,.38));lg.addColorStop(1,rgba(liq,.68));cx.fillStyle=lg;cx.fill();}
+ if(inside){cx.save();inside(ly);cx.restore();}
+ if(level>0){cx.strokeStyle='rgba(255,255,255,.6)';cx.lineWidth=1.2;cx.beginPath();cx.moveTo(x+3,ly-3);cx.quadraticCurveTo(x+7,ly+1,x+16,ly+1.5);cx.lineTo(x+w-16,ly+1.5);cx.quadraticCurveTo(x+w-7,ly+1,x+w-3,ly-3);cx.stroke();cx.fillStyle='rgba(255,255,255,.06)';cx.fillRect(x,ly+2,w,7);}
+ cx.restore();
+ if(front)front(ly);
+ cx.save();cx.lineWidth=2.2;cx.strokeStyle='rgba(225,240,255,.78)';beakerPath(x,y,w,h,10);cx.stroke();
+ cx.strokeStyle='rgba(225,240,255,.32)';cx.lineWidth=4;cx.beginPath();cx.moveTo(x+10,y+h-1.5);cx.lineTo(x+w-10,y+h-1.5);cx.stroke();
+ cx.lineWidth=2.4;cx.strokeStyle='rgba(240,250,255,.9)';cx.beginPath();cx.moveTo(x-6,y-3);cx.quadraticCurveTo(x-1,y-1,x,y+5);cx.stroke();cx.beginPath();cx.moveTo(x+w+3,y-1);cx.lineTo(x+w,y+5);cx.stroke();
+ glassHighlights(x,y+5,w,h-14);
+ cx.strokeStyle='rgba(255,255,255,.5)';cx.lineWidth=1;cx.fillStyle='rgba(255,255,255,.55)';cx.font='9px "IBM Plex Mono",monospace';
+ for(var i=1;i<=4;i++){var gy=y+h-i*(h-16)/4.6;cx.beginPath();cx.moveTo(x+w-22,gy);cx.lineTo(x+w-8,gy);cx.stroke();if(i%2===0)cx.fillText((i*50)+' mL',x+w-60,gy+3);}
+ cx.restore();return ly;}
+function clampStand(tx,top){var by=BENCH;shadow(tx-55,by+2,60,.5);
+ var g=cx.createLinearGradient(0,by-12,0,by);g.addColorStop(0,'#4a4f55');g.addColorStop(1,'#1b1e21');cx.fillStyle=g;rr(tx-110,by-12,110,12,3);cx.fill();
+ var rg=cx.createLinearGradient(tx-64,0,tx-56,0);rg.addColorStop(0,'#6b7177');rg.addColorStop(.4,'#e3e7ea');rg.addColorStop(1,'#50565b');cx.fillStyle=rg;cx.fillRect(tx-64,top-40,7,by-top+28);
+ cx.fillStyle=rg;cx.fillRect(tx-62,top+26,48,6);cx.fillStyle='#2b2e31';rr(tx-20,top+20,40,16,4);cx.fill();cx.fillStyle='#6b3b1d';cx.fillRect(tx-20,top+22,4,12);cx.fillRect(tx+16,top+22,4,12);}
+function tubePath(x,top,w,h){var r=w/2;cx.beginPath();cx.moveTo(x,top);cx.lineTo(x,top+h-r);cx.arc(x+r,top+h-r,r,Math.PI,0,true);cx.lineTo(x+w,top);}
+function drawTube(tx,top,liq,level,inside){var w=32,h=176,x=tx-w/2;
+ cx.save();tubePath(x,top,w,h);cx.closePath();cx.fillStyle='rgba(190,225,255,.07)';cx.fill();
+ var ly=top+h-(h-12)*level;cx.save();tubePath(x+1.5,top,w-3,h-1.5);cx.closePath();cx.clip();
+ cx.beginPath();cx.moveTo(x,ly-3);cx.quadraticCurveTo(tx,ly+3,x+w,ly-3);cx.lineTo(x+w,top+h);cx.lineTo(x,top+h);cx.closePath();var lg=cx.createLinearGradient(0,ly,0,top+h);lg.addColorStop(0,rgba(liq,.35));lg.addColorStop(1,rgba(liq,.6));cx.fillStyle=lg;cx.fill();
+ if(inside)inside(ly,x,w,top,h);
+ cx.strokeStyle='rgba(255,255,255,.6)';cx.lineWidth=1;cx.beginPath();cx.moveTo(x+2,ly-2);cx.quadraticCurveTo(tx,ly+3,x+w-2,ly-2);cx.stroke();cx.restore();
+ cx.lineWidth=2;cx.strokeStyle='rgba(225,240,255,.8)';tubePath(x,top,w,h);cx.stroke();cx.beginPath();cx.ellipse(tx,top,w/2+1.5,3,0,0,7);cx.stroke();
+ glassHighlights(x,top+4,w,h-14);cx.restore();return ly;}
+function dropper(x,tipY,squeeze,liq,len){var top=tipY-(len||118);cx.save();
+ var g=cx.createLinearGradient(x-6,0,x+6,0);g.addColorStop(0,'rgba(220,240,255,.22)');g.addColorStop(.3,'rgba(255,255,255,.75)');g.addColorStop(1,'rgba(200,225,245,.2)');
+ cx.fillStyle=g;cx.beginPath();cx.moveTo(x-6,top+38);cx.lineTo(x-6,tipY-28);cx.lineTo(x-1.5,tipY);cx.lineTo(x+1.5,tipY);cx.lineTo(x+6,tipY-28);cx.lineTo(x+6,top+38);cx.closePath();cx.fill();cx.strokeStyle='rgba(230,245,255,.75)';cx.lineWidth=1;cx.stroke();
+ cx.fillStyle=rgba(liq,.5);cx.fillRect(x-4.5,tipY-62-squeeze*10,9,34+squeeze*10);
+ cx.translate(x,top+20);cx.scale(1+squeeze*.22,1-squeeze*.16);var bg=cx.createRadialGradient(-5,-8,2,0,0,20);bg.addColorStop(0,'#e0574a');bg.addColorStop(.6,'#901f18');bg.addColorStop(1,'#460c08');cx.fillStyle=bg;cx.beginPath();cx.ellipse(0,0,11,22,0,0,7);cx.fill();cx.fillStyle='rgba(255,255,255,.35)';cx.beginPath();cx.ellipse(-4,-8,2.5,7,0,0,7);cx.fill();cx.restore();}
+function drop(x,y,r,liq){cx.save();var g=cx.createRadialGradient(x-r*.3,y-r*.2,.5,x,y,r*1.4);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.35,rgba(liq,.65));g.addColorStop(1,rgba(liq,.35));cx.fillStyle=g;cx.beginPath();cx.moveTo(x,y-r*1.9);cx.quadraticCurveTo(x+r*1.05,y-r*.1,x,y+r);cx.quadraticCurveTo(x-r*1.05,y-r*.1,x,y-r*1.9);cx.fill();cx.restore();}
+function bubble(x,y,r,a){cx.save();cx.globalAlpha=a==null?1:a;var g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,255,255,.03)');g.addColorStop(.75,'rgba(255,255,255,.1)');g.addColorStop(1,'rgba(255,255,255,.55)');cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.fillStyle='rgba(255,255,255,.95)';cx.beginPath();cx.arc(x-r*.35,y-r*.38,Math.max(.6,r*.22),0,7);cx.fill();cx.restore();}
+function ripple(x,y,p,w){if(p<=0||p>=1)return;cx.save();cx.strokeStyle='rgba(255,255,255,'+(0.6*(1-p))+')';cx.lineWidth=1;cx.beginPath();cx.ellipse(x,y,4+p*w,1.5+p*2.5,0,0,7);cx.stroke();cx.restore();}
+
+// ---- crystals & piles ----
+function crystal(x,y,s,style,col,r){cx.save();cx.translate(x,y);
+ if(style==='cube'){cx.rotate((r-.5)*.5);var top=mix(col,'#ffffff',.55),lf=col,rt=mix(col,'#7d8a90',.45);
+  cx.fillStyle=top;cx.beginPath();cx.moveTo(0,-s*.55);cx.lineTo(s*.55,-s*.25);cx.lineTo(0,0);cx.lineTo(-s*.55,-s*.25);cx.closePath();cx.fill();
+  cx.fillStyle=lf;cx.beginPath();cx.moveTo(-s*.55,-s*.25);cx.lineTo(0,0);cx.lineTo(0,s*.5);cx.lineTo(-s*.55,s*.25);cx.closePath();cx.fill();
+  cx.fillStyle=rt;cx.beginPath();cx.moveTo(s*.55,-s*.25);cx.lineTo(0,0);cx.lineTo(0,s*.5);cx.lineTo(s*.55,s*.25);cx.closePath();cx.fill();
+  cx.strokeStyle='rgba(255,255,255,.7)';cx.lineWidth=.6;cx.beginPath();cx.moveTo(-s*.55,-s*.25);cx.lineTo(0,-s*.55);cx.lineTo(s*.55,-s*.25);cx.stroke();}
+ else if(style==='gran'||style==='clump'){cx.rotate(r*6);var n=5+Math.floor(r*3);cx.beginPath();for(var i=0;i<n;i++){var a=i/n*Math.PI*2,rad=s*(.35+.25*Math.sin(i*2.7+r*9));i?cx.lineTo(Math.cos(a)*rad,Math.sin(a)*rad):cx.moveTo(Math.cos(a)*rad,Math.sin(a)*rad);}cx.closePath();
+  var g=cx.createLinearGradient(-s/2,-s/2,s/2,s/2);g.addColorStop(0,mix(col,'#ffffff',.6));g.addColorStop(1,mix(col,'#6f7a80',.35));cx.fillStyle=g;cx.fill();cx.strokeStyle='rgba(255,255,255,.35)';cx.lineWidth=.5;cx.stroke();}
+ else{var g2=cx.createRadialGradient(-s*.15,-s*.15,0,0,0,s*.6);g2.addColorStop(0,mix(col,'#ffffff',.5));g2.addColorStop(1,mix(col,'#8a9095',.25));cx.fillStyle=g2;cx.beginPath();cx.arc(0,0,s*.5,0,7);cx.fill();}
+ cx.restore();}
+function watchGlass(x,y,w){shadow(x,y+4,w*.62,.55);cx.save();var g=cx.createLinearGradient(0,y-8,0,y+8);g.addColorStop(0,'rgba(220,240,255,.18)');g.addColorStop(1,'rgba(220,240,255,.35)');cx.fillStyle=g;cx.beginPath();cx.ellipse(x,y,w/2,10,0,0,7);cx.fill();cx.strokeStyle='rgba(235,248,255,.8)';cx.lineWidth=1.4;cx.stroke();cx.strokeStyle='rgba(255,255,255,.5)';cx.beginPath();cx.ellipse(x-w*.18,y-3,w*.2,3,0,Math.PI*1.05,Math.PI*1.7);cx.stroke();cx.restore();}
+function pile(x,y,k,scale){var s=S[k],col=s.pow||s.col,st=CRYS[k]||'fine',rnd=RNG(k.charCodeAt(0)*97+(k.charCodeAt(1)||3)*13);scale=scale||1;var pw=86*scale,ph=40*scale;
+ cx.save();
+ if(st==='fine'||st==='chalk'){var g=cx.createRadialGradient(x-pw*.25,y-ph*.7,4,x,y-ph*.3,pw*.9);g.addColorStop(0,mix(col,'#ffffff',st==='chalk'?.3:.6));g.addColorStop(1,mix(col,'#8d949a',st==='chalk'?.35:.25));cx.fillStyle=g;cx.beginPath();cx.moveTo(x-pw,y);cx.bezierCurveTo(x-pw*.55,y-ph*.25,x-pw*.35,y-ph,x,y-ph);cx.bezierCurveTo(x+pw*.35,y-ph,x+pw*.55,y-ph*.25,x+pw,y);cx.closePath();cx.fill();
+  for(var i=0;i<(st==='chalk'?140:220);i++){var a=rnd()*2-1,hh=(1-a*a)*ph*rnd();cx.fillStyle=rnd()>.5?'rgba(255,255,255,'+(st==='chalk'?.25:.6)*rnd()+')':'rgba(90,100,110,'+.18*rnd()+')';cx.fillRect(x+a*pw*.95,y-hh,1.2,1.2);}}
+ else{var n=st==='cube'?70:(st==='clump'?46:110);var items=[];for(var j=0;j<n;j++){var a2=rnd()*2-1,hh2=(1-a2*a2)*ph*Math.sqrt(rnd());items.push([x+a2*pw*.9,y-hh2-2,(st==='cube'?9:(st==='clump'?11:6))*scale*(.7+rnd()*.6),rnd()]);}
+  items.sort(function(p,q){return p[1]-q[1];});items.forEach(function(it){crystal(it[0],it[1],it[2],st,col,it[3]);});
+  if(st==='clump'){for(var m=0;m<26;m++){cx.fillStyle='rgba(95,92,86,'+(.5+rnd()*.4)+')';cx.beginPath();cx.arc(x+(rnd()*2-1)*pw*.8,y-rnd()*ph*.5,1+rnd()*1.6,0,7);cx.fill();}
+   cx.fillStyle='rgba(255,255,255,.18)';cx.beginPath();cx.ellipse(x-pw*.2,y-ph*.6,pw*.3,ph*.12,-.2,0,7);cx.fill();}}
+ cx.restore();}
+function magnifier(mx,my,drawScene){cx.save();cx.beginPath();cx.arc(mx,my,48,0,7);cx.clip();bg();cx.translate(mx,my);cx.scale(2.4,2.4);cx.translate(-mx,-my);drawScene();cx.restore();
+ cx.save();var rg=cx.createLinearGradient(mx-50,my-50,mx+50,my+50);rg.addColorStop(0,'#f6dc8a');rg.addColorStop(.5,'#a77d22');rg.addColorStop(1,'#f0cf6a');cx.strokeStyle=rg;cx.lineWidth=7;cx.beginPath();cx.arc(mx,my,50,0,7);cx.stroke();
+ cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=3;cx.beginPath();cx.arc(mx,my,40,Math.PI*1.1,Math.PI*1.45);cx.stroke();
+ cx.translate(mx,my);cx.rotate(.75);var hg=cx.createLinearGradient(0,-7,0,7);hg.addColorStop(0,'#3b2414');hg.addColorStop(.5,'#8a5a32');hg.addColorStop(1,'#2a180c');cx.fillStyle=rg;cx.fillRect(52,-6,14,12);cx.fillStyle=hg;rr(64,-8,70,16,7);cx.fill();cx.restore();}
+
+// ---- burner & flame ----
+function burner(bx){var by=BENCH;shadow(bx,by+2,58);
+ cx.save();cx.strokeStyle='#5c2d1a';cx.lineWidth=8;cx.lineCap='round';cx.beginPath();cx.moveTo(bx+22,by-10);cx.bezierCurveTo(bx+80,by-8,bx+110,by+14,bx+220,by+30);cx.stroke();cx.strokeStyle='rgba(255,255,255,.12)';cx.lineWidth=2;cx.stroke();
+ var g=cx.createLinearGradient(bx-40,0,bx+40,0);g.addColorStop(0,'#24272a');g.addColorStop(.45,'#7b8188');g.addColorStop(1,'#1b1e21');cx.fillStyle=g;cx.beginPath();cx.moveTo(bx-40,by);cx.lineTo(bx-27,by-17);cx.lineTo(bx+27,by-17);cx.lineTo(bx+40,by);cx.closePath();cx.fill();
+ var g2=cx.createLinearGradient(bx-9,0,bx+9,0);g2.addColorStop(0,'#4f555b');g2.addColorStop(.35,'#eef1f4');g2.addColorStop(.6,'#9aa1a8');g2.addColorStop(1,'#353a3f');cx.fillStyle=g2;cx.fillRect(bx-8,by-100,16,84);
+ cx.fillStyle=g;cx.fillRect(bx-11,by-44,22,13);cx.fillStyle='#0c0c0c';cx.fillRect(bx-4,by-41,8,7);cx.fillStyle='rgba(255,255,255,.25)';cx.fillRect(bx-7,by-100,3,84);cx.restore();return by-100;}
+function flame(fx,fy,t,col,intensity){cx.save();cx.globalCompositeOperation='lighter';var h=92+7*nz(1,t);
+ var eg=cx.createLinearGradient(0,fy,0,fy-h);eg.addColorStop(0,'rgba(120,150,255,.0)');eg.addColorStop(.15,'rgba(120,150,255,.32)');eg.addColorStop(1,'rgba(150,120,255,0)');cx.fillStyle=eg;cx.beginPath();cx.moveTo(fx-11,fy);cx.bezierCurveTo(fx-17,fy-h*.45,fx-4+nz(2,t)*3,fy-h*.8,fx+nz(3,t)*4,fy-h);cx.bezierCurveTo(fx+4+nz(2,t)*3,fy-h*.8,fx+17,fy-h*.45,fx+11,fy);cx.closePath();cx.fill();
+ var cg=cx.createLinearGradient(0,fy,0,fy-38);cg.addColorStop(0,'rgba(90,170,255,.95)');cg.addColorStop(.7,'rgba(140,210,255,.75)');cg.addColorStop(1,'rgba(180,230,255,0)');cx.fillStyle=cg;cx.beginPath();cx.moveTo(fx-8,fy);cx.quadraticCurveTo(fx-6,fy-20,fx,fy-38-2*Math.sin(t*20));cx.quadraticCurveTo(fx+6,fy-20,fx+8,fy);cx.closePath();cx.fill();
+ if(intensity>0){for(var i=0;i<6;i++){var ph=i*1.31,th=h*(.72+.28*Math.sin(t*9.5+ph))*(.85+intensity*.35),sw=12+4*Math.sin(t*7+ph),off=nz(i+3,t)*6;
+   var g=cx.createLinearGradient(0,fy-4,0,fy-th);g.addColorStop(0,rgba(col,0));g.addColorStop(.15,rgba(col,.5*intensity));g.addColorStop(.55,rgba(col,.32*intensity));g.addColorStop(1,rgba(col,0));
+   cx.fillStyle=g;cx.beginPath();cx.moveTo(fx-sw,fy-8);cx.bezierCurveTo(fx-sw*1.15,fy-th*.42,fx+off-sw*.35,fy-th*.78,fx+off,fy-th);cx.bezierCurveTo(fx+off+sw*.35,fy-th*.78,fx+sw*1.15,fy-th*.42,fx+sw,fy-8);cx.closePath();cx.fill();}
+  var hg=cx.createRadialGradient(fx,fy-h*.5,5,fx,fy-h*.5,170);hg.addColorStop(0,rgba(col,.2*intensity));hg.addColorStop(1,rgba(col,0));cx.fillStyle=hg;cx.fillRect(fx-180,fy-h-130,360,330);}
+ cx.restore();}
+function wireTool(x0,y0,x1,y1,bead){cx.save();cx.strokeStyle='#c9c4bb';cx.lineWidth=1.6;cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x0,y0);cx.stroke();cx.beginPath();cx.arc(x0-3,y0,3.2,0,7);cx.stroke();
+ if(bead){cx.fillStyle=bead;cx.beginPath();cx.arc(x0-3,y0,2.6,0,7);cx.fill();}
+ var a=Math.atan2(y1-y0,x1-x0);cx.translate(x1,y1);cx.rotate(a);var hg=cx.createLinearGradient(0,-6,0,6);hg.addColorStop(0,'#3b2414');hg.addColorStop(.5,'#9a6a3a');hg.addColorStop(1,'#2a180c');cx.fillStyle=hg;rr(0,-6,90,12,5);cx.fill();cx.restore();}
+
+// ---- bulb / wires ----
+function bulb(bx,by,glow,t){if(glow>0){cx.save();cx.globalCompositeOperation='lighter';var f=glow*(.96+.04*Math.sin(t*40));var g=cx.createRadialGradient(bx,by,3,bx,by,130*f+20);g.addColorStop(0,'rgba(255,240,180,'+(.85*f)+')');g.addColorStop(.25,'rgba(255,205,120,'+(.35*f)+')');g.addColorStop(1,'rgba(255,180,80,0)');cx.fillStyle=g;cx.fillRect(bx-170,by-170,340,340);cx.restore();}
+ cx.save();var gl=cx.createRadialGradient(bx-8,by-10,2,bx,by,28);gl.addColorStop(0,glow>0?'rgba(255,252,230,'+(.45+.55*glow)+')':'rgba(255,255,255,.32)');gl.addColorStop(1,glow>0?'rgba(255,214,130,'+(.12+.3*glow)+')':'rgba(190,212,230,.1)');cx.fillStyle=gl;cx.beginPath();cx.arc(bx,by,25,Math.PI*.78,Math.PI*2.22);cx.lineTo(bx+10,by+31);cx.lineTo(bx-10,by+31);cx.closePath();cx.fill();cx.strokeStyle='rgba(235,245,255,.75)';cx.lineWidth=1.3;cx.stroke();
+ cx.strokeStyle=glow>0?mix('#6a4020','#fffbe8',glow):'#5b5048';cx.lineWidth=1.7;cx.beginPath();cx.moveTo(bx-6,by+24);cx.lineTo(bx-6,by+4);for(var i=0;i<=6;i++)cx.lineTo(bx-6+i*2,by+(i%2?-1:4));cx.lineTo(bx+6,by+24);cx.stroke();
+ cx.fillStyle='rgba(255,255,255,.6)';cx.beginPath();cx.ellipse(bx-11,by-9,3,8,.5,0,7);cx.fill();
+ for(var k=0;k<4;k++){var sg=cx.createLinearGradient(bx-11,0,bx+11,0);sg.addColorStop(0,'#55585b');sg.addColorStop(.4,'#e1e4e7');sg.addColorStop(1,'#45484b');cx.fillStyle=sg;rr(bx-11,by+31+k*5,22,5,2);cx.fill();}
+ cx.fillStyle='#1d1d1d';rr(bx-14,by+51,28,12,3);cx.fill();cx.restore();}
+function cable(x0,y0,x1,y1,col,sag){cx.save();cx.lineCap='round';cx.strokeStyle=col;cx.lineWidth=4;cx.beginPath();cx.moveTo(x0,y0);cx.bezierCurveTo(x0,y0-sag,x1,y1+sag*.2,x1,y1);cx.stroke();cx.strokeStyle='rgba(255,255,255,.22)';cx.lineWidth=1.2;cx.stroke();cx.restore();}
+
+// ---- hot plate ----
+function hotplate(x,heat,t){var by=BENCH;shadow(x,by+2,110);cx.save();
+ var g=cx.createLinearGradient(0,by-48,0,by);g.addColorStop(0,'#eef0f1');g.addColorStop(1,'#a9afb4');cx.fillStyle=g;rr(x-100,by-48,200,48,8);cx.fill();
+ cx.fillStyle='#2d3236';rr(x-100,by-22,200,22,6);cx.fill();
+ var kg=cx.createRadialGradient(x-60,by-13,1,x-60,by-11,9);kg.addColorStop(0,'#e9ecef');kg.addColorStop(1,'#62686d');cx.fillStyle=kg;cx.beginPath();cx.arc(x-60,by-11,8,0,7);cx.fill();cx.strokeStyle='#222';cx.lineWidth=2;cx.beginPath();cx.moveTo(x-60,by-11);cx.lineTo(x-60+6*Math.cos(-2+heat*2.2),by-11+6*Math.sin(-2+heat*2.2));cx.stroke();
+ cx.fillStyle=heat>0?'rgba(255,60,40,'+(.5+.5*heat)+')':'#551';cx.beginPath();cx.arc(x+70,by-11,3.5,0,7);cx.fill();
+ if(heat>0){var lg=cx.createRadialGradient(x+70,by-11,0,x+70,by-11,14);lg.addColorStop(0,'rgba(255,60,40,.5)');lg.addColorStop(1,'rgba(255,60,40,0)');cx.fillStyle=lg;cx.fillRect(x+56,by-25,28,28);}
+ var tg=cx.createLinearGradient(0,by-58,0,by-48);tg.addColorStop(0,mix('#6b7176','#c8401e',heat*.85));tg.addColorStop(1,'#3a3f43');cx.fillStyle=tg;rr(x-88,by-58,176,11,3);cx.fill();
+ if(heat>0){cx.globalCompositeOperation='lighter';var hg=cx.createRadialGradient(x,by-54,4,x,by-54,95);hg.addColorStop(0,'rgba(255,90,30,'+(.35*heat)+')');hg.addColorStop(1,'rgba(255,90,30,0)');cx.fillStyle=hg;cx.fillRect(x-100,by-120,200,80);}
+ cx.restore();return by-58;}
+function dish(x,y,w){cx.save();var g=cx.createLinearGradient(0,y,0,y+30);g.addColorStop(0,'#fbfbf8');g.addColorStop(1,'#bdbdb5');cx.fillStyle=g;cx.beginPath();cx.moveTo(x-w/2,y);cx.quadraticCurveTo(x-w*.45,y+30,x,y+30);cx.quadraticCurveTo(x+w*.45,y+30,x+w/2,y);cx.closePath();cx.fill();
+ cx.fillStyle='#dcdcd4';cx.beginPath();cx.ellipse(x,y,w/2,6,0,0,7);cx.fill();cx.strokeStyle='#f7f7f2';cx.lineWidth=1.5;cx.stroke();cx.restore();}
+function wisp(x,y,t,i,a,len){cx.save();cx.lineCap='round';for(var pass=0;pass<3;pass++){cx.lineWidth=[12,7,3][pass];for(var k=0;k<len;k++){var y0=y-k*6,y1=y-(k+1)*6;var x0=x+Math.sin(k*.42+t*1.8+i)*(2+k*.8),x1=x+Math.sin((k+1)*.42+t*1.8+i)*(2+(k+1)*.8);cx.strokeStyle='rgba(235,240,246,'+(a*[.05,.08,.12][pass]*(1-k/len))+')';cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke();}}cx.restore();}
+function thermometer(x,top,len,temp){cx.save();cx.fillStyle='rgba(235,245,255,.22)';rr(x-4,top,8,len,4);cx.fill();cx.strokeStyle='rgba(235,245,255,.8)';cx.lineWidth=1;cx.stroke();
+ var b=top+len;cx.fillStyle='#d8352a';cx.beginPath();cx.arc(x,b,6,0,7);cx.fill();var col=(len-14)*clamp((temp-10)/30,0,1);cx.fillRect(x-1.5,b-4-col,3,col+4);cx.fillStyle='rgba(255,255,255,.7)';cx.beginPath();cx.arc(x-2,b-2,1.6,0,7);cx.fill();
+ for(var i=0;i<=6;i++){var ty=b-6-(len-14)*i/6;cx.strokeStyle='rgba(255,255,255,.6)';cx.beginPath();cx.moveTo(x+4,ty);cx.lineTo(x+(i%2?7:10),ty);cx.stroke();}
+ cx.font='600 12px "IBM Plex Mono",monospace';var txt=temp.toFixed(1)+' °C';var w=cx.measureText(txt).width;cx.fillStyle='rgba(6,12,10,.8)';rr(x+14,top-2,w+12,20,5);cx.fill();cx.fillStyle=temp>24?'#ffb36b':'#bfe3ff';cx.fillText(txt,x+20,top+12);cx.restore();}
+
+// ---- scene composer ----
+var cur=null;
+function sceneParts(k){var rnd=RNG(k.charCodeAt(0)*131+(k.charCodeAt(1)||5)*17);var P=[];for(var i=0;i<90;i++)P.push({x:rnd(),y:rnd(),v:.4+rnd()*.8,r:rnd(),s:rnd(),d:rnd()*2.5});return P;}
+function drawIdle(){cancelAnimationFrame(raf);bg();if(curS){label(S[curS].who.toUpperCase());watchGlass(W/2,BENCH-6,250);pile(W/2,BENCH-8,curS,1);}
+ else{cx.save();cx.fillStyle='#9fb8ae';cx.font='500 17px "Work Sans",sans-serif';cx.textAlign='center';cx.fillText('Select a sample to begin',W/2,H/2-10);cx.restore();}}
+function scene(k,t,el,p){var s=S[k],col=s.pow||s.col,P=cur.P;
+ if(t==='look'){var draw=function(){watchGlass(W/2,BENCH-6,250);pile(W/2,BENCH-8,k,1);};draw();var e=ease(clamp(p*1.2,0,1));magnifier(W/2+170-125*e+6*Math.sin(el*1.3),BENCH-70-8*e+4*Math.cos(el*1.7),draw);}
+ else if(t==='water'){var bx=W/2-90,bw=180,bh=180,top=BENCH-bh;var temp=k==='L'?20+11*ease(clamp((el-1)/2.2,0,1)):(k==='R1'?20-.4*clamp((el-1)/2,0,1):20);
+  drawBeaker(bx,top,bw,bh,'#8fc0e4',.6,function(ly){
+   var fall=clamp(el/0.9,0,1);
+   P.slice(0,45).forEach(function(q,i){var t0=q.s*.6,yy;var st=CRYS[k];
+     if(el<t0){return;}var ft=el-t0;var surface=ly;var tS=Math.sqrt(Math.max(surface-(top-30),1)/260);var py=ft<tS?top-30+ft*ft*260:surface+(ft-tS)*60*q.v;var floor=top+bh-6-q.r*8;py=Math.min(py,floor);var px=bx+40+q.x*(bw-80)+Math.sin(ft*2+i)*4*(py>surface?1:0);
+     var dis=s.sol?clamp((el-t0-.6)/1.4,0,1):0;var size=(st==='cube'?7:5)*(1-dis);
+     if(s.sol&&py>surface&&dis<1){cx.save();cx.strokeStyle='rgba(255,255,255,'+(.18*(1-dis))+')';cx.lineWidth=1.4;cx.beginPath();for(var j=0;j<10;j++){var yy2=py-j*5;cx.lineTo(px+Math.sin(j*.9+el*4+i)*3*(j/10+.3),yy2);}cx.stroke();cx.restore();}
+     if(size>.4)crystal(px,py,size,st==='chalk'||st==='fine'?'fine':st,col,q.r);});
+   if(!s.sol){var cl=clamp((el-.6)/1.2,0,1),settle=clamp((el-1.8)/2.5,0,1);for(var c=0;c<70;c++){var q2=P[c%P.length];var cy=ly+20+q2.y*(bh*.6)*(1-settle)+settle*(bh*.62-q2.y*8);cx.fillStyle='rgba(245,242,232,'+(.22*cl)+')';cx.beginPath();cx.arc(bx+18+q2.x*(bw-36)+Math.sin(el+c)*3,cy,4+q2.r*6,0,7);cx.fill();}
+    cx.fillStyle='rgba(240,235,222,'+(.9*settle)+')';cx.beginPath();cx.ellipse(bx+bw/2,top+bh-5,bw/2-10,6*settle+1,0,0,7);cx.fill();}
+   if(k==='L'){for(var gq=0;gq<14;gq++){var q3=P[gq+50];var gy=Math.min(ly+(el-.4)*90*q3.v,top+bh-6);cx.fillStyle='rgba(90,88,82,.85)';cx.beginPath();cx.arc(bx+30+q3.x*(bw-60),gy,1.4+q3.r,0,7);cx.fill();}
+    cx.save();cx.globalCompositeOperation='lighter';var wg=cx.createRadialGradient(bx+bw/2,top+bh-40,5,bx+bw/2,top+bh-40,120);wg.addColorStop(0,'rgba(255,120,40,'+(.12*clamp((el-1)/2,0,1))+')');wg.addColorStop(1,'rgba(255,120,40,0)');cx.fillStyle=wg;cx.fillRect(bx,top,bw,bh);cx.restore();}
+  },function(){thermometer(bx+bw-40,top-40,bh+10,temp);});
+  var sp=clamp(1-el/1.2,0,1);if(sp>0){cx.save();cx.translate(bx+bw/2-10,top-34);cx.rotate(.35+(1-sp)*.3);var sg=cx.createLinearGradient(0,-4,0,4);sg.addColorStop(0,'#eef1f4');sg.addColorStop(1,'#7c848b');cx.fillStyle=sg;rr(-70,-4,90,8,4);cx.fill();cx.restore();}}
+ else if(t==='cond'){var bx2=W/2-80,bw2=160,bh2=150,top2=BENCH-bh2;var on=clamp((el-.4)/1.2,0,1),glow=s.glow*ease(on);
+  cable(bx2+52,top2-10,W/2-12,98,'#b3261e',-30);cable(bx2+bw2-52,top2-10,W/2+12,98,'#1e1e1e',-30);
+  cx.save();cx.fillStyle='#2a2d30';rr(W/2+150,BENCH-46,70,46,5);cx.fill();cx.fillStyle='#d9a521';cx.fillRect(W/2+150,BENCH-46,70,12);cx.fillStyle='#111';cx.font='700 11px "IBM Plex Mono"';cx.fillText('9 V',W/2+172,BENCH-17);cx.restore();
+  cable(W/2+12,98,W/2+160,BENCH-46,'#1e1e1e',40);
+  drawBeaker(bx2,top2,bw2,bh2,'#8fc0e4',.68,function(ly){
+   if(!s.sol){cx.fillStyle='rgba(240,235,222,.9)';cx.beginPath();cx.ellipse(bx2+bw2/2,top2+bh2-5,bw2/2-10,6,0,0,7);cx.fill();}
+   if(glow>0){for(var i=0;i<36;i++){var q=P[i];var pos=i%2===0;var drift=((el*12*q.v+q.x*100)%60)/60;var ex=pos?bx2+52:bx2+bw2-52;var sx=bx2+20+q.x*(bw2-40);var x=sx+(ex-sx)*drift*.6;var y=ly+14+q.y*(bh2-ly+top2-26);cx.fillStyle=pos?'rgba(255,170,90,.85)':'rgba(120,180,255,.85)';cx.beginPath();cx.arc(x,y,2.6,0,7);cx.fill();cx.fillStyle='#fff';cx.font='bold 7px sans-serif';cx.fillText(pos?'+':'−',x-2,y+2.5);}}
+  },function(ly){[bx2+48,bx2+bw2-56].forEach(function(ex){var eg=cx.createLinearGradient(ex,0,ex+8,0);eg.addColorStop(0,'#7a4521');eg.addColorStop(.4,'#e7a067');eg.addColorStop(1,'#6b3a1b');cx.fillStyle=eg;cx.fillRect(ex,top2-14,8,bh2-20);});});
+  bulb(W/2,60,glow,el);}
+ else if(t==='flame'){var fx=W/2-60,ftop=burner(fx);var intro=ease(clamp(el/1,0,1));var lx=fx+180-174*intro,ly2=ftop-52+10*(1-intro);
+  var inFl=intro>.85,inten=inFl?clamp((el-1)/.4,0,1):0;var fc=s.flame||'#ffffff';var visible=s.flame&&s.flame!=='char'&&k!=='R?';
+  flame(fx,ftop,el,fc,visible?inten:0);
+  if(k==='L'&&inFl){for(var sp2=0;sp2<16;sp2++){var q4=P[sp2];var age=((el*1.8+q4.x)%1);var sx2=fx+(q4.r-.5)*30+Math.sin(sp2)*age*40,sy2=ftop-50-age*120*q4.v;cx.save();cx.globalCompositeOperation='lighter';cx.fillStyle='rgba(255,'+(180+60*q4.y|0)+',90,'+(1-age)+')';cx.beginPath();cx.arc(sx2,sy2,1.3,0,7);cx.fill();cx.strokeStyle='rgba(255,200,120,'+(.5*(1-age))+')';cx.beginPath();cx.moveTo(sx2,sy2);cx.lineTo(sx2-2,sy2+6);cx.stroke();cx.restore();}}
+  wireTool(lx,ly2,lx+120,ly2-70,inFl?mix(col,'#ff8a3a',.5):col);}
+ else if(t==='vinegar'){var bx3=W/2-70,bw3=140,bh3=130,top3=BENCH-bh3;var level=.08+.32*ease(clamp((el-.3)/1.6,0,1));var fizzOn=s.fizz?clamp((el-.6)/.6,0,1):0;
+  drawBeaker(bx3,top3,bw3,bh3,'#e3d98f',level,function(ly){cx.fillStyle=mix(col,'#ffffff',.1);cx.beginPath();cx.ellipse(bx3+bw3/2,top3+bh3-6,bw3/2-14,8*(1-.4*fizzOn*clamp((el-1)/3,0,1)),0,0,7);cx.fill();
+    if(fizzOn>0){for(var i=0;i<70;i++){var q=P[i];var per=1.1+q.v;var age=((el*1.3+q.x*per)%per)/per;var by2=top3+bh3-10-age*(top3+bh3-10-ly);var bxx=bx3+24+q.y*(bw3-48)+Math.sin(age*9+i)*3;bubble(bxx,by2,(1.2+age*3.2)*(.6+q.r*.7)*fizzOn,fizzOn);}
+     var foam=clamp((el-1)/1.2,0,1)*fizzOn;for(var f=0;f<40;f++){var q5=P[f+30];bubble(bx3+10+q5.x*(bw3-20),ly-2-q5.y*8*foam,(2+q5.r*3)*foam,.9);}}},null);
+  var sq=clamp(Math.sin(clamp((el-.2)/1.5,0,1)*Math.PI*3),0,1);dropper(W/2+6,top3-14,sq,'#e3d98f');
+  var dp=((el-.2)%0.5)/0.5;if(el>.2&&el<1.9){var dy=top3-12+dp*dp*(level*bh3*0+bh3*.75);drop(W/2+6,Math.min(dy,BENCH-bh3*level-6),3.2,'#e3d98f');}}
+ else if(t==='heat'){var heat=ease(clamp(el/1.6,0,1)),ptop=hotplate(W/2,heat,el);dish(W/2,ptop-26,120);var PC=col;var mel=s.heat==='caramel'?clamp((el-1.2)/1.5,0,1):0;
+  cx.save();cx.beginPath();cx.ellipse(W/2,ptop-26,56,5,0,0,7);cx.clip();cx.restore();
+  pileInDish(k,W/2,ptop-22,heat,el);
+  if(s.heat==='steam'||s.heat==='gas'){for(var w2=0;w2<5;w2++)wisp(W/2-30+w2*15,ptop-34,el,w2,clamp((el-.8)/1,0,1),18);}
+  if(s.heat==='gas'){for(var g3=0;g3<24;g3++){var q6=P[g3];var per2=.7+q6.v*.5;var age2=((el*1.5+q6.x*per2)%per2)/per2;if(el>1)bubble(W/2-40+q6.y*80,ptop-30-age2*12,1.5+q6.r*2.2,1-age2);}
+   cx.save();cx.strokeStyle='rgba(225,240,255,.85)';cx.lineWidth=2;cx.beginPath();cx.ellipse(W/2,ptop-140,70,9,0,0,Math.PI);cx.stroke();var rg=cx.createLinearGradient(W/2+90,0,W/2+100,0);rg.addColorStop(0,'#6b7177');rg.addColorStop(.5,'#e3e7ea');rg.addColorStop(1,'#50565b');cx.fillStyle=rg;cx.fillRect(W/2+130,ptop-150,7,150);cx.fillRect(W/2+68,ptop-146,66,5);
+    var nd=Math.floor(22*clamp((el-1.4)/1.8,0,1));for(var d=0;d<nd;d++){var q7=P[d+40];bubble(W/2-58+q7.x*116,ptop-136+Math.sin(q7.x*Math.PI)*7+q7.y*2,1.4+q7.r*2.2,.95);}cx.restore();}
+  if(heat>.3){cx.save();cx.strokeStyle='rgba(255,255,255,'+(.05*heat)+')';cx.lineWidth=2;for(var hz=0;hz<4;hz++){cx.beginPath();for(var yy=0;yy<60;yy+=4){cx.lineTo(W/2-50+hz*30+Math.sin(yy*.2+el*6+hz)*3,ptop-40-yy);}cx.stroke();}cx.restore();}}
+ else{var tx=W/2+40,ttop=112;clampStand(tx,ttop+8);var pc=s.ppt[t];var reag={agno3:'#dfe8ee',bacl2:'#dfe8ee',naoh:'#dfe8ee'}[t];var hit=clamp((el-.75)/.2,0,1),grow=clamp((el-.9)/1.4,0,1),settle=clamp((el-2.2)/2.6,0,1);
+  var acidFizz=(t==='agno3'||t==='bacl2')&&s.fizz;
+  drawTube(tx,ttop,s.tint||'#cfe3f0',.55,function(ly,x,w,top,h){
+   if(!s.sol){cx.fillStyle='rgba(240,235,222,.95)';cx.beginPath();cx.ellipse(tx,top+h-10,12,7,0,0,7);cx.fill();}
+   if(pc&&hit>0){for(var i=0;i<80;i++){var q=P[i];var spread=grow*(1-settle*.6);var py=ly+4+q.y*(top+h-ly-8)*spread+settle*((top+h-14)-(ly+4+q.y*(top+h-ly-8)*spread))*(.6+.4*q.v);var px=tx+(q.x-.5)*(w-8)*(.4+spread*.6)+Math.sin(el*1.5+i)*1.5;
+     var g=cx.createRadialGradient(px,py,0,px,py,3+q.r*4);g.addColorStop(0,rgba(pc,.55*hit));g.addColorStop(1,rgba(pc,0));cx.fillStyle=g;cx.beginPath();cx.arc(px,py,3+q.r*4,0,7);cx.fill();}
+    cx.fillStyle=rgba(pc,.9*settle);cx.beginPath();cx.ellipse(tx,top+h-10,12,5+5*settle,0,0,7);cx.fill();}
+   if((acidFizz||(!s.sol&&t!=='naoh'))&&hit>0){for(var b2=0;b2<18;b2++){var q8=P[b2+20];var per=.9+q8.v*.6;var age=((el*1.4+q8.x*per)%per)/per;bubble(tx-9+q8.y*18,(top+h-12)-age*(top+h-12-ly),1+age*2.3,hit);}}
+   ripple(tx,ly,clamp((el-.75)/.6,0,1),10);
+  });
+  var sq2=clamp(Math.sin(clamp((el-.2)/.6,0,1)*Math.PI),0,1);dropper(tx,ttop-10,sq2,reag,92);
+  var dp2=clamp((el-.45)/.32,0,1);if(dp2>0&&dp2<1)drop(tx,ttop-8+dp2*dp2*120,3.2,reag);}
+}
+function pileInDish(k,x,y,heat,el){var s=S[k],col=s.pow||s.col;cx.save();cx.beginPath();cx.ellipse(x,y-4,54,22,0,Math.PI,0);cx.lineTo(x+54,y+18);cx.lineTo(x-54,y+18);cx.closePath();cx.clip();
+ cx.translate(x,y);cx.scale(.55,.55);cx.translate(-x,-y);
+ var tmp=s.pow;if(s.heat==='steam')s.pow=mix(col,'#ffffff',.5*clamp((el-1)/2,0,1)).replace(/rgb\((\d+),(\d+),(\d+)\)/,function(m,a,b,c){return '#'+[a,b,c].map(function(v){return ('0'+(+v).toString(16)).slice(-2);}).join('');});
+ pile(x,y+6,k,1);s.pow=tmp;cx.restore();}
+function run(k,t){cancelAnimationFrame(raf);var s=S[k],start=performance.now(),DUR=2600,done=false;cur={P:sceneParts(k)};
+ var tname=TESTS.filter(function(x){return x[0]===t})[0][1];
+ function frame(now){if(cv.offsetParent===null){raf=null;return;}var el=(now-start)/1000,p=Math.min((now-start)/DUR,1);
+  bg();scene(k,t,el,p);label(s.who.toUpperCase()+' · '+tname.replace(/^\S+\s/,'').toUpperCase());
+  if(p>=1&&!done){done=true;var res=s.r[t];document.getElementById('resultBox').innerHTML='<b>'+s.short+' · '+tname+':</b> '+res;log[k+'|'+t]=res;try{localStorage.setItem('ysc-u3-heist-lab',JSON.stringify(log));}catch(e){}renderTable();}
+  if(el<12)raf=requestAnimationFrame(frame);}
+ document.getElementById('resultBox').textContent='Running test…';raf=requestAnimationFrame(frame);}
+
+drawIdle();
+
+// ================= MISSION 4: molecules =================
+var ATOM={O:['#d6453d','#fff'],H:['#eeeeee','#333'],C:['#555555','#fff'],N:['#2f6fd0','#fff'],Cl:['#5cb85c','#fff']};
+var MOLS=[
+ ['H₂O · water',[['O',95,40,22],['H',45,88,15],['H',145,88,15]],[[0,1],[0,2]],'polar',''],
+ ['CO₂ · carbon dioxide',[['C',95,58,20],['O',35,58,20],['O',155,58,20]],[[0,1],[0,2]],'nonpolar','double'],
+ ['CH₄ · methane (flattened view)',[['C',95,58,20],['H',95,14,14],['H',95,102,14],['H',40,58,14],['H',150,58,14]],[[0,1],[0,2],[0,3],[0,4]],'nonpolar',''],
+ ['NH₃ · ammonia',[['N',95,42,21],['H',45,90,14],['H',95,100,14],['H',145,90,14]],[[0,1],[0,2],[0,3]],'polar','lone'],
+ ['CCl₄ · carbon tetrachloride (flattened)',[['C',95,58,19],['Cl',95,14,16],['Cl',95,102,16],['Cl',38,58,16],['Cl',152,58,16]],[[0,1],[0,2],[0,3],[0,4]],'nonpolar',''],
+ ['HCl · hydrogen chloride',[['H',60,58,15],['Cl',125,58,24]],[[0,1]],'polar','']];
+(function(){var g=document.getElementById('molGrid');
+ MOLS.forEach(function(m,i){var s='<svg viewBox="0 0 190 115">';
+  m[2].forEach(function(b){var a=m[1][b[0]],c=m[1][b[1]];if(m[4]==='double'){s+='<line x1="'+a[1]+'" y1="'+(a[2]-4)+'" x2="'+c[1]+'" y2="'+(c[2]-4)+'" stroke="#888" stroke-width="3"/><line x1="'+a[1]+'" y1="'+(a[2]+4)+'" x2="'+c[1]+'" y2="'+(c[2]+4)+'" stroke="#888" stroke-width="3"/>';}else s+='<line x1="'+a[1]+'" y1="'+a[2]+'" x2="'+c[1]+'" y2="'+c[2]+'" stroke="#888" stroke-width="4"/>';});
+  if(m[4]==='lone')s+='<circle cx="88" cy="12" r="3" fill="#888"/><circle cx="102" cy="12" r="3" fill="#888"/>';
+  m[1].forEach(function(a){var col=ATOM[a[0]];s+='<circle cx="'+a[1]+'" cy="'+a[2]+'" r="'+a[3]+'" fill="'+col[0]+'" stroke="#00000033"/><text x="'+a[1]+'" y="'+(a[2]+5)+'" text-anchor="middle" font-size="'+(a[3]>16?15:12)+'" font-weight="700" fill="'+col[1]+'">'+a[0]+'</text>';});
+  s+='</svg>';
+  var d=document.createElement('div');d.className='mol';d.innerHTML=s+'<b>'+m[0]+'</b><select data-ans="'+m[3]+'"><option value="">polar or nonpolar?</option><option value="polar">polar (lopsided)</option><option value="nonpolar">nonpolar (balanced)</option></select>';g.appendChild(d);});})();
+
+// wash test (lifelike glove)
+var wv=document.getElementById('washCv'),wx=wv.getContext('2d'),WW=720,WH=270;
+var WDPR=Math.min(window.devicePixelRatio||1,2);wv.width=WW*WDPR;wv.height=WH*WDPR;
+var wash={op:1,mode:null,raf:null,wet:[],t:0};
+var KNIT=(function(){var c=document.createElement('canvas');c.width=12;c.height=10;var k=c.getContext('2d');k.fillStyle='#1e2024';k.fillRect(0,0,12,10);
+ for(var side=0;side<2;side++){var g=k.createLinearGradient(0,0,0,10);g.addColorStop(0,'#3a3d44');g.addColorStop(1,'#202227');k.fillStyle=g;k.beginPath();if(!side){k.moveTo(0,0);k.quadraticCurveTo(2,6,6,10);k.lineTo(6,6);k.quadraticCurveTo(3,3,2,0);}else{k.moveTo(12,0);k.quadraticCurveTo(10,6,6,10);k.lineTo(6,6);k.quadraticCurveTo(9,3,10,0);}k.closePath();k.fill();}
+ k.strokeStyle='rgba(255,255,255,.06)';k.beginPath();k.moveTo(2,0);k.lineTo(6,7);k.lineTo(10,0);k.stroke();return wx.createPattern(c,'repeat');})();
+function glovePath(){var c=wx;c.beginPath();c.moveTo(214,250);c.lineTo(206,110);
+ [[212,272,14],[290,350,4],[368,428,4],[446,500,18]].forEach(function(f,i){var x0=f[0],x1=f[1],tip=f[2];c.lineTo(x0,96);c.bezierCurveTo(x0-2,40+tip,x0+4,tip,(x0+x1)/2,tip);c.bezierCurveTo(x1-4,tip,x1+2,40+tip,x1,96);});
+ c.lineTo(512,150);c.bezierCurveTo(560,160,600,150,640,118);c.bezierCurveTo(664,100,690,124,672,148);c.bezierCurveTo(640,192,590,214,520,230);c.lineTo(516,250);c.closePath();}
+var SMEAR=(function(){var pts=[];for(var i=0;i<28;i++){var a=i/28*Math.PI*2;var r=1+.12*Math.sin(a*3+1)+.08*Math.sin(a*7+2)+.05*Math.sin(a*11);pts.push([360+Math.cos(a)*118*r,160+Math.sin(a)*52*r]);}return pts;})();
+function smearPath(scale){var c=wx;var P=SMEAR.map(function(p){return [360+(p[0]-360)*scale,160+(p[1]-160)*scale];});var n=P.length;c.beginPath();var m0=[(P[n-1][0]+P[0][0])/2,(P[n-1][1]+P[0][1])/2];c.moveTo(m0[0],m0[1]);for(var i=0;i<n;i++){var a=P[i],b=P[(i+1)%n];c.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2);}c.closePath();}
+function glove(t){var c=wx;c.setTransform(WDPR,0,0,WDPR,0,0);t=t||0;
+ var g=c.createLinearGradient(0,0,0,WH);g.addColorStop(0,'#2b3a40');g.addColorStop(1,'#141c20');c.fillStyle=g;c.fillRect(0,0,WW,WH);
+ c.fillStyle='rgba(240,244,248,.06)';c.fillRect(0,WH-22,WW,22);
+ c.save();c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=18;c.shadowOffsetY=8;glovePath();c.fillStyle='#202227';c.fill();c.restore();
+ c.save();glovePath();c.clip();c.fillStyle=KNIT;c.fillRect(0,0,WW,WH);
+ var sh=c.createRadialGradient(330,120,30,350,150,330);sh.addColorStop(0,'rgba(255,255,255,.07)');sh.addColorStop(1,'rgba(0,0,0,.45)');c.fillStyle=sh;c.fillRect(0,0,WW,WH);
+ [[290],[368],[446]].forEach(function(f){c.strokeStyle='rgba(0,0,0,.45)';c.lineWidth=3;c.beginPath();c.moveTo(f[0],100);c.lineTo(f[0],30);c.stroke();});
+ for(var y=232;y<270;y+=5){c.fillStyle=y%10?'rgba(0,0,0,.25)':'rgba(255,255,255,.04)';c.fillRect(200,y,330,2);}
+ wash.wet.forEach(function(w){var a=w.a*(1-clampW(w.dry,0,1));if(a<=0)return;var wg=c.createRadialGradient(w.x,w.y,0,w.x,w.y,w.r);wg.addColorStop(0,'rgba(0,0,0,'+(.45*a)+')');wg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=wg;c.beginPath();c.arc(w.x,w.y,w.r,0,7);c.fill();});
+ if(wash.op>.02){c.save();c.globalAlpha=wash.op;smearPath(1);var og=c.createRadialGradient(330,140,10,360,160,140);og.addColorStop(0,'rgba(226,182,78,.95)');og.addColorStop(.6,'rgba(170,122,34,.85)');og.addColorStop(1,'rgba(110,74,18,.7)');c.fillStyle=og;c.fill();
+  c.save();smearPath(1);c.clip();c.globalCompositeOperation='overlay';var ir=c.createLinearGradient(260,110,460,210);['#ff6ad5','#6af0ff','#ffe66a','#7cff8a','#a68bff'].forEach(function(col,i){ir.addColorStop(i/4,col);});c.globalAlpha=.18*wash.op;c.fillStyle=ir;c.fillRect(230,100,260,120);c.restore();
+  c.globalAlpha=wash.op;c.fillStyle='rgba(255,255,255,.75)';c.beginPath();c.ellipse(318,128,46,7,-.25,0,7);c.fill();c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.ellipse(410,178,30,4,-.2,0,7);c.fill();
+  c.strokeStyle='rgba(60,40,10,.6)';c.lineWidth=1.5;smearPath(1);c.stroke();c.restore();}
+ c.restore();
+ c.fillStyle='#9fb0bf';c.font='600 12px "IBM Plex Mono",monospace';c.fillText('EVIDENCE BAG #7 · GLOVE PALM',14,WH-8);}
+function clampW(v,a,b){return Math.max(a,Math.min(b,v));}
+function insideSmear(x,y){return ((x-360)*(x-360))/(118*118)+((y-160)*(y-160))/(52*52)<.95;}
+function wbead(x,y,r){var c=wx;c.save();c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(x+r*.25,y+r*.7,r*.9,r*.35,0,0,7);c.fill();
+ var g=c.createRadialGradient(x-r*.3,y-r*.35,r*.1,x,y,r);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.25,'rgba(190,225,255,.45)');g.addColorStop(.85,'rgba(120,170,220,.25)');g.addColorStop(1,'rgba(30,60,90,.7)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();
+ c.fillStyle='rgba(255,255,255,.5)';c.beginPath();c.arc(x+r*.35,y+r*.4,r*.18,0,7);c.fill();c.restore();}
+function wbub(x,y,r,a){var c=wx;c.save();c.globalAlpha=a;var g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,255,255,.08)');g.addColorStop(.8,'rgba(230,245,255,.25)');g.addColorStop(1,'rgba(255,255,255,.85)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();
+ var ir=c.createLinearGradient(x-r,y-r,x+r,y+r);ir.addColorStop(0,'rgba(255,120,220,.25)');ir.addColorStop(.5,'rgba(120,240,255,.2)');ir.addColorStop(1,'rgba(255,240,120,.25)');c.strokeStyle=ir;c.lineWidth=1.2;c.stroke();
+ c.fillStyle='rgba(255,255,255,.95)';c.beginPath();c.arc(x-r*.35,y-r*.4,Math.max(.7,r*.18),0,7);c.fill();c.restore();}
+function washDraw(){glove(0);}
+window.washDraw=washDraw;
+var WASH={w1:['water','💧 Water rolls over the smear in round <b>beads</b> and runs right off. The smear doesn\'t budge at all. (Where water hits bare fabric, it soaks in.)'],
+ w2:['soap','🧼 With dish soap, the smear <b>lifts off</b> into suds and rinses away cleanly.'],
+ w3:['alcohol','🧴 Rubbing alcohol <b>dissolves</b> the smear. It thins out, streaks, and wipes away, then the alcohol evaporates fast.']};
+function washRun(id){cancelAnimationFrame(wash.raf);var mode=WASH[id][0];var t0=performance.now(),startOp=wash.op;var R2=RNG(id.charCodeAt(1)*991);
+ var drops=[];for(var i=0;i<30;i++)drops.push({x:250+R2()*230,t0:R2()*1.6,v:.6+R2()*.6,r:6+R2()*5,land:0,lx:0,ly:0,wet:false});
+ var foam=[];for(var j=0;j<90;j++)foam.push({x:250+R2()*220,y:120+R2()*85,r:3+R2()*8,d:R2()});
+ if(mode!=='water')wash.wet=[];
+ document.getElementById('washOut').textContent='Applying…';var done=false;
+ function f(now){if(wv.offsetParent===null){wash.raf=null;return;}var el=(now-t0)/1000,p=clampW(el/3.2,0,1);
+  if(mode==='soap')wash.op=startOp*(1-ease(clampW((el-.8)/2,0,1)));
+  if(mode==='alcohol')wash.op=startOp*(1-.99*ease(clampW((el-.3)/2.2,0,1)));
+  if(mode==='alcohol'){wash.wet.forEach(function(w){w.dry=clampW((el-1.4)/1.5,0,1);});if(!wash.wet.length)wash.wet.push({x:360,y:160,r:150,a:.8,dry:0});}
+  if(mode==='soap'&&el>1.6&&!wash.wet.length)wash.wet.push({x:360,y:165,r:170,a:.9,dry:0});
+  glove(el);var c=wx;
+  if(mode==='water'){drops.forEach(function(d){var tt=el-d.t0;if(tt<0)return;var fy=-20+tt*tt*520;
+    if(!d.land){if(fy<0)return;var onS=insideSmear(d.x,fy)&&wash.op>.3;var target=onS?fy:(fy>100&&fy<240?fy:999);
+     if(fy>=100+((d.x*7)%110)){d.land=tt;d.lx=d.x;d.ly=fy;d.onS=insideSmear(d.x,fy)&&wash.op>.3;}else{c.fillStyle='rgba(190,225,255,.8)';c.beginPath();c.ellipse(d.x,fy,d.r*.45,d.r*.9,0,0,7);c.fill();return;}}
+    var lt=tt-d.land;
+    if(d.onS){var yy=d.ly+lt*lt*90*d.v;var xx=d.lx+Math.sin(lt*3+d.x)*3;if(insideSmear(xx,yy)||yy<d.ly+6){wbead(xx,yy,d.r);}else{if(!d.wet){d.wet=true;wash.wet.push({x:xx,y:yy,r:d.r*2.6,a:.8,dry:0});}}}
+    else{if(!d.wet){d.wet=true;wash.wet.push({x:d.lx,y:d.ly,r:d.r*2.4,a:.85,dry:0});}var sp=clampW(lt/.25,0,1);if(sp<1){c.strokeStyle='rgba(200,230,255,'+(1-sp)+')';c.lineWidth=1;c.beginPath();c.ellipse(d.lx,d.ly,d.r*(1+sp*2),d.r*.5*(1+sp),0,0,7);c.stroke();}}});}
+  if(mode==='soap'){var grow=clampW(el/1,0,1),rinse=clampW((el-1.8)/1.2,0,1);foam.forEach(function(b){var a=(1-rinse)*grow;if(a<=0)return;wbub(b.x+Math.sin(el*2+b.d*9)*1.5,b.y-rinse*40*b.d,b.r*grow*(.9+.1*Math.sin(el*5+b.d*6)),a);});
+   if(rinse>0){for(var k2=0;k2<14;k2++){var x2=250+k2*16,y2=60+((el*240+k2*37)%200);c.strokeStyle='rgba(200,230,255,'+(.5*(1-rinse*.6))+')';c.lineWidth=2;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2+2,y2+16);c.stroke();}}}
+  if(mode==='alcohol'){var dis=clampW((el-.3)/2.2,0,1);c.save();c.globalAlpha=.55*(1-dis);for(var s2=0;s2<10;s2++){var sy=118+s2*9;var g2=c.createLinearGradient(240,0,480,0);g2.addColorStop(0,'rgba(200,150,60,0)');g2.addColorStop(.5,'rgba(220,170,80,.7)');g2.addColorStop(1,'rgba(200,150,60,0)');c.strokeStyle=g2;c.lineWidth=3;c.beginPath();c.moveTo(250-dis*40,sy);c.bezierCurveTo(320,sy+Math.sin(el*3+s2)*8,400,sy-Math.sin(el*2+s2)*8,470+dis*40,sy+4);c.stroke();}c.restore();
+   if(el>1){c.save();c.strokeStyle='rgba(255,255,255,'+(.08*(1-clampW((el-2.6)/1,0,1)))+')';c.lineWidth=2;for(var h2=0;h2<6;h2++){c.beginPath();for(var yy2=0;yy2<70;yy2+=4)c.lineTo(270+h2*36+Math.sin(yy2*.18+el*7+h2)*4,150-yy2);c.stroke();}c.restore();}}
+  if(p>=1&&!done){done=true;document.getElementById('washOut').innerHTML=WASH[id][1];}
+  if(el<4.5)wash.raf=requestAnimationFrame(f);}
+ wash.raf=requestAnimationFrame(f);}
+['w1','w2','w3'].forEach(function(id){document.getElementById(id).onclick=function(){washRun(id);};});
+document.getElementById('w0').onclick=function(){cancelAnimationFrame(wash.raf);wash.op=1;wash.wet=[];glove(0);document.getElementById('washOut').textContent='Fresh sample from the glove. Choose a wash.';};
+glove(0);
+// ================= MISSION 6: chromatography =================
+var CHROM=[
+ {name:'Ransom',dyes:[['#1f4fd1','blue',.82,.30],['#e0479e','pink',.55,.62],['#e8c21a','yellow',.20,.88]]},
+ {name:'Gus',dyes:[['#26316b','navy',.70,.20],['#f08a24','orange',.35,.65]]},
+ {name:'Rivera',dyes:[['#1f4fd1','blue',.82,.30],['#e8c21a','yellow',.20,.88]]},
+ {name:'Dee',dyes:[['#1fa35a','green',.60,.45],['#e8c21a','yellow',.20,.88]]},
+ {name:'Sam',dyes:[['#1f4fd1','blue',.82,.30],['#e0479e','pink',.55,.40],['#e8c21a','yellow',.20,.88]]},
+ {name:'Marco',dyes:[['#1f4fd1','blue',.82,.30],['#e0479e','pink',.55,.62],['#e8c21a','yellow',.20,.88]]},
+ {name:'Priya',dyes:[['#6b2fb3','violet',0,.72],['#2a2f9c','navy',0,.45],['#222222','black',0,.12]]}];
+var FRONT={w:82,a:74};
+var ccv=document.getElementById('chromCv'),ccx=ccv.getContext('2d'),CW=760,CH=540;
+var CDPR=Math.min(window.devicePixelRatio||1,2);ccv.width=CW*CDPR;ccv.height=CH*CDPR;
+var solvent='w',prog=0,running=false,ran=false,craf=null,sel=null,ctime=0;
+var PX=4.2,ORIGIN=CH-70,TOPMAX=ORIGIN-90*PX;
+function stripX(i){return 112+i*96;}
+function hexA(h,a){var n=parseInt(h.slice(1),16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')';}
+var PAPER=(function(){var c=document.createElement('canvas');c.width=44;c.height=520;var k=c.getContext('2d');k.fillStyle='#fbfaf6';k.fillRect(0,0,44,520);var r=RNG(4242);
+ for(var i=0;i<900;i++){k.strokeStyle='rgba(120,110,90,'+(.03+r()*.05)+')';k.lineWidth=.5;var x=r()*44,y=r()*520,a=r()*Math.PI;k.beginPath();k.moveTo(x,y);k.lineTo(x+Math.cos(a)*6,y+Math.sin(a)*6);k.stroke();}
+ for(var j=0;j<300;j++){k.fillStyle='rgba(0,0,0,'+(r()*.035)+')';k.fillRect(r()*44,r()*520,1,1);}return c;})();
+var CBG=(function(){var c=document.createElement('canvas');c.width=CW*CDPR;c.height=CH*CDPR;var b=c.getContext('2d');b.setTransform(CDPR,0,0,CDPR,0,0);
+ var g=b.createLinearGradient(0,0,0,CH);g.addColorStop(0,'#1d2b30');g.addColorStop(1,'#2c3a3d');b.fillStyle=g;b.fillRect(0,0,CW,CH);
+ for(var y=0;y<CH-40;y+=26){for(var x=(y/26%2)*24;x<CW;x+=48){b.fillStyle='rgba(255,255,255,'+(0.012+((x*7+y*13)%5)*0.004)+')';b.fillRect(x+1,y+1,46,24);}}
+ var sp=b.createRadialGradient(CW/2,-60,10,CW/2,80,560);sp.addColorStop(0,'rgba(255,240,205,.28)');sp.addColorStop(1,'rgba(255,240,205,0)');b.fillStyle=sp;b.fillRect(0,0,CW,CH);
+ var bg2=b.createLinearGradient(0,CH-18,0,CH);bg2.addColorStop(0,'#33383c');bg2.addColorStop(1,'#0b0d0f');b.fillStyle=bg2;b.fillRect(0,CH-18,CW,18);return c;})();
+function chromDraw(){var c=ccx;c.setTransform(CDPR,0,0,CDPR,0,0);c.drawImage(CBG,0,0,CW,CH);
+ var tL=82,tR=CW-14,tT=TOPMAX-56,tB=CH-18;var front=FRONT[solvent]*prog;var solTop=ORIGIN+24;var tint=solvent==='w'?'#7fb3e0':'#b9a3e6';
+ // tank back
+ c.fillStyle='rgba(200,230,255,.06)';c.fillRect(tL,tT,tR-tL,tB-tT);
+ // solvent pool
+ var sg=c.createLinearGradient(0,solTop,0,tB);sg.addColorStop(0,hexA(tint,.38));sg.addColorStop(1,hexA(tint,.6));c.fillStyle=sg;c.fillRect(tL+3,solTop,tR-tL-6,tB-solTop-3);
+ // rod + clips
+ var rg=c.createLinearGradient(0,TOPMAX-34,0,TOPMAX-26);rg.addColorStop(0,'#eef1f4');rg.addColorStop(1,'#6c737a');c.fillStyle=rg;c.fillRect(tL-6,TOPMAX-34,tR-tL+12,8);
+ CHROM.forEach(function(s,i){var x=stripX(i),L=x-22,top=TOPMAX-26,bot=ORIGIN+40;
+  c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=6;c.shadowOffsetX=3;c.drawImage(PAPER,L,top,44,bot-top);c.restore();
+  // wet zone with irregular front
+  var fy=ORIGIN-front*PX;c.save();c.beginPath();c.moveTo(L,bot);c.lineTo(L,fy+2*Math.sin(i*1.7));for(var xx=0;xx<=44;xx+=4){c.lineTo(L+xx,fy+1.6*Math.sin(xx*.35+i*2.1)+1.2*Math.sin(xx*.9+i));}c.lineTo(L+44,bot);c.closePath();
+  var wg=c.createLinearGradient(0,fy,0,bot);wg.addColorStop(0,hexA(tint,.16));wg.addColorStop(.1,hexA(tint,.1));wg.addColorStop(1,hexA(tint,.24));c.fillStyle=wg;c.fill();
+  if(prog>0){c.strokeStyle=hexA(tint,.55);c.lineWidth=1.3;c.stroke();}c.restore();
+  // pencil start line + label
+  c.strokeStyle='rgba(80,80,80,.75)';c.lineWidth=1;c.beginPath();c.moveTo(L+4,ORIGIN+.5);c.lineTo(L+40,ORIGIN+.5);c.stroke();
+  c.fillStyle=i===0?'#b3261e':'#3a3a3a';c.font=(i===0?'700 ':'600 ')+'11px "Work Sans",sans-serif';c.textAlign='center';c.fillText(s.name,x,top+20);c.textAlign='left';
+  // clip
+  var cg=c.createLinearGradient(x-9,0,x+9,0);cg.addColorStop(0,'#111');cg.addColorStop(.5,'#3c3c3c');cg.addColorStop(1,'#111');c.fillStyle=cg;rrC(c,x-10,TOPMAX-38,20,14,3);c.fill();c.strokeStyle='#cfd4d8';c.lineWidth=1.4;c.beginPath();c.moveTo(x-6,TOPMAX-38);c.lineTo(x-3,TOPMAX-46);c.lineTo(x+3,TOPMAX-46);c.lineTo(x+6,TOPMAX-38);c.stroke();
+  // origin residue
+  var avg=s.dyes[0][0];var moved=prog>0;c.save();c.globalCompositeOperation='multiply';
+  var og=c.createRadialGradient(x,ORIGIN,0,x,ORIGIN,7);og.addColorStop(0,hexA(moved?'#9a9aa8':'#2b2b3a',moved?(s.name==='Priya'&&solvent==='w'?.95:.35):.95));og.addColorStop(1,hexA('#2b2b3a',0));c.fillStyle=og;c.beginPath();c.arc(x,ORIGIN,7,0,7);c.fill();
+  if(s.name==='Priya'&&solvent==='w'&&moved){s.dyes.forEach(function(d,j){var g3=c.createRadialGradient(x+(j-1)*2,ORIGIN,0,x,ORIGIN,6);g3.addColorStop(0,hexA(d[0],.8));g3.addColorStop(1,hexA(d[0],0));c.fillStyle=g3;c.beginPath();c.arc(x,ORIGIN,6,0,7);c.fill();});}
+  // dye bands with tailing
+  if(moved)s.dyes.forEach(function(d,j){var rf=solvent==='w'?d[2]:d[3];if(rf<=0)return;var dist=rf*front,y=ORIGIN-dist*PX;var spread=4+dist*.11;var wdt=12+dist*.08;
+   var tail=c.createLinearGradient(0,y,0,Math.min(ORIGIN,y+dist*PX*.3));tail.addColorStop(0,hexA(d[0],.28));tail.addColorStop(1,hexA(d[0],0));c.fillStyle=tail;c.beginPath();c.ellipse(x,y+dist*PX*.12,wdt*.62,dist*PX*.14+1,0,0,7);c.fill();
+   for(var k=0;k<3;k++){var bg=c.createRadialGradient(x+(k-1)*1.5,y,0,x,y,Math.max(wdt,spread*1.6));bg.addColorStop(0,hexA(d[0],.55));bg.addColorStop(.6,hexA(d[0],.28));bg.addColorStop(1,hexA(d[0],0));c.fillStyle=bg;c.beginPath();c.ellipse(x+(k-1)*1.2,y+(k-1)*.8,wdt+1.5*Math.sin(j+k),spread*1.45,0,0,7);c.fill();}});
+  c.restore();
+ });
+ // tank front glass
+ c.save();c.strokeStyle='rgba(225,240,255,.6)';c.lineWidth=2;c.strokeRect(tL,tT,tR-tL,tB-tT);
+ var hl=c.createLinearGradient(tL,0,tR,0);hl.addColorStop(0,'rgba(255,255,255,0)');hl.addColorStop(.02,'rgba(255,255,255,.22)');hl.addColorStop(.06,'rgba(255,255,255,0)');hl.addColorStop(.95,'rgba(255,255,255,0)');hl.addColorStop(.985,'rgba(255,255,255,.18)');hl.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=hl;c.fillRect(tL,tT,tR-tL,tB-tT);
+ c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=1;c.beginPath();c.moveTo(tL+3,solTop);c.lineTo(tR-3,solTop);c.stroke();
+ c.fillStyle='rgba(200,230,255,.1)';c.fillRect(tL-4,tT-8,tR-tL+8,8);c.strokeStyle='rgba(225,240,255,.55)';c.strokeRect(tL-4,tT-8,tR-tL+8,8);c.restore();
+ // ruler
+ c.save();c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=6;var rgr=c.createLinearGradient(14,0,64,0);rgr.addColorStop(0,'#fff6d8');rgr.addColorStop(1,'#efe1b0');c.fillStyle=rgr;c.fillRect(14,TOPMAX-10,50,ORIGIN-TOPMAX+20);c.restore();
+ c.strokeStyle='#b59b52';c.lineWidth=1;c.strokeRect(14,TOPMAX-10,50,ORIGIN-TOPMAX+20);c.fillStyle='#5a4a1a';c.font='11px "IBM Plex Mono",monospace';
+ for(var mm=0;mm<=90;mm++){var y=ORIGIN-mm*PX;var Ln=mm%10===0?18:(mm%5===0?12:6);c.strokeStyle='#6a5a2a';c.beginPath();c.moveTo(64,y+.5);c.lineTo(64-Ln,y+.5);c.stroke();if(mm%10===0)c.fillText(mm,18,y+4);}
+ c.fillStyle='#f4d98a';c.fillText('mm',28,TOPMAX-16);
+ // dashed guide for front (measurement aid)
+ if(prog>0){var fy2=ORIGIN-front*PX;c.setLineDash([6,5]);c.strokeStyle=solvent==='w'?'rgba(120,190,255,.9)':'rgba(190,160,255,.9)';c.lineWidth=1.5;c.beginPath();c.moveTo(70,fy2);c.lineTo(CW-20,fy2);c.stroke();c.setLineDash([]);c.font='600 11px "IBM Plex Mono"';c.fillStyle=c.strokeStyle;c.fillText('solvent front',CW-112,fy2-6);}
+ if(sel){c.strokeStyle='#ff6b5e';c.lineWidth=2;c.beginPath();c.moveTo(sel.x+30,ORIGIN);c.lineTo(sel.x+30,sel.y);c.stroke();c.beginPath();c.moveTo(sel.x+24,ORIGIN);c.lineTo(sel.x+36,ORIGIN);c.moveTo(sel.x+24,sel.y);c.lineTo(sel.x+36,sel.y);c.stroke();if(!sel.front){c.beginPath();c.arc(sel.x,sel.y,15,0,7);c.stroke();}}
+ c.fillStyle='rgba(230,240,245,.8)';c.font='12px "Work Sans"';c.fillText((solvent==='w'?'water':'rubbing alcohol')+' (solvent)',CW-170,ORIGIN+46);
+}
+function rrC(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+window.chromDraw=chromDraw;
+function chromRun(){if(running)return;running=true;sel=null;prog=0;var t0=performance.now(),dur=solvent==='w'?5000:6500;document.getElementById('measure').textContent='Solvent climbing the paper…';
+ function f(now){prog=Math.min((now-t0)/dur,1);chromDraw();if(prog<1)craf=requestAnimationFrame(f);else{running=false;ran=true;document.getElementById('measure').innerHTML='✅ Run complete ('+(solvent==='w'?'water':'rubbing alcohol')+'). Tap a spot or the dashed solvent front to measure it.';}}
+ craf=requestAnimationFrame(f);}
+document.getElementById('runBtn').onclick=chromRun;
+document.getElementById('resetBtn').onclick=function(){cancelAnimationFrame(craf);running=false;ran=false;prog=0;sel=null;chromDraw();document.getElementById('measure').textContent='Reset. Choose a solvent and press Run.';};
+['solW','solA'].forEach(function(id){document.getElementById(id).onclick=function(){if(running)return;solvent=this.dataset.s;document.getElementById('solW').classList.toggle('sel',solvent==='w');document.getElementById('solA').classList.toggle('sel',solvent==='a');cancelAnimationFrame(craf);prog=0;ran=false;sel=null;chromDraw();document.getElementById('measure').textContent='Solvent set to '+(solvent==='w'?'water':'rubbing alcohol')+'. Press Run.';};});
+ccv.addEventListener('click',function(e){if(!ran)return;var r=ccv.getBoundingClientRect();var x=(e.clientX-r.left)*CW/r.width,y=(e.clientY-r.top)*CH/r.height;var front=FRONT[solvent];var best=null,bd=1e9;
+ CHROM.forEach(function(s,i){var sx=stripX(i);s.dyes.forEach(function(d){var rf=solvent==='w'?d[2]:d[3];var sy=ORIGIN-rf*front*PX;var dd=Math.hypot(x-sx,y-sy);if(dd<bd){bd=dd;best={x:sx,y:sy,s:s,d:d,dist:rf*front};}});});
+ var fy=ORIGIN-front*PX;
+ if(Math.abs(y-fy)<14&&(!best||Math.abs(y-fy)<bd)){sel={x:Math.max(80,Math.min(x,CW-50)),y:fy,front:true};chromDraw();document.getElementById('measure').innerHTML='Solvent front: <b>'+front.toFixed(0)+' mm</b> from the start line';return;}
+ if(best&&bd<30){sel=best;chromDraw();var dist=Math.round(best.dist*2)/2;document.getElementById('measure').innerHTML=best.s.name+' · '+best.d[1]+' spot: <b>'+(best.dist<0.5?'0 mm (did not move)':dist.toFixed(1)+' mm')+'</b> from the start line';}});
+chromDraw();
+
+// ================= FINAL =================
+var ANSWER={who:'marco',where:'shed',how:'cacl2'};
+[['accWho','who'],['accWhere','where'],['accHow','how']].forEach(function(p){var s=document.getElementById(p[0]);s.innerHTML='<option value="">choose…</option>'+CARDS[p[1]].map(function(c){return '<option value="'+c[0]+'">'+c[1]+' '+c[2]+'</option>';}).join('');});
+document.getElementById('accuse').onclick=function(){var fb=document.getElementById('accFb');var need=['m1','m2','m3','m4','m5','m6'].filter(function(m){return !ST.unlocked[m];});
+ if(need.length){fb.className='fb no';fb.textContent='The DA won\'t hear the case yet. You still need to unlock: '+need.map(function(m){return 'Mission '+m.slice(1);}).join(', ')+'.';return;}
+ var w=document.getElementById('accWho').value,h=document.getElementById('accWhere').value,o=document.getElementById('accHow').value;
+ if(!w||!h||!o){fb.className='fb no';fb.textContent='Pick one card in every column.';return;}
+ ST.acc++;save();
+ if(w===ANSWER.who&&h===ANSWER.where&&o===ANSWER.how){ST.solved=true;save();fb.className='fb ok';fb.textContent='✓ Accusation accepted on attempt #'+ST.acc+'.';document.getElementById('solved').classList.add('on');}
+ else{fb.className='fb no';fb.textContent='✗ The DA reviewed your file (attempt #'+ST.acc+'). At least one part of your accusation doesn\'t hold up. Go back through your clues and your notebook. Which card did you keep that a clue should have eliminated?';}};
+if(ST.solved)document.getElementById('solved').classList.add('on');
+
+// ================= COPY-ANSWER EXTRAS =================
+window.extraAnswerText=function(scope){var out=[];var m=(scope||'').replace('p-','');
+ if(/^m\d$/.test(m))out.push('Evidence Check: '+(ST.unlocked[m]?'PASSED, clue unlocked ✓':'not passed yet'));
+ if(m==='m3'){out.push('','LAB DATA');ORDER.forEach(function(k){out.push('— '+S[k].who);TESTS.forEach(function(t){var v=log[k+'|'+t[0]];if(v)out.push('   '+t[1].replace(/^\S+\s/,'')+': '+v);});});}
+ if(m==='final'){out.push('NOTEBOOK (✕ = crossed off)');COLS.forEach(function(c){out.push(c[1]+'  '+CARDS[c[0]].map(function(k){return (ST.x[k[0]]?'✕ ':'• ')+k[2];}).join(' | '));});
+  out.push('Clues unlocked: '+['m1','m2','m3','m4','m5','m6'].filter(function(k){return ST.unlocked[k]}).length+'/6');out.push('Accusation attempts: '+ST.acc+(ST.solved?' (CASE CLOSED ✓)':''));}
+ return out.join('\n');};
+
+// ================= INIT =================
+['m1','m2','m3','m4','m5','m6'].forEach(function(m){if(ST.unlocked[m])unlock(m,true);});
+markTabs();renderNB();go(location.hash.slice(1)||'brief',true);
+
+</script><script>(function(){
+  // progress bar
+  var bar=document.querySelector('.progress');
+  function prog(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;if(bar)bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';}
+  window.addEventListener('scroll',prog,{passive:true});prog();
+
+  // ---------- Listen (text-to-speech) ----------
+  var synth=window.speechSynthesis; var queue=[]; var curBtn=null; var rate=1; var paused=false;
+  var abar=document.createElement('div'); abar.className='audio-bar';
+  abar.innerHTML='<span>🎧 <b id="ab-title">Listening</b></span>'+
+    '<select id="ab-rate" aria-label="Speed"><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option><option value="1.4">1.4×</option></select>'+
+    '<button id="ab-pause" class="gold">Pause</button><button id="ab-stop">Stop</button>';
+  document.body.appendChild(abar);
+  function pickVoice(){ if(!synth) return null; var v=synth.getVoices().filter(function(x){return /^en(-|_)US/i.test(x.lang)});
+    var pref=v.filter(function(x){return /Samantha|Google US English|Aria|Jenny|Natural/i.test(x.name)}); return pref[0]||v[0]||null; }
+  function textOf(el){
+    var c=el.cloneNode(true);
+    c.querySelectorAll('[data-say]').forEach(function(n){n.textContent=' '+n.getAttribute('data-say')+' ';});
+    c.querySelectorAll('.no-say,button,svg,input,textarea,select,canvas,.hint,script,style').forEach(function(n){n.remove();});
+    c.querySelectorAll('li,p,h2,h3,h4,div,tr').forEach(function(n){n.append('. ');});
+    c.querySelectorAll('td,th').forEach(function(n){n.append(', ');});
+    var t=c.textContent;
+    t=t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu,' ');
+    t=t.replace(/\b([ap])\.m\./gi,function(m,a){return a.toUpperCase()+'M';});
+    t=t.replace(/\((I{1,3}|IV)\)/g,function(m,r){return ' '+({I:'one',II:'two',III:'three',IV:'four'})[r]+' ';});
+    t=t.replace(/δ\+/g,'delta plus').replace(/δ−|δ-/g,'delta minus').replace(/\bR\s?f\b/g,'R F').replace(/\bCO\b/g,'C O');
+    t=t.replace(/\b((?:[A-Z][a-z]?\d*)+)([+−]?)(?![A-Za-z])/g,function(m,f,ch){
+      var hasDigit=/\d/.test(f),syms=f.match(/[A-Z][a-z]?/g)||[];
+      if(/^[A-Z][a-z]+$/.test(f)&&!ch)return m;
+      if(!hasDigit&&!ch&&(syms.length<2||!/[a-z]/.test(f)))return m;
+      var parts=f.match(/[A-Z][a-z]?|\d+/g)||[f];
+      return ' '+parts.map(function(x){return /\d/.test(x)?x:x.split('').join(' ').toUpperCase();}).join(' ')+(ch?(ch==='+'?' plus':' minus'):'')+' ';});
+    return t.replace(/:\s*\./g,':').replace(/\s+/g,' ').replace(/(\.\s*){2,}/g,'. ').replace(/,\s*\./g,'.').trim();
+  }
+  function chunks(t){ var parts=t.match(/[^.!?]+[.!?]*/g)||[t]; var out=[],cur=''; parts.forEach(function(p){ if((cur+p).length>220){ if(cur) out.push(cur); cur=p;} else cur+=p; }); if(cur.trim()) out.push(cur); return out; }
+  function stopAll(){ queue=[]; if(synth) synth.cancel(); if(curBtn){curBtn.classList.remove('playing');curBtn.textContent=curBtn.dataset.label;} curBtn=null; abar.classList.remove('on'); paused=false; document.getElementById('ab-pause').textContent='Pause'; }
+  function next(){ if(!queue.length){ stopAll(); return; } var u=new SpeechSynthesisUtterance(queue.shift()); var v=pickVoice(); if(v) u.voice=v; u.rate=rate; u.onend=function(){ if(!paused) next(); }; u.onerror=function(){ next(); }; synth.speak(u); }
+  window.speakEls=function(els,btn,title){
+    if(!synth){ alert('Your browser does not support read-aloud. Try Chrome or Safari.'); return; }
+    if(curBtn===btn && btn){ stopAll(); return; }
+    stopAll(); var t=els.map(textOf).join('. ');
+    queue=chunks(t); curBtn=btn||null;
+    if(btn){ btn.classList.add('playing'); btn.textContent='■ Stop'; }
+    document.getElementById('ab-title').textContent=title||'Listening'; abar.classList.add('on'); next();
+  };
+  document.querySelectorAll('.listen').forEach(function(b){
+    b.dataset.label=b.textContent;
+    b.addEventListener('click',function(){
+      var ids=(b.dataset.target||'').split(',').filter(Boolean);
+      var els=ids.length?ids.map(function(i){return document.getElementById(i)}).filter(Boolean):[b.closest('section')];
+      speakEls(els,b,b.dataset.title||'Listening');
+    });
+  });
+  document.getElementById('ab-stop').onclick=stopAll;
+  document.getElementById('ab-pause').onclick=function(){ if(!synth) return; if(!paused){ synth.pause(); paused=true; this.textContent='Resume'; } else { synth.resume(); paused=false; this.textContent='Pause'; } };
+  document.getElementById('ab-rate').onchange=function(){ rate=parseFloat(this.value); };
+  if(synth && synth.onvoiceschanged!==undefined) synth.onvoiceschanged=function(){};
+
+  // ---------- save typed answers in this browser ----------
+  var KEY='ysc-chem-u3-'+location.pathname.split('/').pop();
+  var store={}; try{ store=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){}
+  document.querySelectorAll('[data-save]').forEach(function(f){
+    var k=f.dataset.save; if(store[k]!==undefined) f.value=store[k];
+    f.addEventListener('input',function(){ store[k]=f.value; try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} });
+  });
+
+  // ---------- copy / download answers ----------
+  function collect(scope){
+    var root=scope?document.getElementById(scope):document; var lines=[];
+    var name=document.getElementById('student-name'); if(name&&name.value) lines.push('Name: '+name.value);
+    lines.push(document.title); lines.push('');
+    root.querySelectorAll('[data-save]').forEach(function(f){ if(f.id==='student-name') return; var q=f.dataset.q||f.dataset.save; lines.push(q); lines.push(f.value.trim()||'(blank)'); lines.push(''); });
+    if(window.extraAnswerText) lines.push(window.extraAnswerText(scope));
+    return lines.join('\n');
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=collect(b.dataset.copy); var done=function(){ var o=b.textContent; b.textContent='✓ Copied — paste into Canvas'; setTimeout(function(){b.textContent=o},2500); };
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,function(){ fallback(t); done(); }); } else { fallback(t); done(); }
+    });
+  });
+  function fallback(t){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy')}catch(e){} ta.remove(); }
+  document.querySelectorAll('[data-download]').forEach(function(b){
+    b.addEventListener('click',function(){ var t=collect(b.dataset.download); var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'})); a.download=(b.dataset.file||'my-answers')+'.txt'; document.body.appendChild(a); a.click(); a.remove(); });
+  });
+})();
+</script></body></html>

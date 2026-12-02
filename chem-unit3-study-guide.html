@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 3 Study Guide · Naming, Polarity & Intermolecular Forces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{
+  --bg:#f5f3ec; --card:#ffffff; --ink:#1d2a24; --muted:#5b6b63; --line:#dfe5df;
+  --green-900:#0f3b2c; --green-700:#1c5a43; --green-500:#2f7d5f; --green-100:#e3f1ea;
+  --gold:#d9a521; --gold-100:#fbf1d4;
+  --ionic:#e0662b; --ionic-100:#fde6d9;      /* ionic = orange */
+  --cov:#14928f;   --cov-100:#d8f1ef;        /* covalent = teal */
+  --imf:#c08a12;   --imf-100:#fbefd0;        /* forces = gold */
+  --water:#2f6fd0; --water-100:#dde9fb;      /* water / polarity = blue */
+  --neg:#2f6fd0; --pos:#d6453d;
+  --shadow:0 2px 10px rgba(15,59,44,.08);
+  --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101714; --card:#18221d; --ink:#e8efe9; --muted:#a3b3aa; --line:#2b3a32;
+    --green-100:#1b3328; --gold-100:#3a3016; --ionic-100:#3d2418; --cov-100:#143634;
+    --imf-100:#3a2f12; --water-100:#172a47; --shadow:0 2px 12px rgba(0,0,0,.4);
+    --neg:#6ea2f2; --pos:#f07a72;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Work Sans",system-ui,sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;line-height:1.2;margin:.2em 0 .5em}
+h2{font-size:1.8rem}h3{font-size:1.3rem}
+.mono,code{font-family:"IBM Plex Mono",monospace}
+sub,sup{font-size:.72em}
+a{color:var(--green-500)}
+.progress{position:fixed;top:0;left:0;height:5px;background:linear-gradient(90deg,var(--gold),var(--ionic));width:0;z-index:50;transition:width .1s}
+.mast{background:linear-gradient(135deg,#0b2e22 0%,#1c5a43 60%,#2f7d5f 100%);color:#fff;padding:34px 22px 30px;position:relative;overflow:hidden}
+.mast .inner{max-width:980px;margin:0 auto;position:relative;z-index:2}
+.mast .kicker{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#f4d98a}
+.mast h1{font-size:clamp(2rem,5vw,3.1rem);margin:.25em 0 .3em}
+.mast p{max-width:700px;opacity:.93;margin:0}
+.mast svg.bg{position:absolute;right:-30px;top:-20px;opacity:.16;width:360px;z-index:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:.85rem;font-weight:600;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 70px}
+.nav{position:sticky;top:5px;z-index:40;background:var(--bg);padding:8px 0;margin-bottom:6px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.nav a{white-space:nowrap;text-decoration:none;font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.nav a:hover{border-color:var(--green-500)}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin:18px 0;border:1px solid var(--line)}
+.sec{scroll-margin-top:60px;margin-top:34px}
+.sec-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sec-num{font-family:"IBM Plex Mono",monospace;background:var(--green-900);color:#f4d98a;border-radius:10px;padding:4px 10px;font-size:.9rem}
+.sec-head h2{margin:0;flex:1}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.mini{border-radius:14px;padding:16px;border:1px solid var(--line);background:var(--card)}
+.mini h4{margin:0 0 6px;font-size:1.08rem}
+.t-ionic{border-left:6px solid var(--ionic);background:var(--ionic-100)}
+.t-cov{border-left:6px solid var(--cov);background:var(--cov-100)}
+.t-imf{border-left:6px solid var(--imf);background:var(--imf-100)}
+.t-water{border-left:6px solid var(--water);background:var(--water-100)}
+.t-gold{border-left:6px solid var(--gold);background:var(--gold-100)}
+.t-green{border-left:6px solid var(--green-500);background:var(--green-100)}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:6px;font-weight:600}
+.tag.winter{background:#d9ecff;color:#174b85}.tag.forensic{background:#efe0ff;color:#5b2a8c}.tag.body{background:#ffe1dc;color:#9b2c1f}.tag.core{background:var(--green-100);color:var(--green-700)}
+@media (prefers-color-scheme: dark){.tag.winter{background:#173252;color:#a9d0ff}.tag.forensic{background:#33204a;color:#d8b8ff}.tag.body{background:#46201b;color:#ffb3a8}}
+.real{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:14px 16px;margin:12px 0;background:var(--gold-100);border:1px dashed var(--gold)}
+.real .ico{font-size:1.6rem;line-height:1}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.steps li{counter-increment:s;position:relative;padding:8px 0 8px 46px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:32px;height:32px;border-radius:50%;background:var(--green-700);color:#fff;font-weight:700;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--green-900);color:#fff;font-weight:600}
+tr:nth-child(even) td{background:rgba(127,160,140,.07)}
+.tablewrap{overflow-x:auto}
+button,.btn{font-family:inherit;font-size:.95rem;font-weight:600;border:none;border-radius:10px;padding:9px 16px;cursor:pointer;background:var(--green-700);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:hover,.btn:hover{background:var(--green-500)}
+button.ghost{background:transparent;color:var(--green-700);border:2px solid var(--green-500)}
+@media (prefers-color-scheme: dark){button.ghost{color:#8fd3b4}}
+button.gold{background:var(--gold);color:#2a1f00}
+button:disabled{opacity:.45;cursor:not-allowed}
+.listen{background:transparent;color:var(--water);border:2px solid var(--water);padding:5px 12px;font-size:.85rem;border-radius:999px}
+.listen.playing{background:var(--water);color:#fff}
+.hint{margin:10px 0}
+.hint>summary{cursor:pointer;list-style:none;display:inline-block;padding:6px 14px;border:2px solid var(--cov);border-radius:999px;color:var(--cov);font-weight:600;font-size:.9rem}
+.hint>summary::-webkit-details-marker{display:none}
+.hint[open]>summary{background:var(--cov);color:#fff}
+.hint>div{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--cov-100);border-left:5px solid var(--cov)}
+.q{border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:16px 0;background:var(--card)}
+.q-h{background:var(--green-900);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600}
+.q-chip{background:var(--gold);color:#2a1f00;font-family:"IBM Plex Mono",monospace;font-size:.75rem;padding:3px 10px;border-radius:999px}
+.q-b{padding:14px 16px}
+textarea,input[type=text],input[type=number],select{font-family:inherit;font-size:1rem;width:100%;padding:10px 12px;border-radius:10px;border:2px solid #b9dcc8;background:#f0faf4;color:var(--ink)}
+@media (prefers-color-scheme: dark){textarea,input[type=text],input[type=number],select{background:#14281f;border-color:#2e5a45}}
+textarea{min-height:90px;resize:vertical}
+label.lbl{font-weight:600;display:block;margin:10px 0 4px}
+.fb{margin-top:8px;font-weight:600;min-height:1.4em}
+.fb.ok{color:#1f8a4c}.fb.no{color:var(--pos)}
+.big-formula{font-family:"IBM Plex Mono",monospace;font-size:1.6rem;font-weight:600}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pill{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:600;cursor:pointer}
+.pill.sel{border-color:var(--green-500);background:var(--green-100)}
+.pill.right{border-color:#1f8a4c;background:#d9f5e3;color:#0d4f28}
+.pill.wrong{border-color:var(--pos);background:#fde0de;color:#7a1d17}
+.callout{border-radius:14px;padding:14px 16px;margin:12px 0;background:var(--green-100);border-left:6px solid var(--green-500)}
+.warn{background:var(--ionic-100);border-left-color:var(--ionic)}
+.footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:40px}
+.option{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);margin:20px 0}
+.option>header{padding:16px 20px;color:#fff;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.option>header .ico{font-size:2rem}
+.option>header h3{margin:0;font-size:1.35rem}
+.option>header p{margin:2px 0 0;opacity:.92;font-size:.95rem}
+.option .body{padding:18px 20px}
+.o-kitchen>header{background:linear-gradient(120deg,#b8501c,#e0662b)}
+.o-virtual>header{background:linear-gradient(120deg,#0e6c69,#14928f)}
+.o-art>header{background:linear-gradient(120deg,#6a2f96,#9a55c9)}
+.o-research>header{background:linear-gradient(120deg,#1d4f9a,#2f6fd0)}
+.option details.more>summary{cursor:pointer;font-weight:700;color:var(--green-700);padding:8px 0}
+@media (prefers-color-scheme: dark){.option details.more>summary{color:#8fd3b4}}
+.checklist{list-style:none;padding:0}
+.checklist li{padding:6px 0 6px 32px;position:relative}
+.checklist li::before{content:"☐";position:absolute;left:4px;top:4px;font-size:1.15rem;color:var(--green-500)}
+.rubric td:last-child,.rubric th:last-child{text-align:center;width:70px}
+.points{font-family:"IBM Plex Mono",monospace;font-weight:700}
+.audio-bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--green-900);color:#fff;border-radius:999px;padding:8px 10px 8px 18px;display:none;align-items:center;gap:10px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.3);font-size:.9rem;max-width:94vw}
+.audio-bar.on{display:flex}
+.audio-bar button{padding:6px 12px;border-radius:999px;font-size:.85rem}
+.audio-bar select{width:auto;padding:4px 6px;font-size:.85rem;background:#1c5a43;color:#fff;border-color:#2f7d5f}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.timeline .mini h4 .mono{font-size:.8rem;color:var(--muted);display:block}
+svg text{font-family:"Work Sans",sans-serif}
+.center{text-align:center}
+.small{font-size:.88rem;color:var(--muted)}
+@media print{.nav,.progress,.audio-bar,.listen,button{display:none!important}.card,.option{box-shadow:none;break-inside:avoid}}
+.en-bar{position:relative;height:46px;border-radius:12px;overflow:hidden;display:flex;font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;color:#fff}
+.en-bar div{display:grid;place-items:center;text-align:center;padding:0 4px}
+.en-marker{position:absolute;top:-4px;width:4px;height:54px;background:var(--ink);border-radius:2px;transition:left .5s}
+.calc-out{font-size:1.15rem;margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--green-100)}
+.ladder{display:flex;flex-direction:column-reverse;gap:8px}
+.ladder .rung{display:flex;align-items:center;gap:12px;border-radius:12px;padding:12px 14px;color:#fff;font-weight:600}
+.flash{font-size:2rem;font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:center;padding:20px;border-radius:14px;background:var(--green-100);margin:10px 0}
+.flash small{display:block;font-family:"Work Sans";font-size:.9rem;font-weight:500;color:var(--muted);margin-top:4px}
+.score{font-family:"IBM Plex Mono",monospace;font-weight:600}
+.mcq{margin:14px 0;padding:14px;border-radius:14px;border:1px solid var(--line)}
+.mcq .opts{display:grid;gap:8px;margin-top:8px}
+.mcq .opts button{background:var(--card);color:var(--ink);border:2px solid var(--line);text-align:left;font-weight:500}
+.mcq .opts button.right{border-color:#1f8a4c;background:#d9f5e3;color:#0d4f28}
+.mcq .opts button.wrong{border-color:var(--pos);background:#fde0de;color:#7a1d17}
+.why{display:none;margin-top:8px;font-size:.95rem;padding:10px 12px;border-radius:10px;background:var(--gold-100)}
+</style></head><body><div class="progress"></div>
+
+<header class="mast"><svg class="bg" viewBox="0 0 200 200"><g fill="none" stroke="#fff" stroke-width="3"><circle cx="100" cy="100" r="34"/><circle cx="40" cy="60" r="18"/><circle cx="160" cy="60" r="18"/><line x1="72" y1="82" x2="54" y2="70"/><line x1="128" y1="82" x2="146" y2="70"/><circle cx="100" cy="175" r="18" stroke-dasharray="5 5"/><line x1="100" y1="135" x2="100" y2="157" stroke-dasharray="4 4"/></g></svg>
+<div class="inner"><div class="kicker">Advanced Chemistry · Unit 3 Study Guide</div>
+<h1>The Names & Forces Behind Everything You Touch</h1>
+<p>Road salt, hand warmers, crime labs, the sweat on your jersey. This unit is about how chemists name compounds and the "invisible tugs" that make water bead up, ice float, and salt eat through a frozen sidewalk.</p>
+<div class="chips"><span class="chip">❄️ Winter Chemistry</span><span class="chip">🔎 Forensic Chemistry</span><span class="chip">⚽ Your Body on the Pitch</span><span class="chip">🎧 Every section can be read aloud</span></div></div></header>
+<div class="wrap">
+<nav class="nav"><a href="#s0">Start</a><a href="#s1">1 · Ionic or Covalent?</a><a href="#s2">2 · Naming Ionic</a><a href="#s3">3 · Naming Covalent</a><a href="#s4">4 · Polarity</a><a href="#s5">5 · Intermolecular Forces</a><a href="#s6">6 · Why It Matters</a><a href="#s7">7 · Self-Check</a><a href="#s8">Cheat Sheet</a></nav>
+
+<section class="sec" id="s0">
+<div class="card t-green">
+<h3 style="margin-top:0">How to use this page</h3>
+<ul style="margin:0">
+<li><b>On the bus or the plane?</b> Tap any <b>🎧 Listen</b> button and your phone reads that section out loud. Change the speed on the bar at the bottom of the screen.</li>
+<li><b>Hint buttons</b> (teal) open help when a step feels confusing.</li>
+<li><b>Practice zones</b> check your answers right away. They aren't graded, so make all the mistakes you want here.</li>
+<li>The color code: <span class="tag" style="background:var(--ionic);color:#fff">Ionic</span> <span class="tag" style="background:var(--cov);color:#fff">Covalent</span> <span class="tag" style="background:var(--water);color:#fff">Polarity / Water</span> <span class="tag" style="background:var(--imf);color:#fff">Intermolecular forces</span></li>
+</ul>
+<p style="margin:12px 0 0"><button class="listen" data-target="s1txt,s2txt,s3txt,s4txt,s5txt,s6txt,s8" data-title="Full unit audio review">🎧 Play the whole unit as an audio review (about 12 min)</button></p>
+</div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section class="sec" id="s1">
+<div class="sec-head"><span class="sec-num">01</span><h2>Ionic or Covalent? Check the Tug-of-War</h2><button class="listen" data-target="s1txt" data-title="Ionic or Covalent?">🎧 Listen</button></div>
+<div id="s1txt">
+<p>Before you can <b>name</b> a compound, you have to know what kind it is. Every bond is a tug-of-war over electrons. <b>Electronegativity</b> is how hard an atom pulls on shared electrons. Fluorine pulls hardest (3.98) and the metals on the left side of the table barely pull at all.</p>
+<div class="grid g3">
+<div class="mini t-cov"><h4>Difference below 0.4</h4><p style="margin:0"><b>Nonpolar covalent.</b> An even match, so electrons are shared fairly. Example: Cl–Cl.</p></div>
+<div class="mini t-water"><h4>Difference 0.4 to 1.7</h4><p style="margin:0"><b>Polar covalent.</b> Still shared, but lopsided. One side of the bond gets slightly negative. Example: H–O in water.</p></div>
+<div class="mini t-ionic"><h4>Difference above 1.7</h4><p style="margin:0"><b>Ionic.</b> No contest. One atom rips the electron away, making a + ion and a − ion. Example: Na–Cl in road salt.</p></div>
+</div>
+<div class="callout warn"><b>The trap from your notes:</b> "Metal + nonmetal = ionic" works most of the time, but always check the numbers. Beryllium (1.57) and chlorine (3.16) differ by only 1.59, which is below 1.7, so <span data-say="B E C L 2">BeCl<sub>2</sub></span> is <b>covalent</b> even though Be is a metal.</div>
+</div>
+<div class="card">
+<h3 style="margin-top:0">⚡ Try it: the Electronegativity Calculator</h3>
+<div class="grid g2">
+<div><label class="lbl" for="enA">Atom 1</label><select id="enA"></select></div>
+<div><label class="lbl" for="enB">Atom 2</label><select id="enB"></select></div>
+</div>
+<div style="position:relative;margin-top:18px">
+<div class="en-bar"><div style="flex:0.4;background:var(--cov)">nonpolar</div><div style="flex:1.3;background:var(--water)">polar covalent</div><div style="flex:1.6;background:var(--ionic)">ionic</div></div>
+<div class="en-marker" id="enMark"></div>
+<div class="mono small" style="display:flex;justify-content:space-between"><span>0</span><span style="margin-left:6%">0.4</span><span style="margin-left:20%">1.7</span><span>3.3</span></div>
+</div>
+<div class="calc-out" id="enOut"></div>
+<p class="small">Try these real ones: Na + Cl (road salt), Ca + Cl (the "hot" ice melt), Fe + O (hand-warmer rust), H + O (sweat), C + O (exhaled CO<sub>2</sub>), Be + Cl (the trap).</p>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="sec" id="s2">
+<div class="sec-head"><span class="sec-num">02</span><h2>Naming Ionic Compounds</h2><button class="listen" data-target="s2txt" data-title="Naming Ionic Compounds">🎧 Listen</button></div>
+<div id="s2txt">
+<p>A chemical name works like a car's make and model: it tells you what's inside. Ionic compounds are a <b>metal (or ammonium) + a nonmetal or polyatomic ion</b>. Name them in three moves.</p>
+<div class="grid g3">
+<div class="mini t-ionic"><h4>Move 1 · Binary (2 elements)</h4><p style="margin:0">Metal name + nonmetal root + <b>-ide</b>.<br><span data-say="N A C L">NaCl</span> = sodium chlor<b>ide</b><br><span data-say="C A B R 2">CaBr<sub>2</sub></span> = calcium brom<b>ide</b><br><span data-say="A L 2 O 3">Al<sub>2</sub>O<sub>3</sub></span> = aluminum ox<b>ide</b></p></div>
+<div class="mini t-ionic"><h4>Move 2 · Polyatomic ions</h4><p style="margin:0">A polyatomic ion is a charged group of atoms that travels as a team. <b>Keep its name exactly as is</b> and don't change it to -ide.<br><span data-say="N A N O 3">NaNO<sub>3</sub></span> = sodium <b>nitrate</b><br><span data-say="M G S O 4">MgSO<sub>4</sub></span> = magnesium <b>sulfate</b></p></div>
+<div class="mini t-ionic"><h4>Move 3 · Transition metals</h4><p style="margin:0">Metals like Fe, Cu, Sn and Pb can have more than one charge. Show the charge with a <b>Roman numeral</b> (the Stock system).<br><span data-say="F E 2 O 3">Fe<sub>2</sub>O<sub>3</sub></span> = iron(III) oxide<br><span data-say="S N S">SnS</span> = tin(II) sulfide</p></div>
+</div>
+<h3 style="margin-top:22px">Finding the Roman numeral: work backward</h3>
+<ol class="steps">
+<li>Write the anion's charge. In <span data-say="P B S O 4">PbSO<sub>4</sub></span>, sulfate is always 2−.</li>
+<li>The total charge must be zero. One sulfate (2−) means the one lead must be 2+.</li>
+<li>Write it in the name: <b>lead(II) sulfate</b>.</li>
+</ol>
+<p>Compare <span data-say="C U 2 O">Cu<sub>2</sub>O</span> and <span data-say="C U O">CuO</span>. Oxygen is 2− in both. In Cu<sub>2</sub>O, two coppers share that 2−, so each copper is 1+ and the name is <b>copper(I) oxide</b>. In CuO, one copper balances it, so it's 2+ and the name is <b>copper(II) oxide</b>.</p>
+</div>
+<details class="hint"><summary>💡 Hint: which metals need a Roman numeral?</summary><div>Groups 1 and 2 (Na, K, Ca, Mg…) and aluminum never do. Their charge never changes. Most transition metals, plus <b>tin (Sn)</b> and <b>lead (Pb)</b>, do. Two transition metals are the exception: <b>silver</b> is always 1+ and <b>zinc</b> is always 2+, so "silver nitrate" and "zinc oxide" don't need numerals.</div></details>
+
+<div class="grid g3" style="margin-top:14px">
+<div class="real"><span class="ico">❄️</span><div><span class="tag winter">Winter</span><br>An air-activated <b>hand warmer</b> is iron powder rusting on purpose. Iron + oxygen → <b>iron(III) oxide</b>, <span data-say="F E 2 O 3">Fe<sub>2</sub>O<sub>3</sub></span>, and that reaction gives off heat. The <b>sodium chloride</b> inside speeds it up.</div></div>
+<div class="real"><span class="ico">🔎</span><div><span class="tag forensic">Forensic</span><br>Your fingertips leave salty sweat. Spray a print with <b>silver nitrate</b> (<span data-say="A G N O 3">AgNO<sub>3</sub></span>) and it reacts with that salt to make <b>silver chloride</b>, which darkens in light and shows the print.</div></div>
+<div class="real"><span class="ico">⚽</span><div><span class="tag body">Body</span><br>Your bones are hard because of <b>calcium phosphate</b>, <span data-say="C A 3 P O 4 taken 2 times">Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub></span>. Your blood buffers the acid from hard sprints using <b>bicarbonate</b> (<span data-say="H C O 3">HCO<sub>3</sub><sup>−</sup></span>), the same ion in baking soda.</div></div>
+</div>
+
+<div class="card" style="margin-top:6px">
+<h3 style="margin-top:0">📋 Polyatomic Ion Cheat Card <span class="small">(from your notes, so keep it handy)</span></h3>
+<div class="tablewrap"><table>
+<tr><th>Charge</th><th>Ions (formula = name)</th></tr>
+<tr><td class="mono">1+</td><td>NH<sub>4</sub><sup>+</sup> ammonium · H<sub>3</sub>O<sup>+</sup> hydronium</td></tr>
+<tr><td class="mono">1−</td><td>C<sub>2</sub>H<sub>3</sub>O<sub>2</sub><sup>−</sup> acetate · OH<sup>−</sup> hydroxide · ClO<sub>4</sub><sup>−</sup> perchlorate · ClO<sub>3</sub><sup>−</sup> chlorate · ClO<sub>2</sub><sup>−</sup> chlorite · ClO<sup>−</sup> hypochlorite · NO<sub>3</sub><sup>−</sup> nitrate · NO<sub>2</sub><sup>−</sup> nitrite · CN<sup>−</sup> cyanide · HCO<sub>3</sub><sup>−</sup> bicarbonate · HSO<sub>4</sub><sup>−</sup> bisulfate · MnO<sub>4</sub><sup>−</sup> permanganate</td></tr>
+<tr><td class="mono">2−</td><td>CO<sub>3</sub><sup>2−</sup> carbonate · SO<sub>4</sub><sup>2−</sup> sulfate · SO<sub>3</sub><sup>2−</sup> sulfite · O<sub>2</sub><sup>2−</sup> peroxide · CrO<sub>4</sub><sup>2−</sup> chromate · Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> dichromate · S<sub>2</sub>O<sub>3</sub><sup>2−</sup> thiosulfate</td></tr>
+<tr><td class="mono">3−</td><td>PO<sub>4</sub><sup>3−</sup> phosphate · PO<sub>3</sub><sup>3−</sup> phosphite</td></tr>
+</table></div>
+<p class="small" style="margin-bottom:0">Pattern trick: <b>-ate</b> has one more oxygen than <b>-ite</b> (sulfate SO<sub>4</sub> vs sulfite SO<sub>3</sub>).</p>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="sec" id="s3">
+<div class="sec-head"><span class="sec-num">03</span><h2>Naming Covalent (Molecular) Compounds</h2><button class="listen" data-target="s3txt" data-title="Naming Covalent Compounds">🎧 Listen</button></div>
+<div id="s3txt">
+<p>Two nonmetals can combine in more than one ratio. <span data-say="C O">CO</span> and <span data-say="C O 2">CO<sub>2</sub></span> are both carbon + oxygen, and one of them can kill you. So covalent names use <b>prefixes</b> to count atoms. Prefixes are counts, not charges.</p>
+<div class="grid g2">
+<div>
+<ol class="steps">
+<li>Name the first element. Add a prefix <b>only if there's more than one</b>. Never start with "mono-".</li>
+<li>Add a prefix for the second element + its root + <b>-ide</b>. The second element <b>always</b> gets a prefix, even mono-.</li>
+<li>Drop the final "a" or "o" of a prefix when the next word starts with a vowel: mon<b>o</b>xide, not monooxide. Tetr<b>a</b>oxide becomes tetroxide.</li>
+</ol>
+<p><span data-say="N 2 O 4">N<sub>2</sub>O<sub>4</sub></span> = <b>di</b>nitrogen <b>tetr</b>oxide<br><span data-say="X E F 2">XeF<sub>2</sub></span> = xenon <b>di</b>fluoride<br><span data-say="C C L 4">CCl<sub>4</sub></span> = carbon <b>tetra</b>chloride</p>
+</div>
+<div class="tablewrap"><table class="mono">
+<tr><th>#</th><th>Prefix</th><th>#</th><th>Prefix</th></tr>
+<tr><td>1</td><td>mono-</td><td>6</td><td>hexa-</td></tr><tr><td>2</td><td>di-</td><td>7</td><td>hepta-</td></tr><tr><td>3</td><td>tri-</td><td>8</td><td>octa-</td></tr><tr><td>4</td><td>tetra-</td><td>9</td><td>nona-</td></tr><tr><td>5</td><td>penta-</td><td>10</td><td>deca-</td></tr>
+</table></div>
+</div>
+<div class="grid g2">
+<div class="real"><span class="ico">❄️</span><div><span class="tag winter">Winter</span><br>Every winter, furnaces and idling cars are behind <b>carbon monoxide</b> (CO) poisonings. It has one oxygen, while the CO<sub>2</sub> you breathe out has two. One prefix is the difference between harmless and deadly, which is why your house has a CO detector.</div></div>
+<div class="real"><span class="ico">⚽</span><div><span class="tag body">Body</span><br>During a sprint your muscles burn glucose and dump <b>carbon dioxide</b> into your blood. Your brain senses the CO<sub>2</sub> level rising and makes you breathe harder.</div></div>
+</div>
+</div>
+<details class="hint"><summary>💡 Hint: ionic or covalent naming rules?</summary><div>Ask one question first: <b>is there a metal (or NH<sub>4</sub><sup>+</sup>)?</b> If yes, use ionic rules with no prefixes (and Roman numerals if needed). If it's only nonmetals, use prefixes. Calling CaCl<sub>2</sub> "calcium dichloride" is the most common mistake on this test.</div></details>
+
+<div class="card" id="practice">
+<div class="sec-head"><h3 style="margin:0;flex:1">🎯 Naming Practice Zone</h3><span class="score" id="fcScore">0 / 0</span></div>
+<div class="pill-row" id="fcMode">
+<button class="pill sel" data-m="f2n">Formula → Name</button><button class="pill" data-m="n2f">Name → Formula</button>
+</div>
+<div class="pill-row" id="fcSet">
+<button class="pill sel" data-s="all">Mixed</button><button class="pill" data-s="bin">Binary ionic</button><button class="pill" data-s="poly">Polyatomic</button><button class="pill" data-s="tm">Roman numerals</button><button class="pill" data-s="cov">Covalent</button>
+</div>
+<div class="flash" id="fcCard">–</div>
+<input type="text" id="fcIn" placeholder="Type your answer, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button id="fcCheck">Check</button><button class="ghost" id="fcShow">Show answer</button><button class="ghost" id="fcNext">Next →</button></div>
+<div class="fb" id="fcFb"></div>
+<p class="small" style="margin-bottom:0">For formulas, just type the numbers inline (Fe2O3, Ca3(PO4)2). Capital letters matter: Co is cobalt and CO is carbon monoxide.</p>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="sec" id="s4">
+<div class="sec-head"><span class="sec-num">04</span><h2>Polarity: Molecules With a "Plus End" and a "Minus End"</h2><button class="listen" data-target="s4txt" data-title="Polarity and Dipoles">🎧 Listen</button></div>
+<div id="s4txt">
+<p>In a polar covalent bond, the stronger atom drags the electron cloud toward itself. That end gets a <b>partial negative charge (δ−)</b> and the other end a <b>partial positive charge (δ+)</b>. A molecule with a + end and a − end is a <b>dipole</b>.</p>
+<div class="card center" style="padding:10px">
+<svg viewBox="0 0 640 170" width="100%" style="max-width:640px" role="img" aria-label="H-Cl bond with electron cloud shifted toward chlorine">
+<defs><radialGradient id="cl" cx="65%" cy="50%" r="60%"><stop offset="0" stop-color="#2f6fd0" stop-opacity=".55"/><stop offset="1" stop-color="#2f6fd0" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="350" cy="85" rx="230" ry="70" fill="url(#cl)"/>
+<circle cx="200" cy="85" r="34" fill="#f2f2f2" stroke="#999"/><text x="200" y="94" text-anchor="middle" font-size="28" font-weight="700" fill="#333">H</text>
+<circle cx="420" cy="85" r="58" fill="#7fc97f" stroke="#3b8f3b"/><text x="420" y="96" text-anchor="middle" font-size="34" font-weight="700" fill="#123">Cl</text>
+<line x1="234" y1="85" x2="362" y2="85" stroke="#555" stroke-width="6"/>
+<text x="200" y="30" text-anchor="middle" font-size="24" font-weight="700" fill="#d6453d">δ+</text>
+<text x="420" y="18" text-anchor="middle" font-size="24" font-weight="700" fill="#2f6fd0">δ−</text>
+<text x="560" y="150" font-size="14" fill="#888">electrons hang out here</text>
+<path d="M 250 150 L 470 150" stroke="#888" stroke-width="2" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker></defs>
+</svg>
+</div>
+<h3>Polar bonds don't always make a polar molecule</h3>
+<p>This is the one place shape matters. <b>You don't need to predict shapes in this class</b>, because we'll always show them to you. Your only job is to look at the picture and ask: <b>do the pulls cancel?</b></p>
+<div class="grid g2">
+<div class="mini t-cov center">
+<svg viewBox="0 0 300 120" width="100%"><circle cx="150" cy="60" r="26" fill="#555"/><text x="150" y="68" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">C</text><circle cx="55" cy="60" r="26" fill="#d6453d"/><text x="55" y="68" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">O</text><circle cx="245" cy="60" r="26" fill="#d6453d"/><text x="245" y="68" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">O</text><line x1="124" y1="56" x2="81" y2="56" stroke="#333" stroke-width="4"/><line x1="124" y1="64" x2="81" y2="64" stroke="#333" stroke-width="4"/><line x1="176" y1="56" x2="219" y2="56" stroke="#333" stroke-width="4"/><line x1="176" y1="64" x2="219" y2="64" stroke="#333" stroke-width="4"/><path d="M130 100 L70 100" stroke="#2f6fd0" stroke-width="4" marker-end="url(#ar2)"/><path d="M170 100 L230 100" stroke="#2f6fd0" stroke-width="4" marker-end="url(#ar2)"/><defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fd0"/></marker></defs></svg>
+<h4>CO<sub>2</sub>: a straight line, so the pulls cancel</h4><p style="margin:0">Two equal pulls in opposite directions, like a tug-of-war tie. <b>Nonpolar molecule.</b></p></div>
+<div class="mini t-water center">
+<svg viewBox="0 0 300 140" width="100%"><circle cx="150" cy="50" r="30" fill="#d6453d"/><text x="150" y="58" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">O</text><circle cx="85" cy="105" r="20" fill="#eee" stroke="#999"/><text x="85" y="112" text-anchor="middle" font-size="18" font-weight="700" fill="#333">H</text><circle cx="215" cy="105" r="20" fill="#eee" stroke="#999"/><text x="215" y="112" text-anchor="middle" font-size="18" font-weight="700" fill="#333">H</text><line x1="127" y1="70" x2="100" y2="92" stroke="#333" stroke-width="4"/><line x1="173" y1="70" x2="200" y2="92" stroke="#333" stroke-width="4"/><text x="150" y="14" text-anchor="middle" font-size="18" font-weight="700" fill="#2f6fd0">δ−</text><text x="85" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#d6453d">δ+</text><text x="215" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#d6453d">δ+</text><path d="M255 110 L255 45" stroke="#2f6fd0" stroke-width="4" marker-end="url(#ar2)"/></svg>
+<h4>H<sub>2</sub>O: bent, so the pulls add up</h4><p style="margin:0">Both pulls point "up" toward the oxygen. The O end is negative and the H end is positive. <b>Polar molecule.</b></p></div>
+</div>
+<h3>Three kinds of dipoles</h3>
+<div class="grid g3">
+<div class="mini t-water"><h4>Permanent dipole</h4><p style="margin:0">Built in because of uneven electronegativity plus a lopsided shape. Water and HCl always have one.</p></div>
+<div class="mini t-water"><h4>Instantaneous dipole</h4><p style="margin:0">Electrons are always moving. For a split second, more of them can bunch on one side of <i>any</i> atom or molecule, making a temporary dipole.</p></div>
+<div class="mini t-water"><h4>Induced dipole</h4><p style="margin:0">A dipole nearby shoves a neighbor's electrons to one side, "inducing" a temporary dipole in it. It's like one fan doing the wave and the next fan copying.</p></div>
+</div>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="sec" id="s5">
+<div class="sec-head"><span class="sec-num">05</span><h2>Intermolecular Forces: The Game Between Molecules</h2><button class="listen" data-target="s5txt" data-title="Intermolecular Forces">🎧 Listen</button></div>
+<div id="s5txt">
+<p><b>Intra</b>molecular forces are the bonds <i>inside</i> a molecule (think intramural: inside one school). <b>Inter</b>molecular forces, or IMFs, are attractions <i>between</i> molecules (think international). IMFs are much weaker than bonds. Boiling water breaks the IMFs between water molecules. It does <b>not</b> break water into H and O.</p>
+<p>Think of molecules as players on a pitch. From weakest to strongest:</p>
+<div class="ladder">
+<div class="rung" style="background:#8c7a3a"><span style="font-size:1.5rem">①</span><div><b>London dispersion forces</b> <span class="small" style="color:#f3e9c9">(weakest, but everyone has them)</span><br><span style="font-weight:400">⚽ Players brushing shoulders in a crowded box. Brief, accidental contact. Instantaneous dipoles form and vanish. These are the <b>only</b> force between nonpolar molecules and noble gases. They get stronger as molecules get <b>bigger</b> (more electrons), the way bigger players bump harder.</span></div></div>
+<div class="rung" style="background:#a9831c"><span style="font-size:1.5rem">②</span><div><b>Dipole–dipole forces</b><br><span style="font-weight:400">⚽ Teammates lining up in formation: the δ+ end of one polar molecule faces the δ− end of the next. Only polar molecules can play.</span></div></div>
+<div class="rung" style="background:#c08a12"><span style="font-size:1.5rem">③</span><div><b>Hydrogen bonding</b> <span class="small" style="color:#fff3cc">(a super-strong dipole–dipole, not a real bond)</span><br><span style="font-weight:400">⚽ Tight man-to-man marking. It only happens when H is attached to <b>N, O or F</b>. The tiny H can get very close to a neighbor's N, O or F. Water, DNA and proteins all depend on it.</span></div></div>
+<div class="rung" style="background:#d6701b"><span style="font-size:1.5rem">④</span><div><b>Ion–dipole forces</b> <span class="small" style="color:#ffe3cf">(strongest IMF)</span><br><span style="font-weight:400">⚽ The star striker (an ion with a <i>full</i> charge) gets swarmed by defenders (polar water molecules). It happens when ionic compounds dissolve. The δ− oxygen ends crowd around Na<sup>+</sup> and the δ+ hydrogen ends crowd around Cl<sup>−</sup>.</span></div></div>
+</div>
+</div>
+<details class="hint"><summary>💡 Hint: a 3-question flowchart for "strongest IMF"</summary><div>
+<b>1.</b> Is there an ion mixed with a polar molecule (salt in water)? → <b>ion–dipole</b>.<br>
+<b>2.</b> Does the molecule have H bonded directly to N, O or F? → <b>hydrogen bonding</b>.<br>
+<b>3.</b> Is the molecule polar (lopsided pulls)? → <b>dipole–dipole</b>.<br>
+Otherwise → <b>London dispersion</b> only. (Remember that <i>every</i> molecule has London forces on top of whatever else it has.)
+</div></details>
+
+<div class="card">
+<div class="sec-head"><h3 style="margin:0;flex:1">🎯 Pick the Strongest IMF</h3><span class="score" id="imfScore">0 / 0</span></div>
+<div id="imfQ" class="flash" style="font-size:1.25rem"></div>
+<div class="pill-row" id="imfOpts"></div>
+<div class="fb" id="imfFb"></div>
+<button class="ghost" id="imfNext">Next scenario →</button>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="sec" id="s6">
+<div class="sec-head"><span class="sec-num">06</span><h2>Why It Matters: Ice, Sweat, Salt & Evidence</h2><button class="listen" data-target="s6txt" data-title="Why IMFs Matter">🎧 Listen</button></div>
+<div id="s6txt">
+<p>The stronger the IMFs, the more energy it takes to pull molecules apart, so the <b>higher the melting and boiling points</b>. That one idea explains a lot.</p>
+<div class="grid g2">
+<div class="mini t-water"><h4>💧 Water is weird (because of H-bonds)</h4>
+<ul style="margin:0;padding-left:20px"><li>A molecule as tiny as water "should" be a gas at room temp. H-bonds keep it liquid until 100 °C.</li>
+<li><b>Surface tension:</b> H-bonds pull surface molecules together like a skin, so water beads up and droplets cling to glass.</li>
+<li><b>Ice floats:</b> as water freezes, H-bonds lock molecules into an open honeycomb pattern with more empty space than liquid water. Ice is less dense, so lakes freeze from the top down and the fish survive the winter.</li></ul></div>
+<div class="mini t-imf"><h4>📈 Bigger molecules mean stronger London forces</h4>
+<div class="tablewrap"><table style="font-size:.88rem"><tr><th>Halogen</th><th>Electrons</th><th>Boils at</th><th>Room temp</th></tr>
+<tr><td>F<sub>2</sub></td><td>18</td><td>−188 °C</td><td>gas</td></tr><tr><td>Cl<sub>2</sub></td><td>34</td><td>−34 °C</td><td>gas</td></tr><tr><td>Br<sub>2</sub></td><td>70</td><td>59 °C</td><td>liquid</td></tr><tr><td>I<sub>2</sub></td><td>106</td><td>184 °C</td><td>solid</td></tr></table></div>
+<p style="margin:6px 0 0">All four are nonpolar, so London dispersion is the only force. More electrons means stronger London forces, which means a higher boiling point.</p></div>
+</div>
+<div class="grid g3" style="margin-top:12px">
+<div class="real"><span class="ico">❄️</span><div><span class="tag winter">Winter · ion–dipole</span><br><b>Road salt</b> dissolves into the thin film of water on ice. Ion–dipole attractions grab water molecules and get in the way of them locking back into ice, so the freezing point drops. <b>Calcium chloride</b> releases 3 ions per unit (Ca<sup>2+</sup> + 2 Cl<sup>−</sup>) versus 2 for NaCl, and it gives off heat as it dissolves. That's why it works at much colder temperatures.</div></div>
+<div class="real"><span class="ico">⚽</span><div><span class="tag body">Body · H-bonds</span><br><b>Sweat cools you</b> because evaporating water has to break its hydrogen bonds, and the energy for that comes from your skin as heat. On a humid day sweat can't evaporate well, which is why you overheat faster. The salt you lose in sweat is why sports drinks contain sodium chloride and potassium chloride.</div></div>
+<div class="real"><span class="ico">🔎</span><div><span class="tag forensic">Forensic · "like dissolves like"</span><br><b>Chromatography</b> separates the dyes in ink. Polar dyes travel with polar solvents (water) and less-polar dyes travel farther with less-polar solvents (rubbing alcohol). Each pen leaves a unique "fingerprint" of spots, which is how analysts match a ransom note to a pen.</div></div>
+</div>
+<div class="callout"><b>Instant cold packs</b> (the ones trainers crack on a sprained ankle) contain <b>ammonium nitrate</b>, NH<sub>4</sub>NO<sub>3</sub>. When it dissolves, breaking the ionic solid apart takes more energy than the ion–dipole attractions give back, so the pack pulls heat from your ankle.</div>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="sec" id="s7">
+<div class="sec-head"><span class="sec-num">07</span><h2>Self-Check: 10 Questions</h2><span class="score" id="mcScore">0 / 10</span></div>
+<p class="small">Tap an answer to see why it's right or wrong. This isn't graded, so use it to find your weak spots before the projects.</p>
+<div id="mcWrap"></div>
+<button class="ghost" id="mcReset">↻ Reset quiz</button>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="sec" id="s8">
+<div class="sec-head"><span class="sec-num">★</span><h2>One-Screen Cheat Sheet</h2><button class="listen" data-target="s8" data-title="Cheat Sheet">🎧 Listen</button></div>
+<div class="grid g2">
+<div class="mini t-ionic"><h4>Ionic naming</h4>Metal + nonmetal-<b>ide</b> · polyatomic ions keep their names · Roman numeral = the metal's charge (work backward from the anion) · <b>no prefixes ever</b></div>
+<div class="mini t-cov"><h4>Covalent naming</h4>Nonmetal + nonmetal · prefixes count atoms · no "mono-" on the first element · drop a/o before a vowel (monoxide)</div>
+<div class="mini t-water"><h4>Bond type</h4>Electronegativity difference: under 0.4 nonpolar · 0.4 to 1.7 polar covalent · over 1.7 ionic. Polar bonds plus a lopsided shape make a polar molecule.</div>
+<div class="mini t-imf"><h4>IMF strength</h4>London (all, size-dependent) < dipole–dipole (polar) < hydrogen bond (H on N/O/F) < ion–dipole (ion + polar). Stronger IMFs mean higher melting and boiling points.</div>
+</div>
+</section>
+<p class="footer">YSC Academy · Advanced Chemistry · Unit 3</p>
+</div>
+<script>
+// ---------- Electronegativity calculator ----------
+var EN={H:[2.20,'Hydrogen'],Li:[0.98,'Lithium'],Be:[1.57,'Beryllium'],C:[2.55,'Carbon'],N:[3.04,'Nitrogen'],O:[3.44,'Oxygen'],F:[3.98,'Fluorine'],Na:[0.93,'Sodium'],Mg:[1.31,'Magnesium'],Al:[1.61,'Aluminum'],Si:[1.90,'Silicon'],P:[2.19,'Phosphorus'],S:[2.58,'Sulfur'],Cl:[3.16,'Chlorine'],K:[0.82,'Potassium'],Ca:[1.00,'Calcium'],Fe:[1.83,'Iron'],Cu:[1.90,'Copper'],Zn:[1.65,'Zinc'],Br:[2.96,'Bromine'],Ag:[1.93,'Silver'],I:[2.66,'Iodine'],Pb:[2.33,'Lead'],Sn:[1.96,'Tin']};
+var A=document.getElementById('enA'),B=document.getElementById('enB');
+Object.keys(EN).forEach(function(k){[A,B].forEach(function(s){var o=document.createElement('option');o.value=k;o.textContent=k+' · '+EN[k][1]+' ('+EN[k][0].toFixed(2)+')';s.appendChild(o);});});
+A.value='Na';B.value='Cl';
+function calc(){var d=Math.abs(EN[A.value][0]-EN[B.value][0]);var t,c;
+ if(d<0.4){t='nonpolar covalent';c='var(--cov)';}else if(d<=1.7){t='polar covalent';c='var(--water)';}else{t='ionic';c='var(--ionic)';}
+ document.getElementById('enMark').style.left='calc('+Math.min(d/3.3,1)*100+'% - 2px)';
+ document.getElementById('enOut').innerHTML='|'+EN[A.value][0].toFixed(2)+' − '+EN[B.value][0].toFixed(2)+'| = <b class="mono">'+d.toFixed(2)+'</b> → <b style="color:'+c+'">'+t+'</b>'+(A.value===B.value?' (identical atoms share perfectly)':'');}
+A.onchange=calc;B.onchange=calc;calc();
+
+// ---------- Naming flashcards ----------
+var FC=[
+['NaCl','sodium chloride','bin','road salt & sweat'],['CaCl2','calcium chloride','bin','extreme-cold ice melt'],['MgCl2','magnesium chloride','bin','pet-safer ice melt'],['KCl','potassium chloride','bin','sports drinks'],['NaF','sodium fluoride','bin','toothpaste'],['AgCl','silver chloride','bin','what makes a fingerprint visible'],['CaBr2','calcium bromide','bin','from your notes'],['Al2O3','aluminum oxide','bin','from your notes'],['K2S','potassium sulfide','bin',''],
+['NaHCO3','sodium bicarbonate','poly','baking soda'],['CaCO3','calcium carbonate','poly','chalk & antacids'],['MgSO4','magnesium sulfate','poly','Epsom salt soak'],['Ca3(PO4)2','calcium phosphate','poly','your bones'],['AgNO3','silver nitrate','poly','fingerprint spray'],['NH4NO3','ammonium nitrate','poly','instant cold packs'],['NaClO','sodium hypochlorite','poly','bleach'],['CaSO4','calcium sulfate','poly','plaster for footprint casts'],['NaNO3','sodium nitrate','poly','from your notes'],['NaC2H3O2','sodium acetate','poly','reusable gel hand warmers'],['KOH','potassium hydroxide','poly',''],
+['Fe2O3','iron(III) oxide','tm','hand-warmer rust'],['FeO','iron(II) oxide','tm',''],['CuSO4','copper(II) sulfate','tm','turns blue in water'],['Cu2O','copper(I) oxide','tm','from your notes'],['CuO','copper(II) oxide','tm','from your notes'],['PbSO4','lead(II) sulfate','tm','car batteries'],['SnS','tin(II) sulfide','tm','from your notes'],['FeCl3','iron(III) chloride','tm',''],['CuCl','copper(I) chloride','tm','blue fireworks'],
+['CO','carbon monoxide','cov','the winter furnace danger'],['CO2','carbon dioxide','cov','you exhale it'],['N2O4','dinitrogen tetroxide','cov','from your notes'],['XeF2','xenon difluoride','cov','from your notes'],['CCl4','carbon tetrachloride','cov',''],['SO2','sulfur dioxide','cov',''],['P2O5','diphosphorus pentoxide','cov',''],['N2O','dinitrogen monoxide','cov','laughing gas'],['SF6','sulfur hexafluoride','cov',''],['NO2','nitrogen dioxide','cov','smog']];
+var mode='f2n',set='all',cur=null,right=0,tries=0,answered=false;
+function sub(f){return f.replace(/(\d+)/g,'<sub>$1</sub>');}
+function norm(s){return s.toLowerCase().replace(/\s+/g,' ').replace(/\s*\(\s*/g,'(').replace(/\s*\)\s*/g,')').replace(/\(([iv]+)\)/g,'($1)').trim();}
+function pick(){var pool=FC.filter(function(c){return set==='all'||c[2]===set});var n;do{n=pool[Math.floor(Math.random()*pool.length)];}while(pool.length>1&&n===cur);cur=n;answered=false;
+ var hint=cur[3]?'<small>'+cur[3]+'</small>':'';
+ document.getElementById('fcCard').innerHTML=(mode==='f2n'?sub(cur[0]):'<span style="font-family:Fraunces">'+cur[1]+'</span>')+hint;
+ var i=document.getElementById('fcIn');i.value='';i.placeholder=mode==='f2n'?'Type the name, e.g. iron(III) oxide':'Type the formula, e.g. Fe2O3';
+ document.getElementById('fcFb').textContent='';document.getElementById('fcFb').className='fb';}
+function check(){var v=document.getElementById('fcIn').value;if(!v.trim())return;var ok;
+ if(mode==='f2n')ok=norm(v)===norm(cur[1]);else ok=v.replace(/\s/g,'')===cur[0];
+ var fb=document.getElementById('fcFb');
+ if(!answered){tries++;if(ok)right++;answered=true;}
+ fb.className='fb '+(ok?'ok':'no');
+ fb.innerHTML=ok?'✓ Nailed it!':'✗ Not quite. Check the rules for this type, then try again or tap Show answer.';
+ if(!ok&&mode==='f2n'&&cur[2]==='tm'&&!/\(/.test(v))fb.innerHTML+=' <br>(This metal needs a Roman numeral.)';
+ if(!ok&&mode==='f2n'&&cur[2]!=='cov'&&/^(di|tri|tetra|mono)/i.test(v.split(' ')[1]||''))fb.innerHTML+=' <br>(Ionic compounds never use prefixes!)';
+ document.getElementById('fcScore').textContent=right+' / '+tries;}
+document.getElementById('fcCheck').onclick=check;
+document.getElementById('fcIn').addEventListener('keydown',function(e){if(e.key==='Enter'){answered&&document.getElementById('fcFb').classList.contains('ok')?pick():check();}});
+document.getElementById('fcNext').onclick=pick;
+document.getElementById('fcShow').onclick=function(){if(!answered){tries++;answered=true;document.getElementById('fcScore').textContent=right+' / '+tries;}var fb=document.getElementById('fcFb');fb.className='fb';fb.innerHTML='Answer: <span class="mono">'+(mode==='f2n'?cur[1]:sub(cur[0]))+'</span>';};
+document.querySelectorAll('#fcMode .pill').forEach(function(p){p.onclick=function(){document.querySelectorAll('#fcMode .pill').forEach(function(x){x.classList.remove('sel')});p.classList.add('sel');mode=p.dataset.m;pick();};});
+document.querySelectorAll('#fcSet .pill').forEach(function(p){p.onclick=function(){document.querySelectorAll('#fcSet .pill').forEach(function(x){x.classList.remove('sel')});p.classList.add('sel');set=p.dataset.s;pick();};});
+pick();
+
+// ---------- IMF picker ----------
+var IMFS=['London dispersion','Dipole–dipole','Hydrogen bonding','Ion–dipole'];
+var IQ=[
+['Methane (CH₄) in natural gas: symmetric, nonpolar',0,'Nonpolar molecule, so London dispersion is all it has. That\'s why it\'s a gas.'],
+['HCl gas: polar, but H is bonded to Cl (not N, O or F)',1,'Polar, but Cl isn\'t N, O or F, so it\'s dipole–dipole rather than H-bonding.'],
+['Sweat (water) on your skin',2,'H bonded to O, so it\'s hydrogen bonding. Breaking those bonds takes heat from your skin.'],
+['Road salt dissolving into slush',3,'Na⁺ and Cl⁻ ions surrounded by polar water: ion–dipole.'],
+['Solid iodine (I₂) crystals: nonpolar',0,'Nonpolar, so only London forces. Iodine has 106 electrons, so they\'re strong enough to make it a solid.'],
+['Ammonia (NH₃) in window cleaner',2,'H bonded to N, so it\'s hydrogen bonding.'],
+['CO₂ you exhale: polar bonds, straight-line shape',0,'The straight line cancels the pulls, so it\'s a nonpolar molecule with London forces only.'],
+['Sports-drink electrolytes (K⁺, Na⁺) in your blood plasma',3,'Ions surrounded by water molecules: ion–dipole.'],
+['Argon gas inside a double-pane window',0,'A noble gas atom has only London forces.'],
+['The two strands of your DNA held together',2,'N–H and O–H groups pair up across the strands with hydrogen bonds.'],
+['Ammonium nitrate dissolving in an instant cold pack',3,'Ions (NH₄⁺, NO₃⁻) in water: ion–dipole.'],
+['Formaldehyde (H₂CO): polar, H is on C not O',1,'Polar, but the H atoms are on carbon, so it\'s dipole–dipole rather than H-bonding.']];
+var iq=null,ir=0,it=0,idone=false;
+function imfNext(){var n;do{n=IQ[Math.floor(Math.random()*IQ.length)];}while(n===iq);iq=n;idone=false;
+ document.getElementById('imfQ').textContent=iq[0];var o=document.getElementById('imfOpts');o.innerHTML='';document.getElementById('imfFb').textContent='';
+ IMFS.forEach(function(m,i){var b=document.createElement('button');b.className='pill';b.textContent=m;b.onclick=function(){if(idone)return;idone=true;it++;var ok=i===iq[1];if(ok)ir++;b.classList.add(ok?'right':'wrong');o.children[iq[1]].classList.add('right');var fb=document.getElementById('imfFb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ ':'✗ ')+iq[2];document.getElementById('imfScore').textContent=ir+' / '+it;};o.appendChild(b);});}
+document.getElementById('imfNext').onclick=imfNext;imfNext();
+
+// ---------- MCQ ----------
+var MC=[
+['Which name is correct for CaCl₂ (the ice melt)?',['calcium dichloride','calcium chloride','calcium(II) chloride','calcium chlorine'],1,'Calcium is a group 2 metal, so it\'s ionic: no prefixes and no Roman numeral.'],
+['Hand-warmer rust is Fe₂O₃. What is the charge on each iron?',['2+','3+','6+','1+'],1,'Three O²⁻ = 6− total. Two irons share 6+, so each is 3+. That makes it iron(III) oxide.'],
+['Electronegativity difference between Be (1.57) and Cl (3.16) is 1.59. BeCl₂ is…',['ionic, because Be is a metal','covalent','a polyatomic ion','metallic'],1,'1.59 is below 1.7, so the bond is covalent even though Be is a metal. Always check the numbers.'],
+['What is the correct name for N₂O₄?',['nitrogen oxide','dinitrogen tetraoxide','dinitrogen tetroxide','nitrogen(IV) oxide'],2,'Covalent, so use prefixes. The "a" in tetra- drops before "oxide."'],
+['Which polyatomic ion is in Epsom salt, MgSO₄?',['sulfite','sulfide','sulfate','bisulfate'],2,'SO₄²⁻ is sulfate. (Sulfite has one less oxygen.)'],
+['CO₂ has polar C=O bonds but is a nonpolar molecule because…',['carbon is a metal','its straight-line shape makes the pulls cancel','it has no electrons','oxygen is nonpolar'],1,'Equal pulls in opposite directions cancel, like a tug-of-war tie.'],
+['Which force is the ONLY one between nonpolar molecules?',['hydrogen bonding','ion–dipole','dipole–dipole','London dispersion'],3,'Instantaneous dipoles mean every molecule has London forces, and nonpolar ones have nothing else.'],
+['Why does I₂ boil at 184 °C but F₂ boils at −188 °C?',['I₂ is ionic','I₂ has H-bonds','I₂ has far more electrons, so its London forces are stronger','F₂ is polar'],2,'More electrons means bigger instantaneous dipoles, which means stronger London forces and a higher boiling point.'],
+['Hydrogen bonding happens when H is bonded directly to…',['C, H or S','N, O or F','any metal','Cl, Br or I'],1,'Only N, O and F are electronegative and small enough to do it.'],
+['Sweat cools you down because evaporating water must…',['form new ionic bonds','break hydrogen bonds, which takes heat from your skin','release heat into your skin','turn into hydrogen and oxygen'],1,'Breaking IMFs takes energy, and that energy is heat from your body. Water molecules stay H₂O.']];
+var mcR=0,mcN=0;
+function buildMC(){var w=document.getElementById('mcWrap');w.innerHTML='';mcR=0;mcN=0;document.getElementById('mcScore').textContent='0 / 10';
+ MC.forEach(function(q,qi){var d=document.createElement('div');d.className='mcq';d.innerHTML='<b>'+(qi+1)+'. '+q[0]+'</b><div class="opts"></div><div class="why"></div>';var o=d.querySelector('.opts');var done=false;
+ q[1].forEach(function(t,i){var b=document.createElement('button');b.textContent=t;b.onclick=function(){if(done)return;done=true;mcN++;if(i===q[2])mcR++;b.classList.add(i===q[2]?'right':'wrong');o.children[q[2]].classList.add('right');var y=d.querySelector('.why');y.style.display='block';y.textContent=(i===q[2]?'✓ ':'✗ ')+q[3];document.getElementById('mcScore').textContent=mcR+' / 10';};o.appendChild(b);});w.appendChild(d);});}
+document.getElementById('mcReset').onclick=buildMC;buildMC();
+</script><script>(function(){
+  // progress bar
+  var bar=document.querySelector('.progress');
+  function prog(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;if(bar)bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';}
+  window.addEventListener('scroll',prog,{passive:true});prog();
+
+  // ---------- Listen (text-to-speech) ----------
+  var synth=window.speechSynthesis; var queue=[]; var curBtn=null; var rate=1; var paused=false;
+  var abar=document.createElement('div'); abar.className='audio-bar';
+  abar.innerHTML='<span>🎧 <b id="ab-title">Listening</b></span>'+
+    '<select id="ab-rate" aria-label="Speed"><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option><option value="1.4">1.4×</option></select>'+
+    '<button id="ab-pause" class="gold">Pause</button><button id="ab-stop">Stop</button>';
+  document.body.appendChild(abar);
+  function pickVoice(){ if(!synth) return null; var v=synth.getVoices().filter(function(x){return /^en(-|_)US/i.test(x.lang)});
+    var pref=v.filter(function(x){return /Samantha|Google US English|Aria|Jenny|Natural/i.test(x.name)}); return pref[0]||v[0]||null; }
+  function textOf(el){
+    var c=el.cloneNode(true);
+    c.querySelectorAll('[data-say]').forEach(function(n){n.textContent=' '+n.getAttribute('data-say')+' ';});
+    c.querySelectorAll('.no-say,button,svg,input,textarea,select,canvas,.hint,script,style').forEach(function(n){n.remove();});
+    c.querySelectorAll('li,p,h2,h3,h4,div,tr').forEach(function(n){n.append('. ');});
+    c.querySelectorAll('td,th').forEach(function(n){n.append(', ');});
+    var t=c.textContent;
+    t=t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu,' ');
+    t=t.replace(/\b([ap])\.m\./gi,function(m,a){return a.toUpperCase()+'M';});
+    t=t.replace(/\((I{1,3}|IV)\)/g,function(m,r){return ' '+({I:'one',II:'two',III:'three',IV:'four'})[r]+' ';});
+    t=t.replace(/δ\+/g,'delta plus').replace(/δ−|δ-/g,'delta minus').replace(/\bR\s?f\b/g,'R F').replace(/\bCO\b/g,'C O');
+    t=t.replace(/\b((?:[A-Z][a-z]?\d*)+)([+−]?)(?![A-Za-z])/g,function(m,f,ch){
+      var hasDigit=/\d/.test(f),syms=f.match(/[A-Z][a-z]?/g)||[];
+      if(/^[A-Z][a-z]+$/.test(f)&&!ch)return m;
+      if(!hasDigit&&!ch&&(syms.length<2||!/[a-z]/.test(f)))return m;
+      var parts=f.match(/[A-Z][a-z]?|\d+/g)||[f];
+      return ' '+parts.map(function(x){return /\d/.test(x)?x:x.split('').join(' ').toUpperCase();}).join(' ')+(ch?(ch==='+'?' plus':' minus'):'')+' ';});
+    return t.replace(/:\s*\./g,':').replace(/\s+/g,' ').replace(/(\.\s*){2,}/g,'. ').replace(/,\s*\./g,'.').trim();
+  }
+  function chunks(t){ var parts=t.match(/[^.!?]+[.!?]*/g)||[t]; var out=[],cur=''; parts.forEach(function(p){ if((cur+p).length>220){ if(cur) out.push(cur); cur=p;} else cur+=p; }); if(cur.trim()) out.push(cur); return out; }
+  function stopAll(){ queue=[]; if(synth) synth.cancel(); if(curBtn){curBtn.classList.remove('playing');curBtn.textContent=curBtn.dataset.label;} curBtn=null; abar.classList.remove('on'); paused=false; document.getElementById('ab-pause').textContent='Pause'; }
+  function next(){ if(!queue.length){ stopAll(); return; } var u=new SpeechSynthesisUtterance(queue.shift()); var v=pickVoice(); if(v) u.voice=v; u.rate=rate; u.onend=function(){ if(!paused) next(); }; u.onerror=function(){ next(); }; synth.speak(u); }
+  window.speakEls=function(els,btn,title){
+    if(!synth){ alert('Your browser does not support read-aloud. Try Chrome or Safari.'); return; }
+    if(curBtn===btn && btn){ stopAll(); return; }
+    stopAll(); var t=els.map(textOf).join('. ');
+    queue=chunks(t); curBtn=btn||null;
+    if(btn){ btn.classList.add('playing'); btn.textContent='■ Stop'; }
+    document.getElementById('ab-title').textContent=title||'Listening'; abar.classList.add('on'); next();
+  };
+  document.querySelectorAll('.listen').forEach(function(b){
+    b.dataset.label=b.textContent;
+    b.addEventListener('click',function(){
+      var ids=(b.dataset.target||'').split(',').filter(Boolean);
+      var els=ids.length?ids.map(function(i){return document.getElementById(i)}).filter(Boolean):[b.closest('section')];
+      speakEls(els,b,b.dataset.title||'Listening');
+    });
+  });
+  document.getElementById('ab-stop').onclick=stopAll;
+  document.getElementById('ab-pause').onclick=function(){ if(!synth) return; if(!paused){ synth.pause(); paused=true; this.textContent='Resume'; } else { synth.resume(); paused=false; this.textContent='Pause'; } };
+  document.getElementById('ab-rate').onchange=function(){ rate=parseFloat(this.value); };
+  if(synth && synth.onvoiceschanged!==undefined) synth.onvoiceschanged=function(){};
+
+  // ---------- save typed answers in this browser ----------
+  var KEY='ysc-chem-u3-'+location.pathname.split('/').pop();
+  var store={}; try{ store=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){}
+  document.querySelectorAll('[data-save]').forEach(function(f){
+    var k=f.dataset.save; if(store[k]!==undefined) f.value=store[k];
+    f.addEventListener('input',function(){ store[k]=f.value; try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} });
+  });
+
+  // ---------- copy / download answers ----------
+  function collect(scope){
+    var root=scope?document.getElementById(scope):document; var lines=[];
+    var name=document.getElementById('student-name'); if(name&&name.value) lines.push('Name: '+name.value);
+    lines.push(document.title); lines.push('');
+    root.querySelectorAll('[data-save]').forEach(function(f){ if(f.id==='student-name') return; var q=f.dataset.q||f.dataset.save; lines.push(q); lines.push(f.value.trim()||'(blank)'); lines.push(''); });
+    if(window.extraAnswerText) lines.push(window.extraAnswerText(scope));
+    return lines.join('\n');
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=collect(b.dataset.copy); var done=function(){ var o=b.textContent; b.textContent='✓ Copied — paste into Canvas'; setTimeout(function(){b.textContent=o},2500); };
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,function(){ fallback(t); done(); }); } else { fallback(t); done(); }
+    });
+  });
+  function fallback(t){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy')}catch(e){} ta.remove(); }
+  document.querySelectorAll('[data-download]').forEach(function(b){
+    b.addEventListener('click',function(){ var t=collect(b.dataset.download); var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'})); a.download=(b.dataset.file||'my-answers')+'.txt'; document.body.appendChild(a); a.click(); a.remove(); });
+  });
+})();
+</script></body></html>
