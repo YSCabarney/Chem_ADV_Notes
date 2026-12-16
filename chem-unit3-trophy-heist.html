@@ -317,7 +317,14 @@ svg text{font-family:"Work Sans",sans-serif}
 <li><b>Answer the Case Notes</b> (the written questions, graded by your teacher) in your <b>Case File</b> doc, and write down the clue code.</li>
 </ol>
 <div class="callout" style="margin-top:14px"><b>📄 Step 1: Get your Case File.</b> All your written answers go in a Google Doc that saves to your account, so you can switch between your phone and laptop anytime.<br><a class="btn" style="margin-top:8px" href="https://docs.google.com/document/d/1Vkm9Y9_3ty2rSoASGzg6T9fm06BaVH1LTKO5F_I4Cis/copy" target="_blank" rel="noopener">📄 Make my copy of the Case File</a> <span class="small">(or open it from the Canvas assignment if your teacher shared it there)</span></div>
-<div class="restore card" style="margin:14px 0 0;padding:16px"><b>🔁 Switching devices?</b> This page remembers your unlocked clues only on the device you used. Type the clue codes from your Case File to bring them back.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input type="text" class="restoreIn" placeholder="e.g. VOLT-17 LABEL-42" style="flex:1;min-width:200px" autocapitalize="characters"><button class="restoreBtn">Restore</button></div><div class="fb restoreMsg"></div></div>
+<div class="restore card" style="margin:14px 0 0;padding:16px">
+<b>💾 Protect your progress</b> This page saves your clues, notebook and lab results <b>only in this browser</b>. Clearing history, Guest mode or a new device can wipe it. At the end of every work session:
+<ol style="margin:8px 0 8px 20px;padding:0"><li>Press <b>💾 Back up my progress</b>. It copies a backup code.</li><li>Paste it at the bottom of the <b>Clue Code Log</b> in your Case File (replace your old one).</li></ol>
+<button class="gold backupBtn" type="button">💾 Back up my progress</button>
+<div class="fb backupMsg"></div>
+<textarea class="backupOut" readonly rows="3" style="display:none;width:100%;box-sizing:border-box;margin-top:6px;font-family:monospace;font-size:12px"></textarea>
+<hr style="border:none;border-top:1px solid rgba(0,0,0,.12);margin:14px 0">
+<b>🔁 Lost your progress?</b> Paste your backup code (it starts with <code>HEIST1-</code>) to bring back everything. No backup? Type your clue codes instead to bring back your clues.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input type="text" class="restoreIn" placeholder="HEIST1-… or VOLT-17 LABEL-42" style="flex:1;min-width:200px" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="restoreBtn">Restore</button></div><div class="fb restoreMsg"></div></div>
 <button class="gold" onclick="go('m1')">Start Mission 1 →</button>
 </div>
 </section>
@@ -743,6 +750,7 @@ svg text{font-family:"Work Sans",sans-serif}
 <div class="sec-head"><h2 style="margin:0;flex:1">📓 Detective Notebook</h2><button class="ghost" id="nbClose">Close ✕</button></div>
 <p class="small">Tap a card to cross it off (tap again to undo). Only cross something off when a clue gives you a reason to. Keep the same cross-offs in the Detective Notebook table in your Case File.</p><div class="restore" style="margin:8px 0 12px;padding:10px 12px;border-radius:12px;background:var(--bg)"><b>🔁 Restore clues on this device:</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><input type="text" class="restoreIn" placeholder="Type your clue codes" style="flex:1;min-width:180px" autocapitalize="characters"><button class="restoreBtn">Restore</button></div><div class="fb restoreMsg"></div></div>
 <div id="nbModalBody"></div>
+<div class="backupBox" style="margin-top:12px"><button class="gold backupBtn" type="button">💾 Back up my progress</button> <span class="small">Paste the code at the bottom of your Clue Code Log.</span><div class="fb backupMsg"></div><textarea class="backupOut" readonly rows="3" style="display:none;width:100%;box-sizing:border-box;margin-top:6px;font-family:monospace;font-size:12px"></textarea></div>
 </div></div>
 <script>
 // ================= STATE =================
@@ -831,11 +839,37 @@ function renderTable(){var h='<tr><th>Sample</th>'+TESTS.map(function(t){return 
  document.getElementById('dataTab').innerHTML=h;}
 renderTable();
 
+// ================= BACKUP CODE (everything saved in this browser) =================
+(function(){
+ var AKEY='ysc-chem-u3-'+location.pathname.split('/').pop(), LKEY='ysc-u3-heist-lab';
+ function b64e(str){return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+ function b64d(str){str=str.replace(/-/g,'+').replace(/_/g,'/');while(str.length%4)str+='=';return decodeURIComponent(escape(atob(str)));}
+ function rd(k){try{return JSON.parse(localStorage.getItem(k)||'{}')||{};}catch(e){return {};}}
+ window.heistMakeBackup=function(){save();return 'HEIST1-'+b64e(JSON.stringify({v:1,t:Date.now(),st:ST,ans:rd(AKEY),lab:rd(LKEY)}));};
+ window.heistRestoreBackup=function(code){
+  try{var d=JSON.parse(b64d(code.replace(/^HEIST1-/,'').replace(/\s+/g,'')));if(!d||d.v!==1||!d.st)throw 0;
+   var st=d.st, cur=JSON.parse(localStorage.getItem(SKEY)||'null')||{unlocked:{},x:{},acc:0,solved:false};
+   var un=Object.assign({},cur.unlocked||{},st.unlocked||{});
+   var merged={unlocked:un,x:st.x||cur.x||{},acc:Math.max(st.acc||0,cur.acc||0),solved:!!(st.solved||cur.solved)};
+   localStorage.setItem(SKEY,JSON.stringify(merged));
+   var a=rd(AKEY);Object.keys(d.ans||{}).forEach(function(k){if(d.ans[k]!==''&&d.ans[k]!=null)a[k]=d.ans[k];});localStorage.setItem(AKEY,JSON.stringify(a));
+   var l=rd(LKEY);Object.assign(l,d.lab||{});localStorage.setItem(LKEY,JSON.stringify(l));
+   var n=Object.keys(un).filter(function(k){return un[k];}).length;
+   var when=d.t?new Date(d.t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+   return {ok:true,text:'✓ Backup'+(when?' from '+when:'')+' restored: '+n+' of 6 clues, your notebook, typed answers and lab results. Reloading the page…'};
+  }catch(e){return {ok:false,text:'That backup code didn\'t work. Copy the WHOLE code from your Case File (it starts with HEIST1-) and paste it again.'};}};
+ function copyText(t,ta){var ok=false;try{ta.style.display='block';ta.value=t;ta.focus();ta.select();ta.setSelectionRange(0,t.length);ok=document.execCommand('copy');}catch(e){}
+  if(!ok&&navigator.clipboard){try{navigator.clipboard.writeText(t);ok=true;}catch(e){}}return ok;}
+ document.querySelectorAll('.backupBtn').forEach(function(btn){var box=btn.closest('.restore,.backupBox')||btn.parentNode,msg=box.querySelector('.backupMsg'),ta=box.querySelector('.backupOut');
+  btn.onclick=function(){var code=window.heistMakeBackup();var ok=copyText(code,ta);
+   msg.className='fb ok backupMsg';msg.innerHTML=ok?'✓ <b>Copied!</b> Now open your Case File, click at the bottom of the <b>Clue Code Log</b>, and paste (Ctrl + V). Replace any older backup code.':'Copy the code in the box below (it’s selected: press Ctrl + C), then paste it at the bottom of the <b>Clue Code Log</b> in your Case File.';};});
+})();
+
 // ================= RESTORE FROM CLUE CODES =================
 var CODES={'VOLT-17':'m1','LABEL-42':'m2','FLAME-08':'m3','GLOVE-63':'m4','FROST-26':'m5','INK-91':'m6'};
 document.querySelectorAll('.restore').forEach(function(box){
  var inp=box.querySelector('.restoreIn'),btn=box.querySelector('.restoreBtn'),msg=box.querySelector('.restoreMsg');
- function go2(){var raw=(inp.value||'').toUpperCase().replace(/[–—_]/g,'-');var found=[],bad=[];
+ function go2(){var orig=(inp.value||'');var bm=orig.match(/HEIST1-[\s\S]*/);if(bm){var r=window.heistRestoreBackup(bm[0]);msg.className='fb '+(r.ok?'ok':'no')+' restoreMsg';msg.textContent=r.text;if(r.ok){inp.value='';setTimeout(function(){location.reload();},1500);}return;}var raw=orig.toUpperCase().replace(/[–—_]/g,'-');var found=[],bad=[];
   raw.split(/[\s,;]+/).filter(Boolean).forEach(function(tok){var t=tok.replace(/^([A-Z]+)-?(\d+)$/,'$1-$2');if(CODES[t]){if(found.indexOf(CODES[t])<0)found.push(CODES[t]);}else bad.push(tok);});
   found.forEach(function(m){unlock(m,true);});
   if(found.length){msg.className='fb ok restoreMsg';msg.textContent='✓ Restored '+found.map(function(m){return 'Clue #'+m.slice(1);}).join(', ')+'.'+(bad.length?' Not recognized: '+bad.join(', '):'')+' Cross off your cards again to match your Case File.';inp.value='';}
